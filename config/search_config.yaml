@@ -1,0 +1,65 @@
+project:
+  slug: "2026_four_day_workweek_meta"
+  title_en: "Does Pay-Preserving Work-Time Reduction Improve Well-Being Without Sacrificing Output? A Multilevel Meta-Analysis Separating Hour Reduction from Compressed Schedules, Integrated with OECD and Eurostat Hours-Worked Panels"
+  title_ja: "「週4日勤務（給与維持型）」は本当に生産性と健康を両立するのか？―総労働時間削減 vs. 圧縮勤務の分岐を検証する多層メタ分析と国際労働統計パネルの統合解析"
+  mode: "pilot"  # "pilot" or "full"
+  random_seed: 42
+
+literature_search:
+  publication_year_min: 2000
+  publication_year_max: 2026
+  databases:
+    - "OpenAlex API (filter + select)"
+    - "Semantic Scholar"
+    - "PubMed / PMC"
+    - "Crossref"
+    - "J-STAGE"
+    - "arXiv / SocArXiv"
+  query_terms:
+    intervention:
+      - "four-day workweek"
+      - "4-day work week"
+      - "work time reduction"
+      - "reduced working hours"
+      - "compressed workweek"
+    outcome:
+      - "well-being"
+      - "burnout"
+      - "job satisfaction"
+      - "productivity"
+      - "turnover"
+      - "mental health"
+    design:
+      - "trial"
+      - "intervention"
+      - "quasi-experimental"
+      - "pre-post"
+      - "longitudinal"
+
+picos:
+  population: "Employed workers"
+  intervention_exposure: "4-day workweek / work-time reduction coded by schedule_type (hour_reduction vs. compressed), pay_maintained, hours_cut_weekly, follow_up_months, and selection_type (opt-in vs. policy/mandatory)"
+  outcome: "Separated into (1) well-being & burnout, (2) job satisfaction & turnover intention, and (3) productivity (self-reported vs. objective)"
+  study_design: "Empirical intervention/comparative studies (RCT, quasi-experimental, pre-post, longitudinal; 2000-2026) reporting Hedges' g or convertible M/SD/t/F with N"
+  double_coding_min_kappa: 0.80
+
+macro_open_data:
+  merge_key:
+    - "iso3_country_code"
+    - "data_collection_year"
+  fallback_year_lag: 2
+  sources:
+    oecd_annual_hours:
+      dataset_id: "OECD.ELS.SAE,DSD_HW@DF_AVG_ANN_HRS_WKD"
+      url: "https://data-explorer.oecd.org/"
+      variables: ["avg_annual_hours_actually_worked"]
+    eurostat_lfsa_ewhun2:
+      doi: "https://doi.org/10.2908/lfsa_ewhun2"
+      coverage: "2008-2026 annual usual weekly hours worked in the main job"
+      variables: ["avg_usual_weekly_hours"]
+
+analysis:
+  r_packages: ["metafor", "clubSandwich"]
+  primary_effect_size: "hedges_g"
+  meta_model: "three_level_reml_with_cr2_rve_separated_outcomes"
+  sensitivity_checks: ["contour_enhanced_funnel", "multilevel_egger", "selection_model", "opt_in_vs_mandatory_subgroup"]

@@ -37,8 +37,10 @@ four-day-workweek-meta/
 │   └── search_config.yaml     # Externalized PRISMA query, PICOS & open-data config
 ├── protocol/
 │   └── proposal.md            # Full research proposal & OSF pre-registration draft
+├── notebooks/
+│   └── 00_colab_setup_and_pilot.ipynb  # Drive mount, git clone/sync & pilot run
 ├── src/                       # Numbered reproducible pipeline scripts (01_*, 02_*, ...)
-├── scripts/                   # Helper & metadata scripts
+├── scripts/                   # Helper & audit scripts (audit_manuscript.py)
 ├── audited_outputs/
 │   ├── figures/               # Publication-ready 300 DPI figures
 │   └── tables/                # Audited CSV summary tables
@@ -46,8 +48,13 @@ four-day-workweek-meta/
 │   ├── _quarto.yml
 │   └── manuscript.qmd         # Single-source manuscript (docx / pdf / tex)
 └── tests/
-    └── test_smoke.py          # Repository & compliance smoke tests
+    ├── test_smoke.py          # Repository & compliance smoke tests
+    └── test_pipeline_utils.py # Script, template, notebook & audit unit tests
 ```
+
+## Google Colab Execution (Recommended)
+
+Open [`notebooks/00_colab_setup_and_pilot.ipynb`](notebooks/00_colab_setup_and_pilot.ipynb) in Google Colab. It mounts Google Drive, clones/syncs this repository to `/content/drive/MyDrive/research/four-day-workweek-meta` (`git clone` / `git pull --rebase`), installs `requirements.txt`, loads `OPENALEX_API_KEY` from Colab Secrets, runs unit tests, and executes the macro-data fetch (`src/01_fetch_macro_hours.py`) and OpenAlex pilot retrieval (`src/02_openalex_pilot.py`).
 
 ## Setup & Verification
 
@@ -56,4 +63,5 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
+python3 scripts/audit_manuscript.py --manuscript manuscript/manuscript.qmd
 ```

@@ -318,7 +318,7 @@ def fetch_pubmed_all(
 def fetch_crossref_all(
     cfg: dict[str, Any],
     max_records: int | None = None,
-    sleep_sec: float = 0.25,
+    sleep_sec: float = 1.0,
 ) -> list[dict[str, Any]]:
     """Fetch matching records from Crossref works API using cursor pagination."""
     lit = cfg.get("literature_search", {})
@@ -333,74 +333,70 @@ def fetch_crossref_all(
     headers = {"User-Agent": USER_AGENT}
     records: list[dict[str, Any]] = []
     seen_dois: set[str] = set()
-    default_cap = max_records if max_records is not None else 1000
+    cap = max_records if max_records is not None else 1000
+    combined_query = " OR ".join(f'"{t}"' for t in terms)
 
-    for term in terms:
-        cursor = "*"
-        per_term_count = 0
-        while True:
-            rows = min(200, default_cap - per_term_count)
-            if rows <= 0:
+    cursor = "*"
+    while len(records) < cap:
+        rows = min(200, cap - len(records))
+        params = {
+            "query.bibliographic": combined_query,
+            "filter": (
+                f"from-pub-date:{year_min}-01-01,"
+                f"until-pub-date:{year_max}-12-31,"
+                "type:journal-article,type:posted-content"
+            ),
+            "select": "DOI,title,author,published-print,published-online,container-title,abstract,type",
+            "rows": rows,
+            "cursor": cursor,
+        }
+        resp = get_with_retry(session, CROSSREF_WORKS_URL, params=params, headers=headers, timeout=60)
+        msg = resp.json().get("message") or {}
+        items = msg.get("items") or []
+        if not items:
+            break
+
+        for item in items:
+            doi = normalize_doi(item.get("DOI"))
+            if doi and doi in seen_dois:
+                continue
+            if doi:
+                seen_dois.add(doi)
+
+            titles = item.get("title") or []
+            title = titles[0] if titles else ""
+            pub = item.get("published-print") or item.get("published-online") or {}
+            date_parts = (pub.get("date-parts") or [[]])[0]
+            year = date_parts[0] if date_parts else ""
+
+            authors = []
+            for au in item.get("author") or []:
+                full = f"{au.get('given', '')} {au.get('family', '')}".strip()
+                if full:
+                    authors.append(full)
+
+            venues = item.get("container-title") or []
+            records.append(
+                {
+                    "source_db": "crossref",
+                    "source_id": doi or title[:60],
+                    "doi": doi,
+                    "publication_year": year,
+                    "title": strip_xml_tags(title),
+                    "authors": "; ".join(authors[:10]),
+                    "venue": venues[0] if venues else "",
+                    "work_type": item.get("type", "") or "",
+                    "abstract": strip_xml_tags(item.get("abstract")),
+                }
+            )
+            if len(records) >= cap:
                 break
-            params = {
-                "query.bibliographic": f'"{term}"',
-                "filter": (
-                    f"from-pub-date:{year_min}-01-01,"
-                    f"until-pub-date:{year_max}-12-31,"
-                    "type:journal-article,type:posted-content"
-                ),
-                "select": "DOI,title,author,published-print,published-online,container-title,abstract,type",
-                "rows": rows,
-                "cursor": cursor,
-            }
-            resp = get_with_retry(session, CROSSREF_WORKS_URL, params=params, headers=headers, timeout=60)
-            msg = resp.json().get("message") or {}
-            items = msg.get("items") or []
-            if not items:
-                break
 
-            for item in items:
-                doi = normalize_doi(item.get("DOI"))
-                if doi and doi in seen_dois:
-                    continue
-                if doi:
-                    seen_dois.add(doi)
-
-                titles = item.get("title") or []
-                title = titles[0] if titles else ""
-                pub = item.get("published-print") or item.get("published-online") or {}
-                date_parts = (pub.get("date-parts") or [[]])[0]
-                year = date_parts[0] if date_parts else ""
-
-                authors = []
-                for au in item.get("author") or []:
-                    full = f"{au.get('given', '')} {au.get('family', '')}".strip()
-                    if full:
-                        authors.append(full)
-
-                venues = item.get("container-title") or []
-                records.append(
-                    {
-                        "source_db": "crossref",
-                        "source_id": doi or title[:60],
-                        "doi": doi,
-                        "publication_year": year,
-                        "title": strip_xml_tags(title),
-                        "authors": "; ".join(authors[:10]),
-                        "venue": venues[0] if venues else "",
-                        "work_type": item.get("type", "") or "",
-                        "abstract": strip_xml_tags(item.get("abstract")),
-                    }
-                )
-                per_term_count += 1
-                if max_records is not None and len(records) >= max_records:
-                    return records[:max_records]
-
-            next_cursor = msg.get("next-cursor")
-            if not next_cursor or next_cursor == cursor:
-                break
-            cursor = next_cursor
-            time.sleep(sleep_sec)
+        next_cursor = msg.get("next-cursor")
+        if not next_cursor or next_cursor == cursor:
+            break
+        cursor = next_cursor
+        time.sleep(sleep_sec)
 
     return records
 
@@ -506,19 +502,39 @@ def main() -> int:
     proc_dir.mkdir(parents=True, exist_ok=True)
     flow_path.parent.mkdir(parents=True, exist_ok=True)
 
+    errors: dict[str, str] = {}
+
     print("1/3 Querying OpenAlex ...")
-    oa_records = fetch_openalex_all(cfg, api_key=api_key, max_records=args.max_per_source)
-    print(f"  -> OpenAlex retrieved: {len(oa_records)}")
+    try:
+        oa_records = fetch_openalex_all(cfg, api_key=api_key, max_records=args.max_per_source)
+        print(f"  -> OpenAlex retrieved: {len(oa_records)}")
+    except Exception as exc:
+        oa_records = []
+        errors["openalex"] = str(exc)
+        print(f"  [WARN] OpenAlex failed: {exc}")
 
     print("2/3 Querying PubMed ...")
-    pm_records = fetch_pubmed_all(cfg, max_records=args.max_per_source)
-    print(f"  -> PubMed retrieved: {len(pm_records)}")
+    try:
+        pm_records = fetch_pubmed_all(cfg, max_records=args.max_per_source)
+        print(f"  -> PubMed retrieved: {len(pm_records)}")
+    except Exception as exc:
+        pm_records = []
+        errors["pubmed"] = str(exc)
+        print(f"  [WARN] PubMed failed: {exc}")
 
     print("3/3 Querying Crossref ...")
-    cr_records = fetch_crossref_all(cfg, max_records=args.max_per_source)
-    print(f"  -> Crossref retrieved: {len(cr_records)}")
+    try:
+        cr_records = fetch_crossref_all(cfg, max_records=args.max_per_source)
+        print(f"  -> Crossref retrieved: {len(cr_records)}")
+    except Exception as exc:
+        cr_records = []
+        errors["crossref"] = str(exc)
+        print(f"  [WARN] Crossref failed: {exc}")
 
     all_raw = oa_records + pm_records + cr_records
+    if not all_raw and errors:
+        print(f"[ERROR] All bibliographic sources failed: {errors}")
+        return 1
     raw_path = raw_dir / f"full_search_{today}.jsonl"
     with raw_path.open("w", encoding="utf-8") as fh:
         for rec in all_raw:

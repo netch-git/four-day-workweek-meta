@@ -1,0 +1,8 @@
+screen_decision,exclude_reason,count
+include,,8
+exclude,qualitative_only,10
+exclude,secondary_review,10
+exclude,conceptual_or_commentary,4
+exclude,duplicate_or_overlapping_trial,3
+exclude,non_comparative_survey,3
+exclude,wrong_intervention_or_outcome,2

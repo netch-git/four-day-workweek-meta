@@ -34,14 +34,15 @@ four-day-workweek-meta/
 ├── GEMINI.md                  # Research & reproducibility constitution
 ├── CITATION.cff               # Software & citation metadata
 ├── config/
-│   └── search_config.yaml     # Externalized PRISMA query, PICOS & open-data config
+│   ├── search_config.yaml     # Externalized PRISMA query, PICOS & open-data config
+│   └── p1_screening_decisions.yaml  # Audited P1_high (40 records) title/abstract decisions
 ├── protocol/
 │   └── proposal.md            # Full research proposal & OSF pre-registration draft
 ├── notebooks/
 │   ├── 00_colab_setup_and_pilot.ipynb        # Drive mount, git clone/sync & pilot run
 │   ├── 01_full_search_and_screening.ipynb    # Full search (OpenAlex/PubMed/Crossref) & dedup
-│   └── 02_screening_export_and_meta.ipynb    # Screening prioritization & R 3-level meta-analysis
-├── src/                       # Numbered reproducible pipeline scripts (01_*, 02_*, ...)
+│   └── 02_screening_export_and_meta.ipynb    # Screening prioritization, P1_high sync & R 3-level meta-analysis
+├── src/                       # Numbered reproducible pipeline scripts (01_*, 02_*, 03c_screen_p1_high.py, ...)
 ├── scripts/                   # Helper & audit scripts (audit_manuscript.py)
 ├── audited_outputs/
 │   ├── figures/               # Publication-ready 300 DPI figures

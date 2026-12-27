@@ -1,0 +1,253 @@
+{
+  "metadata": {
+    "tier": "P1_high",
+    "screening_stage": "title_and_abstract",
+    "screening_date": "2026-12-27",
+    "total_records": 40,
+    "included_for_fulltext": 8,
+    "excluded": 32,
+    "criteria_ref": "config/search_config.yaml#picos"
+  },
+  "decisions": {
+    "REC_00254": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Primary 6-country pay-preserving 4DWW trial (N=2,896 across 141 orgs + 12 control orgs, 6m follow-up; Nature Human Behaviour)"
+    },
+    "REC_00488": {
+      "screen_decision": "exclude",
+      "exclude_reason": "duplicate_or_overlapping_trial",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "SocArXiv preprint superseded by published Nature Human Behaviour article (REC_00254)"
+    },
+    "REC_00465": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "compressed",
+      "notes": "Secondary review of compressed/4DWW trials; use bibliography for backward citation chasing"
+    },
+    "REC_00076": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Conceptual framework and research proposal only; no empirical sample"
+    },
+    "REC_00044": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Literature-based feasibility synthesis for Indonesia; no primary intervention data"
+    },
+    "REC_00091": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Narrative secondary evaluation of existing trials; no primary empirical sample"
+    },
+    "REC_00114": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative semi-structured interviews (n=15 Australian managers on 100:80:100 model); cite in Discussion"
+    },
+    "REC_00324": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Secondary synthesis consolidating prior generative AI and WTR reports"
+    },
+    "REC_00410": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Quasi-experimental 6-month 100-80-100 pilot (12 treated vs 8 comparison firms, N=798); verify full text, country, and M/SD"
+    },
+    "REC_00043": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Critical narrative synthesis on Zenodo without primary data"
+    },
+    "REC_00119": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Narrative review article in Transfer; inspect references for European primary trials"
+    },
+    "REC_00205": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative thematic analysis of manager interviews from 4-Day Week South Africa trial"
+    },
+    "REC_00681": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative case study in financial services; relevant for Discussion on work intensification"
+    },
+    "REC_00812": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Swedish social services 25% pay-preserving WTR quasi-experiment (MBI emotional exhaustion, n=28); cluster/overlap check with REC_00948"
+    },
+    "REC_00948": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Longitudinal quasi-experimental pay-preserving WTR trial in Swedish social services (stress, exhaustion, sleep, fatigue)"
+    },
+    "REC_00006": {
+      "screen_decision": "exclude",
+      "exclude_reason": "duplicate_or_overlapping_trial",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "SocArXiv preprint analyzing overlapping N=2,036 cohort of 4 Day Week Global trial (REC_00254); cite in Discussion on gender/care-work"
+    },
+    "REC_00007": {
+      "screen_decision": "exclude",
+      "exclude_reason": "duplicate_or_overlapping_trial",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Versioned OSF duplicate (v1) of REC_00006 and overlapping cohort with REC_00254"
+    },
+    "REC_00028": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative thesis applying Gioia method to open-ended survey responses"
+    },
+    "REC_00129": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "compressed",
+      "notes": "Post-only single-group attitudinal Likert questionnaire without pre-test or control group"
+    },
+    "REC_00154": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative interviews (N=20 executives) using RBV/VRIO framework"
+    },
+    "REC_00244": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Secondary theoretical commentary on Microsoft Japan 2019 report via Self-Determination Theory"
+    },
+    "REC_00274": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "unknown_check_fulltext",
+      "notes": "Mixed-methods Baltic/Latvian 4DWW transition with 8-year quantitative KPI assessment; verify extractable pre-post stats and schedule_type in full text"
+    },
+    "REC_00407": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Belgian 30-hour workweek 4-wave pre-post panel study (N~60 employees with part-time comparison group; BMC Public Health)"
+    },
+    "REC_00605": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Narrative HR overview essay without primary empirical data"
+    },
+    "REC_00306": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative semi-structured interviews (N=14 UK employees on 5-day schedules)"
+    },
+    "REC_01233": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "compressed",
+      "notes": "Systematic literature review of longitudinal compressed workweek studies (2025); high priority for backward citation chasing of 4x10h trials"
+    },
+    "REC_00422": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Pre-post qualitative interview case study in a small Hungarian company"
+    },
+    "REC_00432": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Conceptual design-thinking proposal without empirical intervention data"
+    },
+    "REC_00524": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "",
+      "notes": "Hypothetical snowball perception survey on prospective 4DWW adoption in India; no workplace intervention"
+    },
+    "REC_00008": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "US aggregate macro CO2 emissions time-series (1950-2020); not employee well-being/productivity outcomes"
+    },
+    "REC_00046": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "compressed",
+      "notes": "Cross-sectional single-group Likert survey (N=303) recommending future pilot; no intervention or schedule comparison group"
+    },
+    "REC_00101": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative interviews in childcare non-profit; cite in Discussion on gendered temporal recolonisation"
+    },
+    "REC_01232": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "PRISMA-ScR scoping review of pay-maintained WTR interventions (SJWEH 2026); high priority for backward citation chasing"
+    },
+    "REC_00231": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "both_hour_reduction_and_compressed",
+      "notes": "Comparative quantitative survey (N=324) contrasting 32h hour-reduction vs 4x10h compressed schedules; verify full text, SDs, and provenance"
+    },
+    "REC_00323": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Literature review of remote work, flextime, and four-day workweek"
+    },
+    "REC_00330": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Short viewpoint/commentary proposition on Singapore work culture (Lancet Reg Health West Pac)"
+    },
+    "REC_00405": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Case study of N=2 EPC construction projects under South Korea 52h maximum overtime cap; not <40h/4DWW worker sample"
+    },
+    "REC_00412": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative/philosophical analysis of employee self-care practices"
+    },
+    "REC_00589": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Controlled longitudinal pay-preserving WTR intervention to 6h/day in Swedish municipal eldercare (N=68 treated + n=19 referents, 6m & 12m)"
+    },
+    "REC_00755": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative interview sub-study (n=12) of the Swedish social services WTR trial"
+    }
+  }
+}

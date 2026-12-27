@@ -164,6 +164,25 @@ def main() -> int:
         ascending=[False, False],
     ).reset_index(drop=True)
 
+    # Preserve existing human or scripted screening annotations if output already exists.
+    annotation_cols = ("screen_decision", "exclude_reason", "schedule_type_hint", "notes")
+    if args.output.is_file():
+        existing = pd.read_csv(args.output, dtype=str).fillna("")
+        if "record_id" in existing.columns and "record_id" in df.columns:
+            existing_map = existing.drop_duplicates(subset=["record_id"]).set_index("record_id")
+            for col in annotation_cols:
+                if col not in existing_map.columns:
+                    continue
+                if col not in df.columns:
+                    df[col] = ""
+                else:
+                    df[col] = df[col].fillna("").astype(str)
+                carried = df["record_id"].astype(str).map(existing_map[col]).fillna("")
+                df[col] = [
+                    prev if prev != "" else cur
+                    for cur, prev in zip(df[col], carried)
+                ]
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.output, index=False)
 

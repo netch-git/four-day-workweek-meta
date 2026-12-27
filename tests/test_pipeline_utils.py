@@ -26,6 +26,7 @@ class TestPipelineScaffold(unittest.TestCase):
             "src/02_openalex_pilot.py",
             "src/03_full_search_and_dedup.py",
             "src/03b_prioritize_screening.py",
+            "src/03c_screen_p1_high.py",
             "scripts/audit_manuscript.py",
         ]
         for rel in targets:
@@ -92,6 +93,7 @@ class TestPipelineScaffold(unittest.TestCase):
         )
         self.assertIn("drive.mount", joined2)
         self.assertIn("03b_prioritize_screening.py", joined2)
+        self.assertIn("03c_screen_p1_high.py", joined2)
         self.assertIn("04_meta_analysis.R", joined2)
         self.assertNotIn("return result", joined2)
         self.assertTrue((REPO_ROOT / "src/04_meta_analysis.R").is_file())
@@ -122,6 +124,63 @@ class TestPipelineScaffold(unittest.TestCase):
         self.assertTrue(any("groundbreaking" in i for i in issues))
         self.assertTrue(any("delve" in i for i in issues))
         self.assertTrue(any("exceeds limit" in i for i in issues))
+
+    def test_p1_screening_decisions_and_application(self) -> None:
+        mod = _load_module("screen_p1", "src/03c_screen_p1_high.py")
+        decisions_path = REPO_ROOT / "config/p1_screening_decisions.yaml"
+        self.assertTrue(decisions_path.is_file())
+        decisions = mod.load_decisions(decisions_path)
+        self.assertEqual(len(decisions), 40)
+        n_inc = sum(1 for d in decisions.values() if d["screen_decision"] == "include")
+        n_exc = sum(1 for d in decisions.values() if d["screen_decision"] == "exclude")
+        self.assertEqual(n_inc, 8)
+        self.assertEqual(n_exc, 32)
+
+        synthetic_rows = [
+            {
+                "record_id": rec_id,
+                "priority_tier": "P1_high",
+                "priority_score": "10",
+                "publication_year": "2025",
+                "doi": "",
+                "title": f"Title {rec_id}",
+                "venue": "Venue",
+                "screen_decision": "",
+                "exclude_reason": "",
+                "schedule_type_hint": "",
+                "notes": "",
+            }
+            for rec_id in decisions
+        ]
+        synthetic_rows.append(
+            {
+                "record_id": "REC_99999",
+                "priority_tier": "P2_medium",
+                "priority_score": "7",
+                "publication_year": "2024",
+                "doi": "",
+                "title": "Non-P1 row",
+                "venue": "Venue",
+                "screen_decision": "",
+                "exclude_reason": "",
+                "schedule_type_hint": "",
+                "notes": "untouched",
+            }
+        )
+
+        updated, log_rows = mod.apply_p1_decisions(synthetic_rows, decisions)
+        self.assertEqual(len(updated), 41)
+        self.assertEqual(len(log_rows), 40)
+        p2_row = updated[-1]
+        self.assertEqual(p2_row["record_id"], "REC_99999")
+        self.assertEqual(p2_row["screen_decision"], "")
+        self.assertEqual(p2_row["notes"], "untouched")
+        self.assertEqual(updated[0]["screen_decision"], decisions[updated[0]["record_id"]]["screen_decision"])
+
+        summary = mod.build_summary_rows(log_rows)
+        self.assertEqual(summary[0]["screen_decision"], "include")
+        self.assertEqual(summary[0]["count"], 8)
+        self.assertEqual(sum(r["count"] for r in summary), 40)
 
 
 if __name__ == "__main__":

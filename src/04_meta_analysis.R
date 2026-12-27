@@ -1,22 +1,28 @@
 #!/usr/bin/env Rscript
 # 04_meta_analysis.R
-# Outcome-separated three-level meta-analysis (REML + CR2 RVE)
-# integrated with OECD annual hours & Eurostat lfsa_ewhun2 baseline panels.
+# Three-level REML + CR2 cluster-robust meta-analysis separating
+# pay-preserving/hour-reduction schedules from compressed workweeks,
+# integrated with OECD annual hours & Eurostat lfsa_ewhun2 panels.
 #
 # Inputs:
-#   - data/processed/coded_studies.csv (copied & completed from protocol/coding_sheet_template.csv)
-#   - data/processed/oecd_annual_hours_clean.csv (optional, from src/01_fetch_macro_hours.py)
-#   - data/processed/eurostat_lfsa_ewhun2_clean.csv (optional, from src/01_fetch_macro_hours.py)
+#   - data/processed/coded_studies.csv
+#   - data/processed/oecd_annual_hours_clean.csv (optional)
+#   - data/processed/eurostat_lfsa_ewhun2_clean.csv (optional)
 #
-# Outputs (audited):
-#   - audited_outputs/tables/meta_pooled_results.csv
-#   - audited_outputs/tables/meta_moderator_tests.csv
-#   - audited_outputs/tables/meta_publication_bias.csv
-#   - audited_outputs/tables/meta_leave_one_out.csv
-#   - audited_outputs/figures/forest_<outcome_domain>.png (300 DPI)
-#   - audited_outputs/figures/funnel_<outcome_domain>.png (300 DPI)
+# Outputs (audited CSVs in audited_outputs/tables/):
+#   - macro_panel_merge_summary.csv
+#   - meta_pooled_results.csv
+#   - meta_moderator_tests.csv
+#   - meta_publication_bias.csv
+#   - meta_leave_one_out.csv
+#   - meta_sensitivity_checks.csv
 
 set.seed(42)
+
+user_lib <- path.expand("~/R/library")
+if (dir.exists(user_lib)) {
+  .libPaths(c(user_lib, .libPaths()))
+}
 
 required_pkgs <- c("metafor", "clubSandwich")
 missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
@@ -39,31 +45,29 @@ coded_path <- "data/processed/coded_studies.csv"
 oecd_path <- "data/processed/oecd_annual_hours_clean.csv"
 eurostat_path <- "data/processed/eurostat_lfsa_ewhun2_clean.csv"
 out_tables <- "audited_outputs/tables"
-out_figs <- "audited_outputs/figures"
-
 dir.create(out_tables, recursive = TRUE, showWarnings = FALSE)
-dir.create(out_figs, recursive = TRUE, showWarnings = FALSE)
 
 if (!file.exists(coded_path)) {
-  message("[INFO] Coded dataset not found: ", coded_path)
-  message("[INFO] Copy protocol/coding_sheet_template.csv -> data/processed/coded_studies.csv after screening.")
-  quit(save = "no", status = 0)
+  stop("Coded dataset not found: ", coded_path, call. = FALSE)
 }
 
 df <- read.csv(coded_path, stringsAsFactors = FALSE, na.strings = c("", "NA", "NaN"))
 if (nrow(df) == 0) {
-  message("[INFO] data/processed/coded_studies.csv is empty (0 rows). Add coded studies and re-run.")
-  quit(save = "no", status = 0)
+  stop("Coded dataset is empty: ", coded_path, call. = FALSE)
 }
 
-# Assign unique effect-size ID for three-level nesting (study_id / effect_id)
+# Cluster identifier (independent trial cohort)
+if (!("trial_cluster_id" %in% names(df))) {
+  df$trial_cluster_id <- df$study_id
+}
+df$trial_cluster_id[is.na(df$trial_cluster_id) | df$trial_cluster_id == ""] <- df$study_id[is.na(df$trial_cluster_id) | df$trial_cluster_id == ""]
 df$effect_id <- seq_len(nrow(df))
 
-# Numeric coercion helper
+# Numeric coercion
 num_cols <- c(
-  "hedges_g", "hedges_g_var", "hours_cut_weekly", "follow_up_months",
-  "mean_pre", "sd_pre", "n_pre", "mean_post", "sd_post", "n_post",
-  "data_collection_year"
+  "hedges_g", "hedges_g_var", "hedges_g_var_r30", "hedges_g_var_r70",
+  "hours_before_weekly", "hours_after_weekly", "hours_cut_weekly",
+  "follow_up_months", "data_collection_year"
 )
 for (col in num_cols) {
   if (col %in% names(df)) {
@@ -71,48 +75,24 @@ for (col in num_cols) {
   }
 }
 
-# Derive Hedges' g (SMD) from pre/post M, SD, N where direct g is missing
-need_calc <- (is.na(df$hedges_g) | is.na(df$hedges_g_var)) &
-  !is.na(df$mean_pre) & !is.na(df$sd_pre) & !is.na(df$n_pre) &
-  !is.na(df$mean_post) & !is.na(df$sd_post) & !is.na(df$n_post)
-
-if (any(need_calc)) {
-  es <- escalc(
-    measure = "SMD",
-    m1i = df$mean_post[need_calc],
-    sd1i = df$sd_post[need_calc],
-    n1i = df$n_post[need_calc],
-    m2i = df$mean_pre[need_calc],
-    sd2i = df$sd_pre[need_calc],
-    n2i = df$n_pre[need_calc]
-  )
-  df$hedges_g[need_calc] <- as.numeric(es$yi)
-  df$hedges_g_var[need_calc] <- as.numeric(es$vi)
-}
-
 df$yi <- df$hedges_g
 df$vi <- df$hedges_g_var
 df <- df[!is.na(df$yi) & !is.na(df$vi) & df$vi > 0, , drop = FALSE]
+df$sei <- sqrt(df$vi)
+df$is_controlled_longitudinal <- df$study_design %in% c("rct", "cluster_rct", "quasi_experimental_controlled")
 
-if (nrow(df) < 3) {
-  message("[INFO] Fewer than 3 valid effect sizes (", nrow(df), "). Meta-analysis skipped.")
-  quit(save = "no", status = 0)
-}
+# ---- Macro Baseline Working Hours Merge (lag 0..2 years) ----
+attach_oecd <- function(studies, panel_path, max_lag = 2) {
+  studies$oecd_baseline_annual_hours <- NA_real_
+  studies$oecd_match_year <- NA_integer_
+  studies$oecd_lag_years <- NA_integer_
+  if (!file.exists(panel_path)) return(studies)
 
-# Merge macro baseline working hours (with fallback year lag <= 2 years)
-attach_baseline <- function(studies, panel_path, value_col, out_col, max_lag = 2) {
-  studies[[out_col]] <- NA_real_
-  if (!file.exists(panel_path) || !("iso3_country_code" %in% names(studies))) {
-    return(studies)
-  }
   panel <- read.csv(panel_path, stringsAsFactors = FALSE)
-  if (!all(c("iso3_country_code", "data_collection_year", value_col) %in% names(panel))) {
-    return(studies)
-  }
   panel$data_collection_year <- suppressWarnings(as.integer(panel$data_collection_year))
-  panel[[value_col]] <- suppressWarnings(as.numeric(panel[[value_col]]))
+  panel$avg_annual_hours_actually_worked <- suppressWarnings(as.numeric(panel$avg_annual_hours_actually_worked))
   panel_agg <- aggregate(
-    panel[[value_col]],
+    panel$avg_annual_hours_actually_worked,
     by = list(iso3 = panel$iso3_country_code, year = panel$data_collection_year),
     FUN = function(x) mean(x, na.rm = TRUE)
   )
@@ -123,9 +103,11 @@ attach_baseline <- function(studies, panel_path, value_col, out_col, max_lag = 2
     yr <- suppressWarnings(as.integer(studies$data_collection_year[i]))
     if (is.na(iso) || iso == "" || is.na(yr)) next
     for (lag in 0:max_lag) {
-      hit <- panel_agg[panel_agg$iso3 == iso & panel_agg$year == (yr - lag), "val"]
-      if (length(hit) > 0 && is.finite(hit[1])) {
-        studies[[out_col]][i] <- hit[1]
+      hit <- panel_agg[panel_agg$iso3 == iso & panel_agg$year == (yr - lag), ]
+      if (nrow(hit) > 0 && is.finite(hit$val[1])) {
+        studies$oecd_baseline_annual_hours[i] <- hit$val[1]
+        studies$oecd_match_year[i] <- hit$year[1]
+        studies$oecd_lag_years[i] <- lag
         break
       }
     }
@@ -133,187 +115,511 @@ attach_baseline <- function(studies, panel_path, value_col, out_col, max_lag = 2
   studies
 }
 
-df <- attach_baseline(df, oecd_path, "avg_annual_hours_actually_worked", "oecd_baseline_annual_hours")
-df <- attach_baseline(df, eurostat_path, "avg_usual_weekly_hours", "eurostat_baseline_weekly_hours")
+attach_eurostat <- function(studies, panel_path, max_lag = 2) {
+  studies$eurostat_baseline_weekly_hours <- NA_real_
+  studies$eurostat_match_year <- NA_integer_
+  studies$eurostat_lag_years <- NA_integer_
+  if (!file.exists(panel_path)) return(studies)
 
-# Helper: compute Higgins' I^2 split across Level 2 (within-study) and Level 3 (between-study)
-compute_i2_3level <- function(fit, vi) {
-  W <- diag(1 / vi)
-  X <- model.matrix(fit)
-  P <- W - W %*% X %*% solve(t(X) %*% W %*% X) %*% t(X) %*% W
-  k <- fit$k
-  p <- fit$p
-  v_typ <- (k - p) / sum(diag(P))
-  s2 <- fit$sigma2
-  total_var <- sum(s2) + v_typ
-  list(
-    i2_level2_pct = 100 * s2[2] / total_var,
-    i2_level3_pct = 100 * s2[1] / total_var,
-    i2_total_pct = 100 * sum(s2) / total_var
+  panel <- read.csv(panel_path, stringsAsFactors = FALSE, colClasses = "character", na.strings = c("", "NA", "NaN"))
+  # Strict Eurostat LFS filter: total economy, employees+self-employed (EMP), full-time, age 15-64, total sex
+  keep <- !is.na(panel$nace_r2) & panel$nace_r2 == "TOTAL" &
+    !is.na(panel$wstatus) & panel$wstatus == "EMP" &
+    !is.na(panel$worktime) & panel$worktime == "FT" &
+    !is.na(panel$age) & panel$age == "Y15-64" &
+    !is.na(panel$sex) & panel$sex == "T"
+  panel <- panel[keep, , drop = FALSE]
+  if (nrow(panel) == 0) return(studies)
+  panel$data_collection_year <- suppressWarnings(as.integer(panel$data_collection_year))
+  panel$avg_usual_weekly_hours <- suppressWarnings(as.numeric(panel$avg_usual_weekly_hours))
+  panel_agg <- aggregate(
+    panel$avg_usual_weekly_hours,
+    by = list(iso3 = panel$iso3_country_code, year = panel$data_collection_year),
+    FUN = function(x) mean(x, na.rm = TRUE)
   )
+  names(panel_agg)[3] <- "val"
+
+  for (i in seq_len(nrow(studies))) {
+    iso <- studies$iso3_country_code[i]
+    yr <- suppressWarnings(as.integer(studies$data_collection_year[i]))
+    if (is.na(iso) || iso == "" || is.na(yr)) next
+    for (lag in 0:max_lag) {
+      hit <- panel_agg[panel_agg$iso3 == iso & panel_agg$year == (yr - lag), ]
+      if (nrow(hit) > 0 && is.finite(hit$val[1])) {
+        studies$eurostat_baseline_weekly_hours[i] <- hit$val[1]
+        studies$eurostat_match_year[i] <- hit$year[1]
+        studies$eurostat_lag_years[i] <- lag
+        break
+      }
+    }
+  }
+  studies
 }
 
-domains <- unique(df$outcome_domain)
-domains <- domains[!is.na(domains) & domains != ""]
+df <- attach_oecd(df, oecd_path)
+df <- attach_eurostat(df, eurostat_path)
 
-pooled_rows <- list()
-mod_rows <- list()
-bias_rows <- list()
-loo_rows <- list()
+# Save macro merge summary (one row per study/cluster/year combination)
+macro_cols <- c(
+  "trial_cluster_id", "study_id", "iso3_country_code", "data_collection_year",
+  "schedule_type", "hours_before_weekly", "hours_cut_weekly",
+  "oecd_baseline_annual_hours", "oecd_match_year", "oecd_lag_years",
+  "eurostat_baseline_weekly_hours", "eurostat_match_year", "eurostat_lag_years"
+)
+macro_summary <- unique(df[, macro_cols, drop = FALSE])
+macro_summary <- macro_summary[order(macro_summary$schedule_type, macro_summary$trial_cluster_id, macro_summary$data_collection_year), ]
+write.csv(macro_summary, file.path(out_tables, "macro_panel_merge_summary.csv"), row.names = FALSE)
 
-for (dom in domains) {
-  sub <- df[df$outcome_domain == dom, , drop = FALSE]
-  n_studies <- length(unique(sub$study_id))
+# ---- Helpers ----
+safe_round <- function(x, d = 5) {
+  if (is.null(x) || length(x) == 0 || !is.finite(x[1])) return(NA_real_)
+  round(as.numeric(x[1]), d)
+}
+
+compute_i2_3level <- function(fit, vi) {
+  out <- list(i2_l2 = NA_real_, i2_l3 = NA_real_, i2_tot = NA_real_)
+  tryCatch({
+    W <- diag(1 / vi, nrow = length(vi))
+    X <- model.matrix(fit)
+    XtWX_inv <- solve(t(X) %*% W %*% X)
+    P <- W - W %*% X %*% XtWX_inv %*% t(X) %*% W
+    trP <- sum(diag(P))
+    if (!is.finite(trP) || trP <= 0) return(out)
+    v_typ <- (fit$k - fit$p) / trP
+    s2 <- fit$sigma2
+    tot <- sum(s2) + v_typ
+    if (!is.finite(tot) || tot <= 0) return(out)
+    out$i2_l3 <- 100 * s2[1] / tot
+    out$i2_l2 <- 100 * s2[2] / tot
+    out$i2_tot <- 100 * sum(s2) / tot
+    out
+  }, error = function(e) out)
+}
+
+fit_pooled_stratum <- function(sub, stratum_label, domain_label, schedule_label = "all", source_label = "all", yi_col = "yi", vi_col = "vi") {
+  sub$yi_use <- sub[[yi_col]]
+  sub$vi_use <- sub[[vi_col]]
+  sub <- sub[!is.na(sub$yi_use) & !is.na(sub$vi_use) & sub$vi_use > 0, , drop = FALSE]
   k_es <- nrow(sub)
-  if (k_es < 3 || n_studies < 2) {
-    message("[SKIP] Domain '", dom, "' has insufficient data (studies=", n_studies, ", k=", k_es, ").")
-    next
+  n_papers <- length(unique(sub$study_id))
+  n_clusters <- length(unique(sub$trial_cluster_id))
+  if (k_es < 2) return(NULL)
+
+  use_3level <- (n_clusters >= 2 && k_es >= 3)
+  model_type <- if (use_3level) "3level_REML" else "2level_REML"
+
+  fit <- NULL
+  if (use_3level) {
+    fit <- tryCatch(
+      rma.mv(
+        yi = yi_use, V = vi_use,
+        random = ~ 1 | trial_cluster_id / effect_id,
+        data = sub, method = "REML", test = "t",
+        control = list(optimizer = "optim")
+      ),
+      error = function(e) {
+        tryCatch(
+          rma.mv(
+            yi = yi_use, V = vi_use,
+            random = ~ 1 | trial_cluster_id / effect_id,
+            data = sub, method = "REML", test = "t",
+            control = list(optimizer = "nlminb")
+          ),
+          error = function(e2) NULL
+        )
+      }
+    )
+  }
+  if (is.null(fit)) {
+    model_type <- "2level_REML_fallback"
+    fit <- tryCatch(
+      rma(yi = yi_use, vi = vi_use, data = sub, method = "REML", test = "t"),
+      error = function(e) NULL
+    )
+  }
+  if (is.null(fit)) return(NULL)
+
+  se_cr2 <- df_cr2 <- p_cr2 <- ci_lb_cr2 <- ci_ub_cr2 <- NA_real_
+  if (use_3level && inherits(fit, "rma.mv") && n_clusters >= 3) {
+    ct <- tryCatch(coef_test(fit, vcov = "CR2", cluster = sub$trial_cluster_id), error = function(e) NULL)
+    ci <- tryCatch(conf_int(fit, vcov = "CR2", cluster = sub$trial_cluster_id), error = function(e) NULL)
+    if (!is.null(ct) && nrow(ct) >= 1) {
+      se_cr2 <- safe_round(ct$SE[1])
+      df_cr2 <- safe_round(ct$df_Satt[1], 3)
+      p_cr2 <- safe_round(ct$p_Satt[1], 6)
+    }
+    if (!is.null(ci) && nrow(ci) >= 1) {
+      ci_lb_cr2 <- safe_round(ci$CI_L[1])
+      ci_ub_cr2 <- safe_round(ci$CI_U[1])
+    }
   }
 
-  fit <- tryCatch(
-    rma.mv(
-      yi = yi,
-      V = vi,
-      random = ~ 1 | study_id / effect_id,
-      data = sub,
-      method = "REML",
-      test = "t"
-    ),
-    error = function(e) {
-      message("[WARN] 3-level model failed for '", dom, "': ", e$message)
-      NULL
-    }
-  )
-  if (is.null(fit)) next
+  pred <- tryCatch(predict(fit), error = function(e) list(pi.lb = NA_real_, pi.ub = NA_real_))
+  if (inherits(fit, "rma.mv")) {
+    i2 <- compute_i2_3level(fit, sub$vi_use)
+    s2_l3 <- safe_round(fit$sigma2[1], 6)
+    s2_l2 <- safe_round(fit$sigma2[2], 6)
+    i2_l3 <- safe_round(i2$i2_l3, 2)
+    i2_l2 <- safe_round(i2$i2_l2, 2)
+    i2_tot <- safe_round(i2$i2_tot, 2)
+  } else {
+    s2_l3 <- safe_round(fit$tau2, 6)
+    s2_l2 <- 0.0
+    i2_l3 <- safe_round(fit$I2, 2)
+    i2_l2 <- 0.0
+    i2_tot <- safe_round(fit$I2, 2)
+  }
 
-  cr2 <- tryCatch(
-    coef_test(fit, vcov = "CR2", cluster = sub$study_id),
-    error = function(e) NULL
-  )
-  i2 <- compute_i2_3level(fit, sub$vi)
-  pred <- predict(fit)
-
-  pooled_rows[[length(pooled_rows) + 1]] <- data.frame(
-    outcome_domain = dom,
-    n_studies = n_studies,
+  data.frame(
+    stratum = stratum_label,
+    outcome_domain = domain_label,
+    schedule_type = schedule_label,
+    outcome_source = source_label,
+    n_papers = n_papers,
+    n_clusters = n_clusters,
     k_effect_sizes = k_es,
-    hedges_g = as.numeric(fit$beta[1]),
-    se_reml = as.numeric(fit$se[1]),
-    p_reml = as.numeric(fit$pval[1]),
-    se_cr2 = if (!is.null(cr2)) as.numeric(cr2$SE[1]) else NA_real_,
-    p_cr2 = if (!is.null(cr2)) as.numeric(cr2$p_Satt[1]) else NA_real_,
-    ci_lb = as.numeric(fit$ci.lb[1]),
-    ci_ub = as.numeric(fit$ci.ub[1]),
-    pi_lb = as.numeric(pred$pi.lb),
-    pi_ub = as.numeric(pred$pi.ub),
-    q_stat = as.numeric(fit$QE),
-    q_pval = as.numeric(fit$QEp),
-    sigma2_between_study = as.numeric(fit$sigma2[1]),
-    sigma2_within_study = as.numeric(fit$sigma2[2]),
-    i2_level3_pct = i2$i2_level3_pct,
-    i2_level2_pct = i2$i2_level2_pct,
-    i2_total_pct = i2$i2_total_pct,
+    hedges_g = safe_round(fit$beta[1]),
+    se_reml = safe_round(fit$se[1]),
+    p_reml = safe_round(fit$pval[1], 6),
+    ci_lb_reml = safe_round(fit$ci.lb[1]),
+    ci_ub_reml = safe_round(fit$ci.ub[1]),
+    se_cr2 = se_cr2,
+    df_cr2 = df_cr2,
+    p_cr2 = p_cr2,
+    ci_lb_cr2 = ci_lb_cr2,
+    ci_ub_cr2 = ci_ub_cr2,
+    pi_lb = safe_round(pred$pi.lb),
+    pi_ub = safe_round(pred$pi.ub),
+    q_stat = safe_round(fit$QE, 3),
+    q_pval = safe_round(fit$QEp, 6),
+    sigma2_l3 = s2_l3,
+    sigma2_l2 = s2_l2,
+    i2_level3_pct = i2_l3,
+    i2_level2_pct = i2_l2,
+    i2_total_pct = i2_tot,
+    model_type = model_type,
     stringsAsFactors = FALSE
   )
+}
 
-  # Publication bias: multilevel Egger-type test using SE = sqrt(vi)
-  sub$sei <- sqrt(sub$vi)
-  egger <- tryCatch(
-    rma.mv(
-      yi = yi,
-      V = vi,
-      mods = ~ sei,
-      random = ~ 1 | study_id / effect_id,
-      data = sub,
-      method = "REML",
-      test = "t"
-    ),
+# ---- 1. Pooled Results (Overall + Stratified) ----
+pooled_rows <- list()
+domains <- c("wellbeing_burnout", "productivity", "job_satisfaction_retention")
+
+# (a) Overall by domain + all combined
+for (dom in domains) {
+  r <- fit_pooled_stratum(df[df$outcome_domain == dom, ], paste0("domain__", dom), dom, "all", "all")
+  if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+}
+r_all <- fit_pooled_stratum(df, "domain__all_outcomes_combined", "all_outcomes_combined", "all", "all")
+if (!is.null(r_all)) pooled_rows[[length(pooled_rows) + 1]] <- r_all
+
+# (b) Domain x schedule_type
+for (dom in c(domains, "all_outcomes_combined")) {
+  dsub <- if (dom == "all_outcomes_combined") df else df[df$outcome_domain == dom, ]
+  for (sch in c("hour_reduction", "compressed")) {
+    ssub <- dsub[dsub$schedule_type == sch, ]
+    r <- fit_pooled_stratum(ssub, paste0(dom, "__", sch), dom, sch, "all")
+    if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+  }
+}
+
+# (c) Domain x outcome_source and schedule_type x outcome_source
+for (dom in c(domains, "all_outcomes_combined")) {
+  dsub <- if (dom == "all_outcomes_combined") df else df[df$outcome_domain == dom, ]
+  for (src in c("self_reported", "objective")) {
+    ssub <- dsub[dsub$outcome_source == src, ]
+    r <- fit_pooled_stratum(ssub, paste0(dom, "__source_", src), dom, "all", src)
+    if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+  }
+}
+for (sch in c("hour_reduction", "compressed")) {
+  for (src in c("self_reported", "objective")) {
+    ssub <- df[df$schedule_type == sch & df$outcome_source == src, ]
+    r <- fit_pooled_stratum(ssub, paste0("all_outcomes__", sch, "__", src), "all_outcomes_combined", sch, src)
+    if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+  }
+}
+
+# (d) Key selection_type / design / follow-up subgroups (for Figure 3)
+df$followup_band <- ifelse(df$follow_up_months <= 6, "0_to_6m", "over_6m")
+for (grp_col in c("selection_type", "study_design", "followup_band", "pay_maintained")) {
+  vals <- sort(unique(na.omit(df[[grp_col]])))
+  for (v in vals) {
+    ssub <- df[df[[grp_col]] == v, ]
+    r <- fit_pooled_stratum(ssub, paste0("subgroup__", grp_col, "_", v), "all_outcomes_combined", "all", v)
+    if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+  }
+}
+# Well-being specific subgroups
+wb <- df[df$outcome_domain == "wellbeing_burnout", ]
+for (sel in c("opt_in", "policy_mandatory")) {
+  r <- fit_pooled_stratum(wb[wb$selection_type == sel, ], paste0("wb_sel__", sel), "wellbeing_burnout", "all", sel)
+  if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+}
+for (fb in c("0_to_6m", "over_6m")) {
+  r <- fit_pooled_stratum(wb[wb$followup_band == fb, ], paste0("wb_fu__", fb), "wellbeing_burnout", "all", fb)
+  if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+}
+# Compressed 10h vs 12h descriptive split (Amendola 4x10h rows ES18,ES19,ES22 vs 12h rows)
+is_10h <- df$es_id %in% c("ES18", "ES19", "ES22")
+if (sum(is_10h) >= 2) {
+  r10 <- fit_pooled_stratum(df[is_10h, ], "compressed_4x10h_subset", "all_outcomes_combined", "compressed_10h", "mixed")
+  if (!is.null(r10)) pooled_rows[[length(pooled_rows) + 1]] <- r10
+  r12 <- fit_pooled_stratum(df[df$schedule_type == "compressed" & !is_10h, ], "compressed_12h_subset", "all_outcomes_combined", "compressed_12h", "mixed")
+  if (!is.null(r12)) pooled_rows[[length(pooled_rows) + 1]] <- r12
+}
+
+pooled_df <- do.call(rbind, pooled_rows)
+write.csv(pooled_df, file.path(out_tables, "meta_pooled_results.csv"), row.names = FALSE)
+
+# ---- 2. Moderator & Cross-Level Meta-Regression Tests ----
+mod_rows <- list()
+mods_to_test <- c(
+  "schedule_type", "pay_maintained", "hours_cut_weekly", "follow_up_months",
+  "outcome_source", "selection_type", "is_controlled_longitudinal",
+  "oecd_baseline_annual_hours", "eurostat_baseline_weekly_hours"
+)
+
+run_mod <- function(sub, dom_label, mod_name, formula_str) {
+  vars <- all.vars(as.formula(formula_str))
+  msub <- sub
+  for (v in vars) {
+    if (!(v %in% names(msub))) return(NULL)
+    msub <- msub[!is.na(msub[[v]]) & msub[[v]] != "", , drop = FALSE]
+  }
+  if (nrow(msub) < 5 || length(unique(msub$trial_cluster_id)) < 3) return(NULL)
+  for (v in vars) {
+    if (length(unique(msub[[v]])) < 2) return(NULL)
+  }
+
+  # Null model on exact same rows for pseudo-R2
+  fit0 <- tryCatch(
+    rma.mv(yi = yi, V = vi, random = ~ 1 | trial_cluster_id / effect_id, data = msub, method = "REML", test = "t"),
     error = function(e) NULL
   )
-  if (!is.null(egger)) {
-    bias_rows[[length(bias_rows) + 1]] <- data.frame(
-      outcome_domain = dom,
-      k_effect_sizes = k_es,
-      egger_slope = as.numeric(egger$beta[2]),
-      egger_se = as.numeric(egger$se[2]),
-      egger_pval = as.numeric(egger$pval[2]),
-      stringsAsFactors = FALSE
-    )
+  mfit <- tryCatch(
+    rma.mv(yi = yi, V = vi, mods = as.formula(formula_str), random = ~ 1 | trial_cluster_id / effect_id, data = msub, method = "REML", test = "t"),
+    error = function(e) NULL
+  )
+  if (is.null(mfit)) return(NULL)
+
+  # Grab focal slope (last coefficient for interaction, else 2nd)
+  idx <- if (length(mfit$beta) >= 2) length(mfit$beta) else 1
+  if (!grepl("\\*", formula_str) && length(mfit$beta) >= 2) idx <- 2
+
+  ct <- tryCatch(coef_test(mfit, vcov = "CR2", cluster = msub$trial_cluster_id), error = function(e) NULL)
+  se_cr2 <- if (!is.null(ct) && nrow(ct) >= idx) safe_round(ct$SE[idx]) else NA_real_
+  p_cr2 <- if (!is.null(ct) && nrow(ct) >= idx) safe_round(ct$p_Satt[idx], 6) else NA_real_
+
+  r2_pct <- NA_real_
+  if (!is.null(fit0) && sum(fit0$sigma2) > 0) {
+    r2_pct <- safe_round(max(0, 100 * (sum(fit0$sigma2) - sum(mfit$sigma2)) / sum(fit0$sigma2)), 2)
   }
 
-  # Moderator tests (schedule_type, pay_maintained, selection_type, oecd_baseline_annual_hours)
-  for (mod_name in c("schedule_type", "pay_maintained", "selection_type", "hours_cut_weekly", "follow_up_months", "oecd_baseline_annual_hours")) {
-    if (!(mod_name %in% names(sub))) next
-    msub <- sub[!is.na(sub[[mod_name]]) & sub[[mod_name]] != "", , drop = FALSE]
-    if (nrow(msub) < 4 || length(unique(msub[[mod_name]])) < 2) next
-    form <- as.formula(paste("~", mod_name))
-    mfit <- tryCatch(
-      rma.mv(
-        yi = yi,
-        V = vi,
-        mods = form,
-        random = ~ 1 | study_id / effect_id,
-        data = msub,
-        method = "REML",
-        test = "t"
-      ),
-      error = function(e) NULL
-    )
-    if (!is.null(mfit)) {
-      mod_rows[[length(mod_rows) + 1]] <- data.frame(
-        outcome_domain = dom,
-        moderator = mod_name,
-        k_used = nrow(msub),
-        qm_stat = as.numeric(mfit$QM),
-        qm_df = as.numeric(mfit$QMdf[1]),
-        qm_pval = as.numeric(mfit$QMp),
-        stringsAsFactors = FALSE
-      )
-    }
-  }
+  # Also report model coefficient label
+  coef_lbl <- rownames(mfit$beta)[idx]
 
-  # Leave-one-study-out sensitivity
-  for (st in unique(sub$study_id)) {
-    lsub <- sub[sub$study_id != st, , drop = FALSE]
-    if (nrow(lsub) < 2 || length(unique(lsub$study_id)) < 2) next
-    lfit <- tryCatch(
-      rma.mv(yi = yi, V = vi, random = ~ 1 | study_id / effect_id, data = lsub, method = "REML", test = "t"),
-      error = function(e) NULL
-    )
-    if (!is.null(lfit)) {
-      loo_rows[[length(loo_rows) + 1]] <- data.frame(
-        outcome_domain = dom,
-        omitted_study_id = st,
-        hedges_g = as.numeric(lfit$beta[1]),
-        ci_lb = as.numeric(lfit$ci.lb[1]),
-        ci_ub = as.numeric(lfit$ci.ub[1]),
-        stringsAsFactors = FALSE
-      )
-    }
-  }
-
-  # Save 300 DPI forest & contour-enhanced funnel plots
-  safe_dom <- gsub("[^a-zA-Z0-9_-]", "_", dom)
-  png(file.path(out_figs, paste0("forest_", safe_dom, ".png")), width = 2400, height = max(1400, 120 * k_es + 600), res = 300)
-  forest(fit, slab = paste0(sub$study_id, " (", sub$year, ")"), xlab = "Hedges' g", main = paste("3-Level Meta-Analysis:", dom))
-  dev.off()
-
-  png(file.path(out_figs, paste0("funnel_", safe_dom, ".png")), width = 2000, height = 1600, res = 300)
-  funnel(fit, level = c(90, 95, 99), shade = c("white", "gray75", "gray55"), refline = 0, legend = TRUE, main = paste("Contour-Enhanced Funnel:", dom))
-  dev.off()
+  data.frame(
+    outcome_domain = dom_label,
+    moderator = mod_name,
+    focal_term = coef_lbl,
+    k_used = nrow(msub),
+    n_clusters = length(unique(msub$trial_cluster_id)),
+    slope_or_diff = safe_round(mfit$beta[idx]),
+    se_reml = safe_round(mfit$se[idx]),
+    p_reml = safe_round(mfit$pval[idx], 6),
+    se_cr2 = se_cr2,
+    p_cr2 = p_cr2,
+    qm_stat = safe_round(mfit$QM, 3),
+    qm_df = safe_round(mfit$QMdf[1], 1),
+    qm_pval = safe_round(mfit$QMp, 6),
+    r2_pseudo_pct = r2_pct,
+    stringsAsFactors = FALSE
+  )
 }
 
-if (length(pooled_rows) > 0) {
-  write.csv(do.call(rbind, pooled_rows), file.path(out_tables, "meta_pooled_results.csv"), row.names = FALSE)
+for (dom in c("wellbeing_burnout", "productivity", "all_outcomes_combined")) {
+  dsub <- if (dom == "all_outcomes_combined") df else df[df$outcome_domain == dom, ]
+  for (mn in mods_to_test) {
+    r <- run_mod(dsub, dom, mn, paste("~", mn))
+    if (!is.null(r)) mod_rows[[length(mod_rows) + 1]] <- r
+  }
+  # Cross-level interaction: schedule_type * oecd_baseline_annual_hours
+  ri <- run_mod(dsub, dom, "schedule_type_x_oecd_hours", "~ schedule_type * oecd_baseline_annual_hours")
+  if (!is.null(ri)) mod_rows[[length(mod_rows) + 1]] <- ri
 }
+
 if (length(mod_rows) > 0) {
   write.csv(do.call(rbind, mod_rows), file.path(out_tables, "meta_moderator_tests.csv"), row.names = FALSE)
 }
+
+# ---- 3. Publication Bias (Multilevel Egger, PET, PEESE, Step-Function Selection Model) ----
+bias_rows <- list()
+for (dom in c("wellbeing_burnout", "productivity", "all_outcomes_combined")) {
+  bsub <- if (dom == "all_outcomes_combined") df else df[df$outcome_domain == dom, ]
+  k_es <- nrow(bsub)
+  n_cl <- length(unique(bsub$trial_cluster_id))
+  if (k_es < 5 || n_cl < 3) next
+
+  egger <- tryCatch(
+    rma.mv(yi = yi, V = vi, mods = ~ sei, random = ~ 1 | trial_cluster_id / effect_id, data = bsub, method = "REML", test = "t"),
+    error = function(e) NULL
+  )
+  peese <- tryCatch(
+    rma.mv(yi = yi, V = vi, mods = ~ vi, random = ~ 1 | trial_cluster_id / effect_id, data = bsub, method = "REML", test = "t"),
+    error = function(e) NULL
+  )
+
+  # Cluster-level aggregation for univariate step-function selection model
+  agg <- aggregate(
+    cbind(yi, vi) ~ trial_cluster_id,
+    data = bsub,
+    FUN = function(x) mean(x, na.rm = TRUE)
+  )
+  sel_est <- sel_p <- NA_real_
+  if (nrow(agg) >= 5) {
+    ufit <- tryCatch(rma(yi = yi, vi = vi, data = agg, method = "REML"), error = function(e) NULL)
+    if (!is.null(ufit)) {
+      sm <- tryCatch(selmodel(ufit, type = "stepfun", steps = c(0.025)), error = function(e) NULL)
+      if (!is.null(sm)) {
+        sel_est <- safe_round(sm$beta[1])
+        sel_p <- safe_round(sm$pval[1], 6)
+      }
+    }
+  }
+
+  ct_e <- if (!is.null(egger)) tryCatch(coef_test(egger, vcov = "CR2", cluster = bsub$trial_cluster_id), error = function(e) NULL) else NULL
+  ct_p <- if (!is.null(peese)) tryCatch(coef_test(peese, vcov = "CR2", cluster = bsub$trial_cluster_id), error = function(e) NULL) else NULL
+
+  bias_rows[[length(bias_rows) + 1]] <- data.frame(
+    outcome_domain = dom,
+    n_clusters = n_cl,
+    k_effect_sizes = k_es,
+    egger_slope = if (!is.null(egger)) safe_round(egger$beta[2]) else NA_real_,
+    egger_se_reml = if (!is.null(egger)) safe_round(egger$se[2]) else NA_real_,
+    egger_p_reml = if (!is.null(egger)) safe_round(egger$pval[2], 6) else NA_real_,
+    egger_se_cr2 = if (!is.null(ct_e)) safe_round(ct_e$SE[2]) else NA_real_,
+    egger_p_cr2 = if (!is.null(ct_e)) safe_round(ct_e$p_Satt[2], 6) else NA_real_,
+    pet_intercept = if (!is.null(egger)) safe_round(egger$beta[1]) else NA_real_,
+    pet_p_cr2 = if (!is.null(ct_e)) safe_round(ct_e$p_Satt[1], 6) else NA_real_,
+    peese_intercept = if (!is.null(peese)) safe_round(peese$beta[1]) else NA_real_,
+    peese_p_cr2 = if (!is.null(ct_p)) safe_round(ct_p$p_Satt[1], 6) else NA_real_,
+    selmodel_cluster_g = sel_est,
+    selmodel_cluster_p = sel_p,
+    stringsAsFactors = FALSE
+  )
+}
+
 if (length(bias_rows) > 0) {
   write.csv(do.call(rbind, bias_rows), file.path(out_tables, "meta_publication_bias.csv"), row.names = FALSE)
+}
+
+# ---- 4. Leave-One-Cluster-Out Sensitivity ----
+loo_rows <- list()
+loo_targets <- list(
+  list(name = "wellbeing_burnout", sub = df[df$outcome_domain == "wellbeing_burnout", ]),
+  list(name = "productivity", sub = df[df$outcome_domain == "productivity", ]),
+  list(name = "job_satisfaction_retention", sub = df[df$outcome_domain == "job_satisfaction_retention", ]),
+  list(name = "wellbeing_hour_reduction", sub = df[df$outcome_domain == "wellbeing_burnout" & df$schedule_type == "hour_reduction", ]),
+  list(name = "wellbeing_compressed", sub = df[df$outcome_domain == "wellbeing_burnout" & df$schedule_type == "compressed", ])
+)
+for (tgt in loo_targets) {
+  sub <- tgt$sub
+  cls <- unique(sub$trial_cluster_id)
+  if (length(cls) < 3) next
+  for (cl in cls) {
+    lsub <- sub[sub$trial_cluster_id != cl, , drop = FALSE]
+    r <- fit_pooled_stratum(lsub, paste0(tgt$name, "_omit_", cl), tgt$name, "loo", cl)
+    if (!is.null(r)) {
+      loo_rows[[length(loo_rows) + 1]] <- data.frame(
+        stratum = tgt$name,
+        omitted_cluster_id = cl,
+        n_clusters_remaining = r$n_clusters,
+        k_remaining = r$k_effect_sizes,
+        hedges_g = r$hedges_g,
+        ci_lb_reml = r$ci_lb_reml,
+        ci_ub_reml = r$ci_ub_reml,
+        ci_lb_cr2 = r$ci_lb_cr2,
+        ci_ub_cr2 = r$ci_ub_cr2,
+        p_reml = r$p_reml,
+        p_cr2 = r$p_cr2,
+        stringsAsFactors = FALSE
+      )
+    }
+  }
 }
 if (length(loo_rows) > 0) {
   write.csv(do.call(rbind, loo_rows), file.path(out_tables, "meta_leave_one_out.csv"), row.names = FALSE)
 }
 
-message("[DONE] Meta-analysis outputs written to ", out_tables, " and ", out_figs)
+# ---- 5. Robustness & Sensitivity Checks ----
+sens_rows <- list()
+add_sens <- function(check_name, sub, yi_col = "yi", vi_col = "vi") {
+  r <- fit_pooled_stratum(sub, check_name, "sensitivity", "all", "all", yi_col = yi_col, vi_col = vi_col)
+  if (!is.null(r)) {
+    sens_rows[[length(sens_rows) + 1]] <<- data.frame(
+      check_name = check_name,
+      n_papers = r$n_papers,
+      n_clusters = r$n_clusters,
+      k_effect_sizes = r$k_effect_sizes,
+      hedges_g = r$hedges_g,
+      se_reml = r$se_reml,
+      ci_lb_reml = r$ci_lb_reml,
+      ci_ub_reml = r$ci_ub_reml,
+      se_cr2 = r$se_cr2,
+      p_cr2 = r$p_cr2,
+      i2_total_pct = r$i2_total_pct,
+      model_type = r$model_type,
+      stringsAsFactors = FALSE
+    )
+  }
+}
+
+# Pre-post correlation r sensitivity on wellbeing_burnout and hour_reduction wellbeing
+for (r_tag in c("r30", "r50", "r70")) {
+  vi_c <- if (r_tag == "r50") "vi" else paste0("hedges_g_var_", r_tag)
+  add_sens(paste0("wb_all_corr_", r_tag), df[df$outcome_domain == "wellbeing_burnout", ], "yi", vi_c)
+  add_sens(paste0("wb_hour_reduction_corr_", r_tag), df[df$outcome_domain == "wellbeing_burnout" & df$schedule_type == "hour_reduction", ], "yi", vi_c)
+  add_sens(paste0("prod_all_corr_", r_tag), df[df$outcome_domain == "productivity", ], "yi", vi_c)
+}
+
+# Design / pay / selection exclusions
+add_sens("wb_controlled_longitudinal_only", df[df$outcome_domain == "wellbeing_burnout" & df$is_controlled_longitudinal, ])
+add_sens("prod_controlled_longitudinal_only", df[df$outcome_domain == "productivity" & df$is_controlled_longitudinal, ])
+add_sens("prod_excl_amendola_overtime", df[df$outcome_domain == "productivity" & df$es_id != "ES22", ])
+add_sens("all_pay_maintained_only", df[df$pay_maintained == "yes", ])
+add_sens("all_excl_seibt_cross_sectional", df[df$study_id != "Seibt_Kreuzfeld_2023_FPH", ])
+add_sens("wb_policy_mandatory_only", df[df$outcome_domain == "wellbeing_burnout" & df$selection_type == "policy_mandatory", ])
+add_sens("js_excl_seibt_cross_sectional", df[df$outcome_domain == "job_satisfaction_retention" & df$study_id != "Seibt_Kreuzfeld_2023_FPH", ])
+add_sens("hr_pay_maintained_all_domains", df[df$schedule_type == "hour_reduction" & df$pay_maintained == "yes", ])
+
+# Cluster-mean aggregated 2-level REML sensitivity
+for (dom in c("wellbeing_burnout", "productivity", "all_outcomes_combined")) {
+  csub <- if (dom == "all_outcomes_combined") df else df[df$outcome_domain == dom, ]
+  agg <- aggregate(cbind(yi, vi) ~ trial_cluster_id, data = csub, FUN = mean)
+  fit_c <- tryCatch(rma(yi = yi, vi = vi, data = agg, method = "REML", test = "t"), error = function(e) NULL)
+  if (!is.null(fit_c)) {
+    sens_rows[[length(sens_rows) + 1]] <- data.frame(
+      check_name = paste0("cluster_mean_2level_", dom),
+      n_papers = length(unique(csub$study_id)),
+      n_clusters = nrow(agg),
+      k_effect_sizes = nrow(agg),
+      hedges_g = safe_round(fit_c$beta[1]),
+      se_reml = safe_round(fit_c$se[1]),
+      ci_lb_reml = safe_round(fit_c$ci.lb[1]),
+      ci_ub_reml = safe_round(fit_c$ci.ub[1]),
+      se_cr2 = NA_real_,
+      p_cr2 = safe_round(fit_c$pval[1], 6),
+      i2_total_pct = safe_round(fit_c$I2, 2),
+      model_type = "cluster_agg_2level_REML",
+      stringsAsFactors = FALSE
+    )
+  }
+}
+
+if (length(sens_rows) > 0) {
+  write.csv(do.call(rbind, sens_rows), file.path(out_tables, "meta_sensitivity_checks.csv"), row.names = FALSE)
+}
+
+message("[DONE] All meta-analysis tables written to ", out_tables)

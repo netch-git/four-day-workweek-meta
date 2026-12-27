@@ -1,0 +1,708 @@
+{
+  "metadata": {
+    "tier": "P2_medium",
+    "screening_stage": "title_and_abstract",
+    "screening_date": "2026-12-27",
+    "total_records": 116,
+    "included_for_fulltext": 5,
+    "excluded": 111
+  },
+  "decisions": {
+    "REC_00001": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "",
+      "notes": "Cross-sectional preference/attitude survey or non-peer-reviewed report"
+    },
+    "REC_00004": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00073": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00085": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative exploration of 4DWW models in German healthcare"
+    },
+    "REC_00120": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative/perception study without quantitative intervention effect size"
+    },
+    "REC_00243": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00352": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00379": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Secondary review/bibliometric study (title/abstract screen)"
+    },
+    "REC_00414": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00418": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "compressed",
+      "notes": "Stock-market shareholder value event study of Belgium compressed workweek law"
+    },
+    "REC_00423": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00513": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative ethnography of time work under 4-day week"
+    },
+    "REC_00553": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00567": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00630": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00640": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_01236": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "BMJ Open systematic review (Voglino et al. 2022); used for backward citation chasing"
+    },
+    "REC_00738": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00944": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00957": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Secondary review/bibliometric study (title/abstract screen)"
+    },
+    "REC_01211": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00024": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00026": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Secondary review/bibliometric study (title/abstract screen)"
+    },
+    "REC_00063": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00094": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00116": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00146": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00194": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00206": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "COVID-19 longitudinal burnout trends (not 4DWW intervention)"
+    },
+    "REC_00250": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00341": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00424": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Qualitative sociological study of time management"
+    },
+    "REC_00503": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00562": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00584": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Quasi-experimental hours reduction (51.2h to 45.9h) & metabolic syndrome in South Korea (N=371; PMC10024172)"
+    },
+    "REC_00595": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00611": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "COVID-19 furlough shock (involuntary pandemic lockdown, not 4DWW policy)"
+    },
+    "REC_00846": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00005": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00061": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00068": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00105": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00110": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00159": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00160": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00165": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "",
+      "notes": "Cross-sectional preference/attitude survey or non-peer-reviewed report"
+    },
+    "REC_00187": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00211": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00226": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00227": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00256": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00285": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00309": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00364": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00368": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative/perception study without quantitative intervention effect size"
+    },
+    "REC_00406": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00433": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00453": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00456": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00466": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00500": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00541": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "compressed",
+      "notes": "Descriptive faculty retention commentary/survey without pre-post effect sizes"
+    },
+    "REC_01234": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "German teachers reduced-hours study (pay NOT maintained; N=5,905; PMC10710235) — unpaid overtime moderator"
+    },
+    "REC_00645": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00757": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00802": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00839": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_01079": {
+      "screen_decision": "exclude",
+      "exclude_reason": "non_comparative_survey",
+      "schedule_type_hint": "",
+      "notes": "Cross-sectional preference/attitude survey or non-peer-reviewed report"
+    },
+    "REC_01147": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_01180": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Finnish municipal reduced working hours experiments (Anttila et al. 2005); assessed at full-text stage"
+    },
+    "REC_00048": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "hour_reduction",
+      "notes": "Overview/narrative synthesis on Sweden & Norway shortened hours"
+    },
+    "REC_00056": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Clinical neurology symptoms study (not workplace WTR trial)"
+    },
+    "REC_00062": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00064": {
+      "screen_decision": "exclude",
+      "exclude_reason": "secondary_review",
+      "schedule_type_hint": "",
+      "notes": "Secondary review/bibliometric study (title/abstract screen)"
+    },
+    "REC_00153": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00178": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00186": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00204": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00212": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative/perception study without quantitative intervention effect size"
+    },
+    "REC_00215": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00220": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00239": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00272": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00273": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00276": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00292": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00296": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00329": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00336": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00356": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00377": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00400": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "compressed",
+      "notes": "Longitudinal 4-day compressed workweek (N=247, Austria); assessed at full-text stage (pay/SD check)"
+    },
+    "REC_00415": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00417": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00434": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00435": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00444": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00475": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00477": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_00508": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00527": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "",
+      "notes": "Qualitative/perception study without quantitative intervention effect size"
+    },
+    "REC_00536": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00555": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00566": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "General flexible/remote work study without distinct WTR or 4x10h schedule contrast"
+    },
+    "REC_00620": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00797": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    },
+    "REC_00853": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00872": {
+      "screen_decision": "exclude",
+      "exclude_reason": "qualitative_only",
+      "schedule_type_hint": "compressed",
+      "notes": "Qualitative study of employer-imposed compressed schedules"
+    },
+    "REC_00896": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Job rotation RCT (not work-time reduction or compressed week)"
+    },
+    "REC_00921": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_00938": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_01009": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Non-4DWW population, clinical condition, or general flexible work study"
+    },
+    "REC_01156": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_01168": {
+      "screen_decision": "exclude",
+      "exclude_reason": "wrong_intervention_or_outcome",
+      "schedule_type_hint": "",
+      "notes": "Outside PICOS scope upon title/abstract screening (no convertible intervention stats)"
+    },
+    "REC_01181": {
+      "screen_decision": "include",
+      "exclude_reason": "",
+      "schedule_type_hint": "compressed",
+      "notes": "Ontario prison guards 12-h compressed workweek absenteeism study (2005); assessed at full-text stage"
+    },
+    "REC_01223": {
+      "screen_decision": "exclude",
+      "exclude_reason": "conceptual_or_commentary",
+      "schedule_type_hint": "",
+      "notes": "Legal, conceptual, historical, or macro-modeling study"
+    }
+  }
+}

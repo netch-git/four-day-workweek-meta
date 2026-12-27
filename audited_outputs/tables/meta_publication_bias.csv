@@ -1,0 +1,4 @@
+"outcome_domain","n_clusters","k_effect_sizes","egger_slope","egger_se_reml","egger_p_reml","egger_se_cr2","egger_p_cr2","pet_intercept","pet_p_cr2","peese_intercept","peese_p_cr2","selmodel_cluster_g","selmodel_cluster_p"
+"wellbeing_burnout",9,25,-2.72689,1.56559,0.094909,2.64749,0.37154,0.46412,0.163602,0.34517,0.069308,0.16919,0.427027
+"productivity",7,8,2.9916,2.32446,0.245509,2.65765,0.332854,-0.09732,0.543811,-0.03526,0.825615,0.60588,0.074583
+"all_outcomes_combined",13,38,-0.69882,1.23586,0.575275,2.09318,0.748664,0.17868,0.35497,0.16604,0.186362,0.27313,0.155421

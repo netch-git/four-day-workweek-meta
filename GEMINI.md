@@ -67,4 +67,4 @@
   - **RQ2（削減幅と減衰効果）**: 週当たり実労働時間削減幅（1–4h / 5–7h / 8h+）および追跡期間（6か月以内 vs. 1年以上）による規定力
   - **RQ3（国別ベースライン労働時間との交互作用）**: OECD 実労働時間パネル / Eurostat `lfsa_ewhun2` とのクロスレベル検証
   - **H1**（総時間削減の正の効果 vs. 圧縮勤務の減衰・負転）/ **H2**（自己報告 vs. 客観的生産性指標の差）/ **H3**（長時間労働国での改善余地と隠れ残業による相殺）
-- **Frozen Snapshot Date**: `TBD`（本番データ取得時に確定日を記入）
+- **Frozen Snapshot Date**: `2026-12-27` (OpenAlex=1,231, PubMed=60, Crossref=0 [HTTP 429]; OECD=2,308 rows, Eurostat `lfsa_ewhun2`=58,861 raw / 660 filtered rows; 14 reports, 13 trial clusters, 38 effect sizes)

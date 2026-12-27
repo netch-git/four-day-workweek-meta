@@ -1,0 +1,90 @@
+# ==============================================================================
+# Lexical, Stylistic & Template Dictionaries (Ported from ai-rhetoric-vs-substance)
+# ==============================================================================
+# Source repository: https://github.com/netch-git/ai-rhetoric-vs-substance
+# Usage: Loaded by scripts/audit_manuscript.py (v3 strict self-audit).
+
+metadata:
+  version: "1.0.0"
+  source_policy: "netch-git/ai-rhetoric-vs-substance v3 strict self-audit"
+  abstract_min_words: 150
+  abstract_max_words: 250
+
+# 1. Gen-1 Focal AI Markers (target: 0 hits)
+focal_ai_markers:
+  delve: '\bdelv(?:e|es|ed|ing)\b'
+  underscore: '\bunderscor(?:e|es|ed|ing)\b'
+  meticulous: '\bmeticulous(?:ly)?\b'
+  intricate: '\bintricat(?:e|ely)\b|\bintricac(?:y|ies)\b'
+  pivotal: '\bpivotal(?:ly)?\b'
+  tapestry: '\btapestr(?:y|ies)\b'
+  realm: '\brealms?\b'
+  testament: '\btestaments?\b'
+  showcase: '\bshowcas(?:e|es|ed|ing)\b'
+  commendable: '\bcommendabl(?:e|y)\b'
+  crucial: '\bcrucial(?:ly)?\b'
+  boast: '\bboast(?:s|ed|ing)?\b'
+
+# 2. Gen-2 / Camouflage AI Markers (tracked for diagnostics)
+secondary_ai_markers:
+  foster: '\bfoster(?:s|ed|ing)?\b'
+  nuanced: '\bnuanc(?:e|es|ed)\b'
+  multifaceted: '\bmulti[\-\s]?faceted\b'
+  illuminating: '\billuminat(?:e|es|ed|ing)\b'
+  imperative: '\bimperatives?\b'
+  landscape: '\blandscapes?\b'
+  interplay: '\binterplays?\b'
+  additionally: '\badditionally\b'
+  significant: '\bsignificant(?:ly)?\b'
+  effectively: '\beffectively\b'
+  comprehensive: '\bcomprehensive(?:ly)?\b'
+  robust: '\brobust(?:ly|ness)?\b'
+
+# 3. Cliche Implication / Conclusion Markers (target: 0 hits)
+cliche_implication_markers:
+  theoretical_and_practical_implications: '\btheoretical\s+and\s+practical\s+implications?\b'
+  managerial_implications: '\bmanagerial\s+implications?\b'
+  practical_implications: '\bpractical\s+implications?\b'
+  bridges_the_gap: '\bbridg(?:e|es|ed|ing)\s+(?:the|this)\s+(?:research\s+|literature\s+|knowledge\s+)?gap\b'
+  sheds_new_light_on: '\bshed(?:s|ding)?\s+(?:new\s+|fresh\s+)?light\s+on\b'
+  valuable_insights: '\bvaluable\s+insights?\b'
+  actionable_insights: '\bactionable\s+insights?\b'
+  pave_the_way: '\bpav(?:e|es|ed|ing)\s+the\s+way\b'
+
+# 4. Banned Hidden AI Syntactic Tells (16 exact phrases; target: 0 hits)
+banned_syntactic_tells:
+  - "moreover"
+  - "furthermore"
+  - "additionally"
+  - "tapestry"
+  - "nuanced"
+  - "multifaceted"
+  - "foster"
+  - "landscape"
+  - "interplay"
+  - "imperative"
+  - "illuminating"
+  - "yet little is known"
+  - "at the same time"
+  - "meanwhile"
+  - "in this sense"
+  - "practical lesson is straightforward"
+
+# 5. Structural Feature Patterns
+structural_patterns:
+  two_part_title: '[:\u2014\u2013]|\s-\s'
+  word_token: '[A-Za-z]+(?:-[A-Za-z]+)*'
+  long_word_min_chars: 9
+
+# 6. Placeholder & Privacy Guard Patterns (target: 0 hits)
+placeholder_patterns:
+  - '\b(?:TODO|TBD|XXX)\b'
+  - 'replace-with-personal-email'
+  - 'example\.com'
+  - 'register(?:\s+free)?\s+at\s+https://orcid\.org'
+  - 'insert\s+(?:DOI\s+)?prior\s+to\s+submission'
+  - 'to\s+be\s+inserted\s+upon\s+preprint\s+release'
+  - 'Author\s+reminder:'
+  - '\{\{AUTHOR_[A-Z_]+\}\}'
+  - '\{\{PREPRINT_DOI\}\}'
+  - '\{\{REPO_URL\}\}'

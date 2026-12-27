@@ -1,0 +1,17 @@
+"trial_cluster_id","study_id","iso3_country_code","data_collection_year","schedule_type","hours_before_weekly","hours_cut_weekly","oecd_baseline_annual_hours","oecd_match_year","oecd_lag_years","eurostat_baseline_weekly_hours","eurostat_match_year","eurostat_lag_years"
+"DEU_IND_2018","Casjens_2022a_PLOS","DEU",2018,"compressed",40,0,1353.5,2018,0,41,2018,0
+"DEU_IND_2018","Casjens_2022b_PNE","DEU",2018,"compressed",40,0,1353.5,2018,0,41,2018,0
+"FIN_IND_2019","Puttonen_2022_IH","FIN",2019,"compressed",40,0,1513.712,2019,0,40.2,2019,0
+"GBR_ACUTE_2014","DallOra_2019_JONM","GBR",2014,"compressed",37.5,0,1526.888,2014,0,42.9,2014,0
+"GBR_MH_2017","Rodriguez_Santana_2020_IJNS","GBR",2017,"compressed",37.5,0,1522.3305,2017,0,42.6,2017,0
+"ISR_AIR_2018","Shochat_2019_CS","ISR",2018,"compressed",40,0,1913.2555,2018,0,NA,NA,NA
+"NOR_LTC_2021","Bernstrom_2026_HSI","NOR",2021,"compressed",35.5,0,1393.9055,2021,0,39.5,2021,0
+"SGP_RAD_2020","Ooi_2021_RAD","SGP",2020,"compressed",42,0,NA,NA,NA,NA,NA,NA
+"USA_POLICE_2008","Amendola_2011_NIJ","USA",2008,"compressed",40,0,1835.179,2008,0,NA,NA,NA
+"4DWG_2022_2024","Fan_2025_NHB","USA",2023,"hour_reduction",38.98,4.72,1810.725,2023,0,NA,NA,NA
+"BEL_FEMMA_2019","Mullens_2024_BMC","BEL",2019,"hour_reduction",36,6,1514,2019,0,41.1,2019,0
+"DEU_LAIW_2018","Seibt_Kreuzfeld_2023_FPH","DEU",2018,"hour_reduction",43,9.5,1353.5,2018,0,41,2018,0
+"DEU_LAIW_2018","Seibt_Kreuzfeld_2023_FPH","DEU",2018,"hour_reduction",43,3,1353.5,2018,0,41,2018,0
+"KOR_MFG_2010","Lee_Kawachi_2023_SHAW","KOR",2011,"hour_reduction",51.2,5.3,2127.6,2011,0,NA,NA,NA
+"KOR_MFG_2010","Lee_Kawachi_2023_SHAW","KOR",2012,"hour_reduction",51.2,5.3,2108.3,2012,0,NA,NA,NA
+"SWE_2005_2006","Schiller_2017_SJWEH","SWE",2006,"hour_reduction",41.4,8.3,1422.3735,2006,0,NA,NA,NA

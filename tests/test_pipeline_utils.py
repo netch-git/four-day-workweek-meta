@@ -27,7 +27,12 @@ class TestPipelineScaffold(unittest.TestCase):
             "src/03_full_search_and_dedup.py",
             "src/03b_prioritize_screening.py",
             "src/03c_screen_p1_high.py",
+            "src/03d_build_coded_dataset.py",
+            "src/03e_build_prisma_logs.py",
+            "src/05_plot_publication_figures.py",
+            "scripts/verify_and_build_bib.py",
             "scripts/audit_manuscript.py",
+            "scripts/apply_submission_metadata.py",
         ]
         for rel in targets:
             with self.subTest(script=rel):
@@ -100,30 +105,87 @@ class TestPipelineScaffold(unittest.TestCase):
 
     def test_audit_manuscript_logic(self) -> None:
         audit = _load_module("audit_manuscript", "scripts/audit_manuscript.py")
+        clean_abstract = " ".join(["empirical"] * 170)
         clean_doc = (
             "---\n"
+            'title: "Single Part Empirical Title Without Punctuation"\n'
             "abstract: |\n"
-            "  We synthesize empirical work-time reduction studies.\n"
+            f"  {clean_abstract}\n"
             "---\n"
             "# Introduction\n"
-            "Clear empirical prose.\n"
+            "This study synthesizes controlled working-time reduction studies.\n"
         )
-        self.assertEqual(audit.audit_text(clean_doc, max_abstract_words=250), [])
+        self.assertEqual(audit.audit_text(clean_doc), [])
 
         dirty_doc = (
             "---\n"
+            'title: "Two-Part Title: Should Fail Check"\n'
             "abstract: |\n"
             "  " + " ".join(["word"] * 260) + "\n"
             "---\n"
             "# Introduction\n"
             "TODO: fill in later.\n"
-            "This study is a groundbreaking delve.\n"
+            "We delve into managerial implications. Moreover, our estimate stands.\n"
         )
-        issues = audit.audit_text(dirty_doc, max_abstract_words=250)
-        self.assertTrue(any("TODO" in i for i in issues))
-        self.assertTrue(any("groundbreaking" in i for i in issues))
+        issues = audit.audit_text(dirty_doc)
+        self.assertTrue(any("Two-part title" in i for i in issues))
+        self.assertTrue(any("outside allowed range" in i for i in issues))
+        self.assertTrue(any("placeholder" in i for i in issues))
+        self.assertTrue(any("First-person plural" in i for i in issues))
         self.assertTrue(any("delve" in i for i in issues))
-        self.assertTrue(any("exceeds limit" in i for i in issues))
+        self.assertTrue(any("managerial_implications" in i for i in issues))
+        self.assertTrue(any("moreover" in i for i in issues))
+
+    def test_audited_outputs_and_manuscript_pass(self) -> None:
+        audit = _load_module("audit_manuscript", "scripts/audit_manuscript.py")
+        stats = json.loads((REPO_ROOT / "config/extracted_primary_stats.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(len(stats["effect_sizes"]), 38)
+        self.assertIn("Positive Hedges' g ALWAYS indicates improvement", stats["metadata"]["sign_convention"])
+
+        required_tables = [
+            "audited_outputs/tables/prisma_complete_flow.csv",
+            "audited_outputs/tables/fulltext_screening_log.csv",
+            "audited_outputs/tables/included_studies_table.csv",
+            "audited_outputs/tables/effect_sizes_audited.csv",
+            "audited_outputs/tables/macro_panel_merge_summary.csv",
+            "audited_outputs/tables/meta_pooled_results.csv",
+            "audited_outputs/tables/meta_moderator_tests.csv",
+            "audited_outputs/tables/meta_publication_bias.csv",
+            "audited_outputs/tables/meta_leave_one_out.csv",
+            "audited_outputs/tables/meta_sensitivity_checks.csv",
+            "audited_outputs/tables/doi_verification_log.csv",
+        ]
+        for rel in required_tables:
+            with self.subTest(table=rel):
+                p = REPO_ROOT / rel
+                self.assertTrue(p.is_file() and p.stat().st_size > 0, f"Missing/empty: {rel}")
+
+        required_figs = [
+            "audited_outputs/figures/fig1_prisma_flow.png",
+            "audited_outputs/figures/fig2_forest_schedule_split.png",
+            "audited_outputs/figures/fig3_moderator_subgroups.png",
+            "audited_outputs/figures/fig4_oecd_eurostat_metareg.png",
+            "audited_outputs/figures/fig5_funnel_and_loo.png",
+        ]
+        for rel in required_figs:
+            with self.subTest(figure=rel):
+                p = REPO_ROOT / rel
+                self.assertTrue(p.is_file() and p.stat().st_size > 10_000, f"Missing/tiny: {rel}")
+
+        ms_text = (REPO_ROOT / "manuscript/manuscript.qmd").read_text(encoding="utf-8")
+        cl_text = (REPO_ROOT / "manuscript/cover_letter.md").read_text(encoding="utf-8")
+        bib_keys = audit.extract_bib_keys(REPO_ROOT / "manuscript/references.bib")
+        issues, _ = audit.audit_document(ms_text, cover_text=cl_text, bib_keys=bib_keys)
+        self.assertEqual(issues, [], f"Manuscript audit failed: {issues}")
+
+        # Verify metadata switcher works in both directions
+        meta = _load_module("apply_submission_metadata", "scripts/apply_submission_metadata.py")
+        pre = meta.apply_mode(ms_text, "preprint")
+        self.assertIn("Koichi Yamane", pre)
+        self.assertIn("0009-0007-8227-5727", pre)
+        anon = meta.apply_mode(pre, "anonymous")
+        self.assertNotIn("Koichi Yamane", anon)
+        self.assertNotIn("0009-0007-8227-5727", anon)
 
     def test_p1_screening_decisions_and_application(self) -> None:
         mod = _load_module("screen_p1", "src/03c_screen_p1_high.py")

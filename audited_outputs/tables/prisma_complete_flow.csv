@@ -1,0 +1,28 @@
+prisma_phase,stage,count,notes
+identification,retrieved_openalex,1231,Database API query
+identification,retrieved_pubmed,60,Database API query
+identification,retrieved_crossref,0,HTTP 429 rate-limited during run
+identification,retrieved_total,1291,Sum across database sources
+identification,duplicates_removed,53,DOI and normalized title deduplication
+screening,unique_records_triaged,1238,P1+P2+P3+P4
+screening,priority_p1_high_screened,40,Manual title/abstract review
+screening,priority_p2_medium_screened,116,Manual title/abstract review
+screening,title_abstract_manually_screened,156,P1_high + P2_medium
+screening,excluded_rule_triage_p3_p4,1082,Low-priority / off-topic rule triage
+screening,excluded_title_abstract_p1,32,Manual P1_high exclusion
+screening,excluded_title_abstract_p2,111,Manual P2_medium exclusion
+screening,excluded_title_abstract_total,143,P1 + P2 exclusions
+eligibility,reports_sought_database,13,P1 includes (8) + P2 includes (5)
+eligibility,reports_sought_citation_chasing,11,Backward/PMC/NIJ repository chasing
+eligibility,reports_assessed_fulltext_total,24,Database + citation chasing
+eligibility,excluded_fulltext_total,10,See reason breakdown below
+eligibility,excluded_ft_paywall_no_stats,4,Paywall / unextractable group SDs
+eligibility,excluded_ft_inaccessible,3,Unreachable PDF / HTTP 404
+eligibility,excluded_ft_overlapping_cohort,1,Overlapping cohort + paywall
+eligibility,excluded_ft_tables_unextractable,1,Tables absent from accessible HTML
+eligibility,excluded_ft_no_effect_stats,1,Qualitative / non-comparable design
+included,included_reports_total,14,4 database + 10 citation-chased
+included,included_reports_database,4,Fan 2025; Mullens 2024; Lee & Kawachi 2023; Seibt & Kreuzfeld 2023
+included,included_reports_citation_chasing,10,10 peer-reviewed/NIJ reports (incl. Casjens 2022a/b)
+included,included_independent_clusters,13,Casjens 2022a & 2022b share DEU_IND_2018
+included,included_effect_sizes_total,38,ES01-ES38 verified against primary sources

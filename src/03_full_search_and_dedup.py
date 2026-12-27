@@ -133,11 +133,34 @@ def build_pubmed_query(cfg: dict[str, Any]) -> str:
     return f"({interv}) AND ({outcome}) AND ({year_min}:{year_max}[dp])"
 
 
+def get_with_retry(
+    session: requests.Session,
+    url: str,
+    params: dict[str, Any],
+    headers: dict[str, str],
+    timeout: int = 60,
+    max_retries: int = 5,
+) -> requests.Response:
+    """GET request with exponential backoff on HTTP 429 and transient 5xx errors."""
+    for attempt in range(max_retries + 1):
+        resp = session.get(url, params=params, headers=headers, timeout=timeout)
+        if resp.status_code not in (429, 500, 502, 503, 504):
+            resp.raise_for_status()
+            return resp
+        if attempt == max_retries:
+            resp.raise_for_status()
+        retry_after = resp.headers.get("Retry-After")
+        wait_sec = float(retry_after) if (retry_after and retry_after.isdigit()) else (2.0 ** (attempt + 1))
+        print(f"  [WARN] HTTP {resp.status_code} from {url.split('/')[2]}; retrying in {wait_sec:.0f}s...")
+        time.sleep(wait_sec)
+    raise RuntimeError("Unreachable")
+
+
 def fetch_openalex_all(
     cfg: dict[str, Any],
     api_key: str | None,
     max_records: int | None = None,
-    sleep_sec: float = 0.2,
+    sleep_sec: float = 0.25,
 ) -> list[dict[str, Any]]:
     """Fetch matching records from OpenAlex using cursor pagination."""
     session = requests.Session()
@@ -164,8 +187,7 @@ def fetch_openalex_all(
         if api_key:
             params["api_key"] = api_key
 
-        resp = session.get(OPENALEX_WORKS_URL, params=params, headers=headers, timeout=60)
-        resp.raise_for_status()
+        resp = get_with_retry(session, OPENALEX_WORKS_URL, params=params, headers=headers, timeout=60)
         payload = resp.json()
         items = payload.get("results") or []
         if not items:
@@ -225,8 +247,7 @@ def fetch_pubmed_all(
         "retmax": retmax_cap,
         "retmode": "json",
     }
-    resp = session.get(PUBMED_ESEARCH_URL, params=esearch_params, headers=headers, timeout=60)
-    resp.raise_for_status()
+    resp = get_with_retry(session, PUBMED_ESEARCH_URL, params=esearch_params, headers=headers, timeout=60)
     pmids = (resp.json().get("esearchresult") or {}).get("idlist") or []
     if max_records is not None:
         pmids = pmids[:max_records]
@@ -242,8 +263,7 @@ def fetch_pubmed_all(
             "id": ",".join(batch),
             "retmode": "xml",
         }
-        fresp = session.get(PUBMED_EFETCH_URL, params=efetch_params, headers=headers, timeout=90)
-        fresp.raise_for_status()
+        fresp = get_with_retry(session, PUBMED_EFETCH_URL, params=efetch_params, headers=headers, timeout=90)
         root = ET.fromstring(fresp.text)
 
         for art in root.findall(".//PubmedArticle"):
@@ -333,8 +353,7 @@ def fetch_crossref_all(
                 "rows": rows,
                 "cursor": cursor,
             }
-            resp = session.get(CROSSREF_WORKS_URL, params=params, headers=headers, timeout=60)
-            resp.raise_for_status()
+            resp = get_with_retry(session, CROSSREF_WORKS_URL, params=params, headers=headers, timeout=60)
             msg = resp.json().get("message") or {}
             items = msg.get("items") or []
             if not items:

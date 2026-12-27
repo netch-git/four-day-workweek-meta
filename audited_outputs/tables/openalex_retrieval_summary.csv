@@ -1,0 +1,2 @@
+retrieved_date_utc,mode,n_records,n_with_doi,n_with_abstract,filter_expr,raw_file,processed_file
+2026-12-27,pilot,20,18,20,"title_and_abstract.search:""four-day workweek""|""4-day work week""|""work time reduction""|""reduced working hours""|""compressed workweek"",publication_year:2000-2026,type:article|preprint",data/raw/openalex_pilot_2026-12-27.jsonl,data/processed/openalex_pilot_records.csv

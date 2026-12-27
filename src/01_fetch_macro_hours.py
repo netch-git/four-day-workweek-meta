@@ -35,8 +35,9 @@ OECD_SDMX_URL = (
 )
 
 EUROSTAT_SDMX_URL = (
-    "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsa_ewhun2"
-    "?format=SDMX-CSV&sinceTimePeriod=2008"
+    "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfsa_ewhun2/"
+    "A..EMP+SAL.FT+TOTAL.Y15-64.T.HR."
+    "?format=SDMX-CSV&startPeriod=2008"
 )
 
 # Common Eurostat ISO-2 (including EL/UK exceptions) to ISO-3 mapping.

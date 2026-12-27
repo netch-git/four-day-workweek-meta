@@ -38,7 +38,8 @@ four-day-workweek-meta/
 ├── protocol/
 │   └── proposal.md            # Full research proposal & OSF pre-registration draft
 ├── notebooks/
-│   └── 00_colab_setup_and_pilot.ipynb  # Drive mount, git clone/sync & pilot run
+│   ├── 00_colab_setup_and_pilot.ipynb        # Drive mount, git clone/sync & pilot run
+│   └── 01_full_search_and_screening.ipynb    # Full search (OpenAlex/PubMed/Crossref) & dedup
 ├── src/                       # Numbered reproducible pipeline scripts (01_*, 02_*, ...)
 ├── scripts/                   # Helper & audit scripts (audit_manuscript.py)
 ├── audited_outputs/

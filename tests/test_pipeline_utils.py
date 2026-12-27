@@ -24,6 +24,7 @@ class TestPipelineScaffold(unittest.TestCase):
         targets = [
             "src/01_fetch_macro_hours.py",
             "src/02_openalex_pilot.py",
+            "src/03_full_search_and_dedup.py",
             "scripts/audit_manuscript.py",
         ]
         for rel in targets:
@@ -68,6 +69,18 @@ class TestPipelineScaffold(unittest.TestCase):
         self.assertIn("pull", joined)
         self.assertIn("01_fetch_macro_hours.py", joined)
         self.assertIn("02_openalex_pilot.py", joined)
+        self.assertNotIn("return result", joined)
+
+        nb1_path = REPO_ROOT / "notebooks/01_full_search_and_screening.ipynb"
+        self.assertTrue(nb1_path.is_file())
+        nb1 = json.loads(nb1_path.read_text(encoding="utf-8"))
+        self.assertEqual(nb1.get("nbformat"), 4)
+        joined1 = "\n".join(
+            "".join(cell.get("source", [])) for cell in nb1.get("cells", [])
+        )
+        self.assertIn("drive.mount", joined1)
+        self.assertIn("03_full_search_and_dedup.py", joined1)
+        self.assertNotIn("return result", joined1)
 
     def test_audit_manuscript_logic(self) -> None:
         audit = _load_module("audit_manuscript", "scripts/audit_manuscript.py")

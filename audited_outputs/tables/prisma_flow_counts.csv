@@ -1,0 +1,10 @@
+prisma_stage,count,retrieved_date_utc
+retrieved_openalex,1231,2026-12-27
+retrieved_pubmed,60,2026-12-27
+retrieved_crossref,0,2026-12-27
+retrieved_total,1291,2026-12-27
+duplicates_removed,53,2026-12-27
+unique_records_to_screen,1238,2026-12-27
+prescreen_likely_relevant,71,2026-12-27
+prescreen_needs_review,266,2026-12-27
+prescreen_low_priority,901,2026-12-27

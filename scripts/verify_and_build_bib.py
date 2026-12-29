@@ -62,16 +62,44 @@ DOI_TARGETS = [
     ("BarckHolst2019", "10.1080/13691457.2019.1656171", "review_context"),
     ("MuehlKorunka2024", "10.1080/1359432x.2024.2379061", "review_context"),
     ("SonnentagFritz2007", "10.1037/1076-8998.12.3.204", "review_context"),
+    ("FacerWadsworth2008", "10.1177/0734371X08315138", "audit_borderline"),
     # Dataset DOI (DataCite)
     ("EurostatLFSA", "10.2908/lfsa_ewhun2", "dataset"),
 ]
 
+# Issue-year overrides when APIs return advance-online year instead of print issue year
+YEAR_OVERRIDES = {
+    "Puttonen2022IH": "2022",  # Industrial Health Vol. 60, Issue 2 (2022), pp. 146-153
+}
+
 HEADERS = {"User-Agent": "four-day-workweek-meta/1.0 (https://github.com/netch-git/four-day-workweek-meta)"}
+
+
+def _fix_mojibake(s: str) -> str:
+    """Repair common UTF-8-decoded-as-CP1252/Latin-1 mojibake from upstream APIs."""
+    if not s or not any(tok in s for tok in ("Ã", "Â", "â€")):
+        return s
+    for enc in ("cp1252", "latin-1"):
+        try:
+            fixed = s.encode(enc).decode("utf-8")
+            if fixed != s:
+                return fixed
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+    return s
+
+
+def _normalize_surname(surname: str) -> str:
+    """Convert ALL-CAPS surnames (e.g. PUTTONEN, HÄRMÄ) to title case while preserving mixed case."""
+    if len(surname) >= 3 and surname.isupper():
+        return "-".join(part.capitalize() for part in surname.split("-"))
+    return surname
 
 
 def _bib_escape(s: str) -> str:
     if not s:
         return ""
+    s = _fix_mojibake(s)
     s = s.replace("&amp;", "&").replace("<i>", "").replace("</i>", "").replace("<b>", "").replace("</b>", "")
     s = s.replace("\u2010", "-").replace("\u2013", "--").replace("\u2014", "---").replace("\u2019", "'").replace("\u2018", "'")
     s = s.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
@@ -82,14 +110,16 @@ def _format_author_openalex(authorships: list) -> str:
     names = []
     for a in authorships:
         dn = (a.get("author") or {}).get("display_name") or a.get("raw_author_name") or ""
-        dn = dn.strip()
+        dn = _fix_mojibake(dn).strip()
         if not dn:
             continue
         parts = dn.split()
         if len(parts) >= 2:
-            names.append(f"{parts[-1]}, {' '.join(parts[:-1])}")
+            surname = _normalize_surname(parts[-1])
+            given = " ".join(parts[:-1])
+            names.append(f"{surname}, {given}")
         else:
-            names.append(dn)
+            names.append(_normalize_surname(dn))
     return " and ".join(names)
 
 
@@ -165,7 +195,7 @@ def main() -> None:
         if dl in oa_data:
             w = oa_data[dl]
             title_out = _bib_escape(w.get("title") or "")
-            year_out = str(w.get("publication_year") or "")
+            year_out = YEAR_OVERRIDES.get(citekey, str(w.get("publication_year") or ""))
             author_str = _bib_escape(_format_author_openalex(w.get("authorships") or []))
             src = ((w.get("primary_location") or {}).get("source") or {})
             journal_out = _bib_escape(src.get("display_name") or "")
@@ -198,7 +228,7 @@ def main() -> None:
                 titles = dc.get("titles") or []
                 en_title = next((t["title"] for t in titles if str(t.get("lang", "")).lower().startswith("en")), titles[0]["title"] if titles else "")
                 title_out = _bib_escape(en_title)
-                year_out = str(dc.get("publicationYear") or "2025")
+                year_out = YEAR_OVERRIDES.get(citekey, str(dc.get("publicationYear") or "2025"))
                 journal_out = _bib_escape(dc.get("publisher") or "Eurostat")
                 entry_str = (
                     f"@misc{{{citekey},\n"
@@ -217,9 +247,9 @@ def main() -> None:
             if cr:
                 title_out = _bib_escape((cr.get("title") or [""])[0])
                 yr = (cr.get("published-print") or cr.get("published-online") or cr.get("issued") or {}).get("date-parts", [[""]])[0][0]
-                year_out = str(yr)
+                year_out = YEAR_OVERRIDES.get(citekey, str(yr))
                 auths = " and ".join(
-                    f"{a.get('family', '')}, {a.get('given', '')}".strip(", ")
+                    f"{_normalize_surname(_fix_mojibake(a.get('family', '')))}, {_fix_mojibake(a.get('given', ''))}".strip(", ")
                     for a in (cr.get("author") or [])
                 )
                 journal_out = _bib_escape((cr.get("container-title") or [""])[0])

@@ -50,6 +50,8 @@ DOI_TARGETS = [
     ("Becker1988", "10.1111/j.2044-8317.1988.tb00901.x", "methodological"),
     ("Chinn2000", "10.1002/1097-0258(20001130)19:22<3127::AID-SIM784>3.0.CO;2-M", "methodological"),
     ("Page2021PRISMA", "10.1136/bmj.n71", "methodological"),
+    ("Sterne2019RoB2", "10.1136/bmj.l4898", "methodological"),
+    ("Sterne2016ROBINSI", "10.1136/bmj.i4919", "methodological"),
     # Reviews & substantive anchors
     ("Campbell2024", "10.1007/s11301-023-00347-3", "review_context"),
     ("Voglino2022", "10.1136/bmjopen-2021-051131", "review_context"),
@@ -70,7 +72,8 @@ HEADERS = {"User-Agent": "four-day-workweek-meta/1.0 (https://github.com/netch-g
 def _bib_escape(s: str) -> str:
     if not s:
         return ""
-    s = s.replace("\u2013", "--").replace("\u2014", "---").replace("\u2019", "'").replace("\u2018", "'")
+    s = s.replace("&amp;", "&").replace("<i>", "").replace("</i>", "").replace("<b>", "").replace("</b>", "")
+    s = s.replace("\u2010", "-").replace("\u2013", "--").replace("\u2014", "---").replace("\u2019", "'").replace("\u2018", "'")
     s = s.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
     return re.sub(r"\s+", " ", s).strip()
 

@@ -244,8 +244,25 @@ def audit_document(
         if missing_cites:
             issues.append(f"Missing citation key(s) in references.bib: {missing_cites}")
 
+    # 10. Non-breaking human-style diagnostics (Geng & Trotta 2024/2025; formatting tells)
+    n_is = len(re.findall(r"\bis\b", full_prose, flags=re.IGNORECASE))
+    n_are = len(re.findall(r"\bare\b", full_prose, flags=re.IGNORECASE))
+    secondary_hits: Dict[str, int] = {}
+    for k, pat in lex.get("secondary_ai_markers", {}).items():
+        n = len(re.findall(pat, full_prose, flags=re.IGNORECASE))
+        if n:
+            secondary_hits[k] = n
+
+    body_pre_decl = re.split(r"\n#+\s*(?:Statements\s+and\s+Declarations|Declarations|References)\b", body, maxsplit=1, flags=re.IGNORECASE)[0]
+    body_no_tables = "\n".join(ln for ln in body_pre_decl.splitlines() if not ln.lstrip().startswith("|"))
+    body_no_code = re.sub(r"```.*?```", " ", body_no_tables, flags=re.DOTALL)
+    prose_em_dashes = body_no_code.count("\u2014")
+    bold_lead_in_lines = len(re.findall(r"(?m)^(?:\d+\.|-|\*)\s+\*\*[^*]+\*\*", body_no_code))
+    inline_bold_phrases = len(re.findall(r"\*\*[^*]+\*\*", body_no_code))
+
     word_pat = lex["structural_patterns"]["word_token"]
     words = re.findall(word_pat, full_prose)
+    copula_rate = (100.0 * (n_is + n_are) / len(words)) if words else 0.0
     sents = [s.strip() for s in re.split(r"[.!?]+", full_prose) if len(s.split()) >= 4]
     sent_lens = [len(s.split()) for s in sents]
     stats = {
@@ -258,6 +275,12 @@ def audit_document(
         "focal_hits": focal_hits,
         "cliche_hits": cliche_hits,
         "tell_hits": tell_hits,
+        "secondary_hits": secondary_hits,
+        "copula_count": n_is + n_are,
+        "copula_per_100": copula_rate,
+        "prose_em_dashes": prose_em_dashes,
+        "bold_lead_in_lines": bold_lead_in_lines,
+        "inline_bold_phrases": inline_bold_phrases,
         "cited_keys_count": len(cited_keys),
         "missing_citekeys": missing_cites,
         "total_prose_words": len(words),
@@ -317,6 +340,9 @@ def main() -> int:
     print(f"Gen-1 focal AI hits: {st['focal_hits']} (target: {{}})")
     print(f"Cliche implication hits: {st['cliche_hits']} (target: {{}})")
     print(f"Hidden AI syntactic tell hits: {st['tell_hits']} (target: {{}})")
+    print(f"Gen-2/camouflage markers (diagnostic): {st['secondary_hits']}")
+    print(f"Simple copula (is/are): {st['copula_count']} ({st['copula_per_100']:.2f} per 100 words; target >= 1.30)")
+    print(f"Prose em-dashes: {st['prose_em_dashes']} | Bold lead-in items: {st['bold_lead_in_lines']} | Inline bold phrases: {st['inline_bold_phrases']}")
     if bib_keys is not None:
         print(f"Citations verified: {st['cited_keys_count'] - len(st['missing_citekeys'])}/{st['cited_keys_count']} (missing: {st['missing_citekeys']})")
     print(f"Total prose words: {st['total_prose_words']:,} | Sentences: {st['sentence_count']} | Sentence length: mean={st['sentence_len_mean']:.1f}, SD={st['sentence_len_sd']:.1f}")

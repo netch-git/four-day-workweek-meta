@@ -1,8 +1,9 @@
 project:
   slug: "2026_four_day_workweek_meta"
-  title_en: "Does Pay-Preserving Work-Time Reduction Improve Well-Being Without Sacrificing Output? A Multilevel Meta-Analysis Separating Hour Reduction from Compressed Schedules, Integrated with OECD and Eurostat Hours-Worked Panels"
+  title_en: "Divergent Well-Being and Productivity Effects of Pay-Preserving Work-Time Reduction and Compressed Workweeks"
   title_ja: "「週4日勤務（給与維持型）」は本当に生産性と健康を両立するのか？―総労働時間削減 vs. 圧縮勤務の分岐を検証する多層メタ分析と国際労働統計パネルの統合解析"
-  mode: "pilot"  # "pilot" or "full"
+  target_journal_primary: "Management Review Quarterly (Springer, Hybrid OA, $0 subscription track)"
+  mode: "full"  # "pilot" or "full"
   random_seed: 42
 
 literature_search:
@@ -22,6 +23,18 @@ literature_search:
       - "work time reduction"
       - "reduced working hours"
       - "compressed workweek"
+    intervention_compressed_shift:
+      - "12-hour shift"
+      - "12-hour shifts"
+      - "12-h shift"
+      - "10-hour shift"
+      - "10-hour shifts"
+      - "compressed work schedule"
+      - "compressed work schedules"
+      - "reduced worktime"
+      - "long nursing shifts"
+      - "extending nurse working hours"
+      - "shift work rosters"
     outcome:
       - "well-being"
       - "burnout"

@@ -1,0 +1,4 @@
+tier,n_audited,n_eligible_extractable_missed,fn_rate_extractable_pct,ci95_extractable_lb_pct,ci95_extractable_ub_pct,n_borderline_paywall_excluded,n_any_candidate_flagged,fn_rate_any_pct,ci95_any_lb_pct,ci95_any_ub_pct
+P3_check,50,0,0.0,0.0,7.11,1,1,2.0,0.05,10.65
+P4_low,50,0,0.0,0.0,7.11,0,0,0.0,0.0,7.11
+Combined_P3_P4,100,0,0.0,0.0,3.62,1,1,1.0,0.03,5.45

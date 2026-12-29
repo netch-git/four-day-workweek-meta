@@ -1,0 +1,15 @@
+study_id,trial_cluster_id,schedule_type,doi,in_initial_db_20261227,in_pubmed_v2_20261229,in_crossref_20261229,in_any_structured_db,primary_capture_class
+Fan_2025_NHB,4DWG_2022_2024,hour_reduction,10.1038/s41562-025-02259-6,1,1,1,1,database_initial
+Schiller_2017_SJWEH,SWE_2005_2006,hour_reduction,10.5271/sjweh.3610,0,1,0,1,database_expanded_recovery
+Mullens_2024_BMC,BEL_FEMMA_2019,hour_reduction,10.1186/s12889-024-19161-x,1,1,0,1,database_initial
+Lee_Kawachi_2023_SHAW,KOR_MFG_2010,hour_reduction,10.1016/j.shaw.2022.11.001,1,0,1,1,database_initial
+Seibt_Kreuzfeld_2023_FPH,DEU_LAIW_2018,hour_reduction,10.3389/fpubh.2023.1293239,1,1,0,1,database_initial
+Amendola_2011_NIJ,USA_POLICE_2008,compressed,10.1007/s11292-011-9135-7,0,0,1,1,database_expanded_recovery
+Puttonen_2022_IH,FIN_IND_2019,compressed,10.2486/indhealth.2021-0052,0,1,0,1,database_expanded_recovery
+Shochat_2019_CS,ISR_AIR_2018,compressed,10.3390/clockssleep1020020,0,1,1,1,database_expanded_recovery
+Casjens_2022a_PLOS,DEU_IND_2018,compressed,10.1371/journal.pone.0262049,0,0,0,0,citation_chasing_only
+Casjens_2022b_PNE,DEU_IND_2018,compressed,10.1016/j.psyneuen.2022.105858,0,1,0,1,database_expanded_recovery
+Rodriguez_Santana_2020_IJNS,GBR_MH_2017,compressed,10.1016/j.ijnurstu.2020.103611,0,0,0,0,citation_chasing_only
+DallOra_2019_JONM,GBR_ACUTE_2014,compressed,10.1111/jonm.12643,0,1,0,1,database_expanded_recovery
+Ooi_2021_RAD,SGP_RAD_2020,compressed,10.1016/j.radi.2020.11.007,0,1,1,1,database_expanded_recovery
+Bernstrom_2026_HSI,NOR_LTC_2021,compressed,10.1177/11786329261471203,0,1,1,1,database_expanded_recovery

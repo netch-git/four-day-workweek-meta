@@ -81,6 +81,22 @@ df <- df[!is.na(df$yi) & !is.na(df$vi) & df$vi > 0, , drop = FALSE]
 df$sei <- sqrt(df$vi)
 df$is_controlled_longitudinal <- df$study_design %in% c("rct", "cluster_rct", "quasi_experimental_controlled")
 
+# Merge Risk of Bias appraisal (RoB 2 & ROBINS-I)
+rob_path <- file.path(out_tables, "risk_of_bias_table.csv")
+if (file.exists(rob_path)) {
+  rob_df <- read.csv(rob_path, stringsAsFactors = FALSE)
+  df <- merge(
+    df,
+    rob_df[, c("study_id", "rob_tool", "overall_rob", "rob_tier")],
+    by = "study_id",
+    all.x = TRUE
+  )
+} else {
+  df$rob_tool <- NA_character_
+  df$overall_rob <- NA_character_
+  df$rob_tier <- NA_character_
+}
+
 # ---- Macro Baseline Working Hours Merge (lag 0..2 years) ----
 attach_oecd <- function(studies, panel_path, max_lag = 2) {
   studies$oecd_baseline_annual_hours <- NA_real_
@@ -370,6 +386,18 @@ if (sum(is_10h) >= 2) {
   if (!is.null(r12)) pooled_rows[[length(pooled_rows) + 1]] <- r12
 }
 
+# (e) Risk of Bias tier stratified pooled rows (Low_or_Moderate vs Serious_or_Critical)
+if ("rob_tier" %in% names(df) && any(!is.na(df$rob_tier))) {
+  for (dom in c("wellbeing_burnout", "productivity", "all_outcomes_combined")) {
+    dsub <- if (dom == "all_outcomes_combined") df else df[df$outcome_domain == dom, ]
+    for (rt in c("Low_or_Moderate", "Serious_or_Critical")) {
+      rsub <- dsub[!is.na(dsub$rob_tier) & dsub$rob_tier == rt, ]
+      r <- fit_pooled_stratum(rsub, paste0(dom, "__rob_", rt), dom, "all", rt)
+      if (!is.null(r)) pooled_rows[[length(pooled_rows) + 1]] <- r
+    }
+  }
+}
+
 pooled_df <- do.call(rbind, pooled_rows)
 write.csv(pooled_df, file.path(out_tables, "meta_pooled_results.csv"), row.names = FALSE)
 
@@ -377,7 +405,7 @@ write.csv(pooled_df, file.path(out_tables, "meta_pooled_results.csv"), row.names
 mod_rows <- list()
 mods_to_test <- c(
   "schedule_type", "pay_maintained", "hours_cut_weekly", "follow_up_months",
-  "outcome_source", "selection_type", "is_controlled_longitudinal",
+  "outcome_source", "selection_type", "is_controlled_longitudinal", "rob_tier",
   "oecd_baseline_annual_hours", "eurostat_baseline_weekly_hours"
 )
 
@@ -593,6 +621,9 @@ add_sens("all_excl_seibt_cross_sectional", df[df$study_id != "Seibt_Kreuzfeld_20
 add_sens("wb_policy_mandatory_only", df[df$outcome_domain == "wellbeing_burnout" & df$selection_type == "policy_mandatory", ])
 add_sens("js_excl_seibt_cross_sectional", df[df$outcome_domain == "job_satisfaction_retention" & df$study_id != "Seibt_Kreuzfeld_2023_FPH", ])
 add_sens("hr_pay_maintained_all_domains", df[df$schedule_type == "hour_reduction" & df$pay_maintained == "yes", ])
+add_sens("wb_low_mod_rob_only", df[df$outcome_domain == "wellbeing_burnout" & !is.na(df$rob_tier) & df$rob_tier == "Low_or_Moderate", ])
+add_sens("prod_low_mod_rob_only", df[df$outcome_domain == "productivity" & !is.na(df$rob_tier) & df$rob_tier == "Low_or_Moderate", ])
+add_sens("all_low_mod_rob_only", df[!is.na(df$rob_tier) & df$rob_tier == "Low_or_Moderate", ])
 
 # Cluster-mean aggregated 2-level REML sensitivity
 for (dom in c("wellbeing_burnout", "productivity", "all_outcomes_combined")) {

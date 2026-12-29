@@ -1,0 +1,16 @@
+metric,count,retrieved_date_utc,notes
+pubmed_v2_retrieved,310,2026-12-29,Expanded WTR + compressed/10h/12h shift PubMed query
+pubmed_v2_duplicates_vs_initial,63,2026-12-29,Overlapping DOI/title with 2026-12-27 queue
+pubmed_v2_new_unique,247,2026-12-29,Net new PubMed v2 records
+crossref_batches_http200,3,2026-12-29,Number of 3 Crossref query.title batches returning HTTP 200
+crossref_raw_retrieved,600,2026-12-29,Top 200 journal-article hits per Crossref batch
+crossref_unique_retrieved,593,2026-12-29,Deduplicated within Crossref batches
+crossref_duplicates_vs_prior,133,2026-12-29,Overlapping with 2026-12-27 queue or PubMed v2
+crossref_new_unique,460,2026-12-29,Net new Crossref records
+supplementary_total_raw,910,2026-12-29,PubMed v2 + Crossref raw
+supplementary_total_new_unique,707,2026-12-29,Net new unique records added in 2026-12-29 recovery
+included_captured_initial_db,4,2026-12-29,Of 14 included reports
+included_captured_pubmed_v2,10,2026-12-29,Of 14 included reports
+included_captured_crossref_recovery,6,2026-12-29,Of 14 included reports
+included_captured_any_structured_db,12,2026-12-29,Union of initial DB + PubMed v2 + Crossref recovery
+included_citation_chasing_only,2,2026-12-29,Captured only via backward/NIJ/repository chasing

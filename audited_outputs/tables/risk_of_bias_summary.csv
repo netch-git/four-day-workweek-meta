@@ -1,0 +1,5 @@
+rob_tool,overall_rob,rob_tier,n_studies
+ROBINS-I,Critical,Serious_or_Critical,1
+ROBINS-I,Moderate,Low_or_Moderate,6
+ROBINS-I,Serious,Serious_or_Critical,5
+RoB 2,Some concerns,Low_or_Moderate,2

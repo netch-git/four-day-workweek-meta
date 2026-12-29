@@ -59,12 +59,12 @@
 - **Project Slug**: `2026_four_day_workweek_meta`
 - **Origin Archive**: [`netch-git/paper-idea-archive`](https://github.com/netch-git/paper-idea-archive) (`ideas/006_four-day-workweek-meta/proposal.md`)
 - **Target Journals**:
-  1. *Human Resource Management Journal* / *New Technology, Work and Employment* (Wiley / Hybrid OA, 購読型0円)
-  2. *Work, Employment and Society* (SAGE / Hybrid OA, 購読型0円)
-  3. *Management Review Quarterly* (Springer / Hybrid OA, 購読型0円)
+  1. *Management Review Quarterly* (Springer / Hybrid OA, 購読型0円 — **Primary Target**)
+  2. *Human Resource Management Journal* / *New Technology, Work and Employment* (Wiley / Hybrid OA, 購読型0円)
+  3. *Work, Employment and Society* (SAGE / Hybrid OA, 購読型0円)
 - **Core RQs & Hypotheses**:
   - **RQ1（制度設計による効果差）**: 「給与維持型の総時間削減（30–35時間）」vs.「総時間維持の圧縮勤務（4×10時間）」での効果量（Hedges' *g*）の有意差
   - **RQ2（削減幅と減衰効果）**: 週当たり実労働時間削減幅（1–4h / 5–7h / 8h+）および追跡期間（6か月以内 vs. 1年以上）による規定力
   - **RQ3（国別ベースライン労働時間との交互作用）**: OECD 実労働時間パネル / Eurostat `lfsa_ewhun2` とのクロスレベル検証
   - **H1**（総時間削減の正の効果 vs. 圧縮勤務の減衰・負転）/ **H2**（自己報告 vs. 客観的生産性指標の差）/ **H3**（長時間労働国での改善余地と隠れ残業による相殺）
-- **Frozen Snapshot Date**: `2026-12-27` (OpenAlex=1,231, PubMed=60, Crossref=0 [HTTP 429]; OECD=2,308 rows, Eurostat `lfsa_ewhun2`=58,861 raw / 660 filtered rows; 14 reports, 13 trial clusters, 38 effect sizes)
+- **Frozen Snapshot Dates**: `2026-12-27` initial (OpenAlex=1,231, PubMed=60, Crossref=0 [HTTP 429]; OECD=2,308 rows, Eurostat `lfsa_ewhun2`=58,861 raw / 660 filtered rows) + `2026-12-29` supplementary DB recovery (PubMed v2=310 [247 net new], Crossref=600 raw / 593 unique [460 net new], 3/3 HTTP 200; total unique=1,945; 12/14 structured DB capture; P3/P4 audit `n=100` [0% extractable missed]; RoB 2 + ROBINS-I appraisal; 14 reports, 13 trial clusters, 38 effect sizes, 35 verified BibTeX entries)

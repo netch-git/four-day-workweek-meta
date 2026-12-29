@@ -96,50 +96,52 @@ def fig1_prisma() -> None:
 
     # Top row: Identification
     _draw_box(
-        ax, 0.09, 0.77, 0.41, 0.17,
-        f"Database records identified (n = {c['retrieved_total']:,})\n"
-        f"  OpenAlex API: n = {c['retrieved_openalex']:,}\n"
-        f"  PubMed E-utilities: n = {c['retrieved_pubmed']:,}\n"
-        f"  Crossref API: n = {c['retrieved_crossref']} (HTTP 429 rate-limited)\n"
-        f"Snapshot date: 2026-12-27",
-        fc="#F2F8FC", ec=COL_HR, fs=8.3, ha="left",
+        ax, 0.09, 0.76, 0.41, 0.19,
+        f"Initial & expanded database searches\n"
+        f"  2026-12-27: OpenAlex={c['retrieved_openalex']:,}, PubMed={c['retrieved_pubmed']}, CR=0\n"
+        f"  2026-12-29 recovery: PubMed v2={c['retrieved_pubmed_v2_20261229']},\n"
+        f"    Crossref={c['retrieved_crossref_recovery_20261229']} (3 HTTP 200 batches)\n"
+        f"  Net new unique (recovery): n = {c['supplementary_new_unique_20261229']}",
+        fc="#F2F8FC", ec=COL_HR, fs=7.8, ha="left",
     )
     _draw_box(
-        ax, 0.56, 0.77, 0.41, 0.17,
-        f"Other sources (backward/repository chasing)\n"
-        f"  PMC full-text XML & NIJ / SJWEH\n"
-        f"  reports sought for eligibility:\n"
+        ax, 0.56, 0.76, 0.41, 0.19,
+        f"Other sources (backward/PMC chasing only)\n"
+        f"  Reports NOT in initial/expanded DB:\n"
         f"  n = {c['reports_sought_citation_chasing']}\n"
-        f"  (incl. controlled RCTs & CWS cohorts)",
-        fc="#FDF6EF", ec=COL_COMP, fs=8.3, ha="left",
+        f"  (Casjens 2022a, Santana 2020,\n"
+        f"   von Thiele Schwarz 2008 [HTTP 404])",
+        fc="#FDF6EF", ec=COL_COMP, fs=7.8, ha="left",
     )
 
-    # Duplicates removed (side box) -> Unique records
+    # Screening
     _draw_box(
-        ax, 0.09, 0.54, 0.41, 0.16,
-        f"Unique records triaged (n = {c['unique_records_triaged']:,})\n"
+        ax, 0.09, 0.53, 0.41, 0.17,
+        f"Initial queue triaged (n = {c['unique_records_triaged']:,})\n"
         f"  Duplicates removed: n = {c['duplicates_removed']}\n"
         f"  Manually screened (P1 + P2): n = {c['title_abstract_manually_screened']}\n"
         f"  (P1_high = {c['priority_p1_high_screened']}; P2_medium = {c['priority_p2_medium_screened']})",
-        fc="#FFFFFF", ec=COL_GREEN, fs=8.3, ha="left",
+        fc="#FFFFFF", ec=COL_GREEN, fs=8.0, ha="left",
     )
     _draw_box(
-        ax, 0.56, 0.54, 0.41, 0.16,
-        f"Excluded at title/abstract stage (n = {c['excluded_rule_triage_p3_p4'] + c['excluded_title_abstract_total']:,})\n"
-        f"  Rule-based low-priority triage (P3+P4): n = {c['excluded_rule_triage_p3_p4']:,}\n"
-        f"  Manual P1_high excluded: n = {c['excluded_title_abstract_p1']}\n"
-        f"  Manual P2_medium excluded: n = {c['excluded_title_abstract_p2']}",
-        fc=COL_LIGHT, ec=COL_GRAY, fs=8.2, ha="left",
+        ax, 0.56, 0.53, 0.41, 0.17,
+        f"Excluded at title/abstract (n = {c['excluded_rule_triage_p3_p4'] + c['excluded_title_abstract_total']:,})\n"
+        f"  Rule triage (P3+P4): n = {c['excluded_rule_triage_p3_p4']:,}\n"
+        f"  Audit (n=100, seed=42): 0 extractable missed\n"
+        f"    (95% CI [0.0%, 3.6%]); 1 paywalled 4x10\n"
+        f"  Manual excluded: P1={c['excluded_title_abstract_p1']}, P2={c['excluded_title_abstract_p2']}",
+        fc=COL_LIGHT, ec=COL_GRAY, fs=7.7, ha="left",
     )
 
     # Eligibility
     _draw_box(
         ax, 0.09, 0.25, 0.41, 0.20,
         f"Reports assessed for full-text eligibility\n"
-        f"  Database search (P1+P2): n = {c['reports_sought_database']}\n"
-        f"  Citation / PMC chasing: n = {c['reports_sought_citation_chasing']}\n"
+        f"  Initial DB (P1+P2): n = {c['reports_sought_database']}\n"
+        f"  Expanded DB recovery (2026-12-29): n = {c['reports_sought_database_expanded']}\n"
+        f"  Citation chasing only: n = {c['reports_sought_citation_chasing']}\n"
         f"  Total full-text assessed: n = {c['reports_assessed_fulltext_total']}",
-        fc="#FFFFFF", ec=COL_COMP, fs=8.5, ha="left", fw="normal",
+        fc="#FFFFFF", ec=COL_COMP, fs=8.0, ha="left", fw="normal",
     )
     _draw_box(
         ax, 0.56, 0.25, 0.41, 0.20,
@@ -149,30 +151,30 @@ def fig1_prisma() -> None:
         f"  Overlapping cohort + paywall: n = {c['excluded_ft_overlapping_cohort']}\n"
         f"  Tables unextractable from HTML: n = {c['excluded_ft_tables_unextractable']}\n"
         f"  No comparable effect statistics: n = {c['excluded_ft_no_effect_stats']}",
-        fc=COL_LIGHT, ec=COL_GRAY, fs=8.1, ha="left",
+        fc=COL_LIGHT, ec=COL_GRAY, fs=7.9, ha="left",
     )
 
     # Included
     _draw_box(
         ax, 0.09, 0.035, 0.88, 0.15,
         f"Studies included in three-level REML + CR2 meta-analysis\n"
-        f"n = {c['included_reports_total']} reports ({c['included_reports_database']} database + {c['included_reports_citation_chasing']} citation-chased)  |  "
+        f"n = {c['included_reports_total']} reports ({c['included_reports_any_structured_db']} structured DB + {c['included_reports_citation_chasing']} citation-chasing only)  |  "
         f"{c['included_independent_clusters']} independent trial clusters\n"
         f"k = {c['included_effect_sizes_total']} primary-source effect sizes  "
         f"(Hour reduction: 5 clusters, k = 17  |  Compressed: 8 clusters, k = 21)",
-        fc="#F6F0F8", ec=COL_PURPLE, lw=1.4, fs=8.0, fw="bold",
+        fc="#F6F0F8", ec=COL_PURPLE, lw=1.4, fs=7.9, fw="bold",
     )
 
     # Connectors
-    _arrow(ax, 0.295, 0.77, 0.295, 0.70)
-    _arrow(ax, 0.50, 0.62, 0.56, 0.62)
-    _arrow(ax, 0.295, 0.54, 0.295, 0.45)
+    _arrow(ax, 0.295, 0.76, 0.295, 0.70)
+    _arrow(ax, 0.50, 0.615, 0.56, 0.615)
+    _arrow(ax, 0.295, 0.53, 0.295, 0.45)
     # Citation chasing down into Eligibility right-side corner
-    ax.plot([0.765, 0.765], [0.77, 0.725], color=COL_BORDER, lw=1.1, transform=ax.transAxes)
+    ax.plot([0.765, 0.765], [0.76, 0.725], color=COL_BORDER, lw=1.1, transform=ax.transAxes)
     ax.plot([0.765, 0.42], [0.725, 0.725], color=COL_BORDER, lw=1.1, transform=ax.transAxes)
     _arrow(ax, 0.42, 0.725, 0.42, 0.45)
     _arrow(ax, 0.50, 0.35, 0.56, 0.35)
-    _arrow(ax, 0.295, 0.25, 0.295, 0.175)
+    _arrow(ax, 0.295, 0.25, 0.295, 0.185)
 
     ax.set_title("Figure 1. PRISMA 2020 Flow Diagram of Literature Identification, Triage, and Inclusion",
                  fontsize=12, fontweight="bold", pad=12)
@@ -548,9 +550,164 @@ def fig5_funnel_and_loo() -> None:
     plt.close(fig)
 
 
+def fig6_risk_of_bias() -> None:
+    rob = pd.read_csv(TABLES / "risk_of_bias_table.csv")
+
+    short_labels = {
+        "Fan_2025_NHB": "Fan 2025 [HR]",
+        "Schiller_2017_SJWEH": "Schiller 2017 [HR]",
+        "Mullens_2024_BMC": "Mullens 2024 [HR]",
+        "Lee_Kawachi_2023_SHAW": "Lee & Kawachi 2023 [HR]",
+        "Seibt_Kreuzfeld_2023_FPH": "Seibt & Kreuzfeld 2023 [HR]",
+        "Amendola_2011_NIJ": "Amendola 2011 [CWW]",
+        "Puttonen_2022_IH": "Puttonen 2022 [CWW]",
+        "Shochat_2019_CS": "Shochat 2019 [CWW]",
+        "Casjens_2022a_PLOS": "Casjens 2022a [CWW]",
+        "Casjens_2022b_PNE": "Casjens 2022b [CWW]",
+        "Rodriguez_Santana_2020_IJNS": "Santana 2020 [CWW]",
+        "DallOra_2019_JONM": "Dall'Ora 2019 [CWW]",
+        "Ooi_2021_RAD": "Ooi 2021 [CWW]",
+        "Bernstrom_2026_HSI": "Bernstrøm 2026 [CWW]",
+    }
+
+    # Colorblind-safe Okabe-Ito inspired mapping
+    rating_style = {
+        "Low": ("#009E73", "L"),
+        "Some concerns": ("#E69F00", "SC"),
+        "Moderate": ("#E69F00", "M"),
+        "Serious": ("#D55E00", "S"),
+        "High": ("#D55E00", "H"),
+        "Critical": ("#882255", "C"),
+    }
+
+    rob2 = rob[rob["rob_tool"] == "RoB 2"].reset_index(drop=True)
+    ri = rob[rob["rob_tool"] == "ROBINS-I"].reset_index(drop=True)
+
+    fig = plt.figure(figsize=(13.6, 8.4))
+    gs = fig.add_gridspec(
+        2, 2,
+        height_ratios=[1.2, 4.35],
+        width_ratios=[1.38, 1.0],
+        hspace=0.52,
+        wspace=0.56,
+        top=0.81,
+        bottom=0.125,
+        left=0.17,
+        right=0.97,
+    )
+
+    # Top-left: RoB 2 Traffic Light (2 RCTs)
+    ax_r2 = fig.add_subplot(gs[0, 0])
+    d_cols_r2 = ["d1", "d2", "d3", "d4", "d5", "overall_rob"]
+    d_lbls_r2 = ["D1\nRand.", "D2\nDev.", "D3\nMiss.", "D4\nMeas.", "D5\nSel.", "Overall"]
+    ax_r2.set_xlim(-0.5, len(d_cols_r2) - 0.5)
+    ax_r2.set_ylim(-0.5, len(rob2) - 0.5)
+    ax_r2.set_aspect("equal", adjustable="box")
+    for r_idx, row in rob2.iterrows():
+        y = len(rob2) - 1 - r_idx
+        for c_idx, col in enumerate(d_cols_r2):
+            val = str(row[col])
+            color, sym = rating_style.get(val, ("#CCCCCC", "?"))
+            circ = plt.Circle((c_idx, y), 0.36, color=color, ec="white", lw=0.8)
+            ax_r2.add_patch(circ)
+            ax_r2.text(c_idx, y, sym, ha="center", va="center", color="white", fontsize=7.5, fontweight="bold")
+    ax_r2.set_yticks(np.arange(len(rob2))[::-1])
+    ax_r2.set_yticklabels([short_labels.get(s, s) for s in rob2["study_id"]], fontsize=8.4)
+    ax_r2.set_xticks(np.arange(len(d_cols_r2)))
+    ax_r2.set_xticklabels(d_lbls_r2, fontsize=7.6)
+    ax_r2.xaxis.tick_top()
+    ax_r2.set_title("A1. RoB 2 Appraisal (Randomized Trials, n = 2)", fontsize=9.8, fontweight="bold", pad=28)
+    for sp in ax_r2.spines.values():
+        sp.set_visible(False)
+    ax_r2.tick_params(length=0)
+
+    # Bottom-left: ROBINS-I Traffic Light (12 non-randomized studies)
+    ax_ri = fig.add_subplot(gs[1, 0])
+    d_cols_ri = ["d1", "d2", "d3", "d4", "d5", "d6", "d7", "overall_rob"]
+    d_lbls_ri = ["D1\nConf.", "D2\nSel.", "D3\nCls.", "D4\nDev.", "D5\nMiss.", "D6\nMeas.", "D7\nRep.", "Over-\nall"]
+    ax_ri.set_xlim(-0.5, len(d_cols_ri) - 0.5)
+    ax_ri.set_ylim(-0.5, len(ri) - 0.5)
+    ax_ri.set_aspect("equal", adjustable="box")
+    for r_idx, row in ri.iterrows():
+        y = len(ri) - 1 - r_idx
+        for c_idx, col in enumerate(d_cols_ri):
+            val = str(row[col])
+            color, sym = rating_style.get(val, ("#CCCCCC", "?"))
+            circ = plt.Circle((c_idx, y), 0.37, color=color, ec="white", lw=0.7)
+            ax_ri.add_patch(circ)
+            ax_ri.text(c_idx, y, sym, ha="center", va="center", color="white", fontsize=7.1, fontweight="bold")
+    ax_ri.set_yticks(np.arange(len(ri))[::-1])
+    ax_ri.set_yticklabels([short_labels.get(s, s) for s in ri["study_id"]], fontsize=8.2)
+    ax_ri.set_xticks(np.arange(len(d_cols_ri)))
+    ax_ri.set_xticklabels(d_lbls_ri, fontsize=7.3)
+    ax_ri.xaxis.tick_top()
+    ax_ri.set_title("A2. ROBINS-I Appraisal (Non-Randomized Studies, n = 12)", fontsize=9.8, fontweight="bold", pad=28)
+    for sp in ax_ri.spines.values():
+        sp.set_visible(False)
+    ax_ri.tick_params(length=0)
+
+    # Right column (spanning both rows): Stacked domain summary for ROBINS-I + Overall all 14
+    ax_sum = fig.add_subplot(gs[:, 1])
+    cats = ["Low", "Moderate / SC", "Serious / High", "Critical"]
+    cat_cols = ["#009E73", "#E69F00", "#D55E00", "#882255"]
+
+    def _bucket(val: str) -> str:
+        if val == "Low":
+            return "Low"
+        if val in {"Moderate", "Some concerns"}:
+            return "Moderate / SC"
+        if val in {"Serious", "High"}:
+            return "Serious / High"
+        return "Critical"
+
+    bar_defs = [
+        ("ROBINS-I D1: Confounding", ri["d1"]),
+        ("ROBINS-I D2: Selection", ri["d2"]),
+        ("ROBINS-I D3: Classification", ri["d3"]),
+        ("ROBINS-I D4: Deviations", ri["d4"]),
+        ("ROBINS-I D5: Missing data", ri["d5"]),
+        ("ROBINS-I D6: Measurement", ri["d6"]),
+        ("ROBINS-I D7: Reporting", ri["d7"]),
+        ("ROBINS-I Overall (n=12)", ri["overall_rob"]),
+        ("All 14 Studies Overall", rob["overall_rob"]),
+    ]
+    ys = np.arange(len(bar_defs))[::-1]
+    for y, (_, series) in zip(ys, bar_defs):
+        counts = series.map(_bucket).value_counts()
+        tot = len(series)
+        left = 0.0
+        for cat, col in zip(cats, cat_cols):
+            pct = 100.0 * counts.get(cat, 0) / tot
+            if pct > 0:
+                ax_sum.barh(y, pct, left=left, height=0.62, color=col, edgecolor="white", lw=0.7)
+                if pct >= 12:
+                    ax_sum.text(left + pct / 2, y, f"{pct:.0f}%", ha="center", va="center",
+                                color="white", fontsize=7.2, fontweight="bold")
+                left += pct
+
+    ax_sum.set_yticks(ys)
+    ax_sum.set_yticklabels([b[0] for b in bar_defs], fontsize=8.2)
+    ax_sum.set_xlim(0, 100)
+    ax_sum.set_xlabel("Share of Assessed Studies (%)", fontsize=9.5, fontweight="bold")
+    ax_sum.set_title("B. Domain & Overall Risk Distribution", fontsize=10.2, fontweight="bold", pad=16)
+    ax_sum.spines["top"].set_visible(False)
+    ax_sum.spines["right"].set_visible(False)
+
+    legend_patches = [
+        patches.Patch(color="#009E73", label="Low (L)"),
+        patches.Patch(color="#E69F00", label="Moderate / Some concerns (M / SC)"),
+        patches.Patch(color="#D55E00", label="Serious / High (S / H)"),
+        patches.Patch(color="#882255", label="Critical (C)"),
+    ]
+    fig.legend(handles=legend_patches, loc="lower center", bbox_to_anchor=(0.52, 0.015), ncol=4, frameon=False, fontsize=8.4)
+    fig.suptitle("Figure 6. Risk of Bias Assessment (Cochrane RoB 2 and ROBINS-I) Across All 14 Included Reports",
+                 fontsize=12.0, fontweight="bold", y=0.955)
+    fig.savefig(FIGS / "fig6_risk_of_bias.png", dpi=300)
+    plt.close(fig)
+
+
 def main() -> None:
     FIGS.mkdir(parents=True, exist_ok=True)
-    # Remove legacy raw R-generated plots if present so figures dir holds only canonical 5 figures
     for old in list(FIGS.glob("forest_*.png")) + list(FIGS.glob("funnel_*.png")):
         old.unlink()
     fig1_prisma()
@@ -558,6 +715,7 @@ def main() -> None:
     fig3_moderator_subgroups()
     fig4_oecd_eurostat_metareg()
     fig5_funnel_and_loo()
+    fig6_risk_of_bias()
     for p in sorted(FIGS.glob("fig*.png")):
         print(f"  Generated {p.relative_to(REPO_ROOT)} ({p.stat().st_size:,} bytes)")
 

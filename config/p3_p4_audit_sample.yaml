@@ -1,0 +1,511 @@
+metadata:
+  audit_date: '2026-12-29'
+  random_seed: 42
+  n_per_tier: 50
+  total_audited: 100
+  source_queue: data/processed/screening_queue_priority.csv
+decisions:
+  REC_00491:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00378:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: wrong_intervention_or_outcome
+    notes: General flexible work arrangements survey, not WTR/CWW trial
+  REC_00472:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00801:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: General discussion essay with no quantitative trial
+  REC_00711:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00202:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00294:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Commentary essay with no empirical trial data
+  REC_00124:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00619:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00480:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00865:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: non_intervention_survey
+    notes: Cross-sectional shift-work fatigue survey without schedule intervention
+  REC_01231:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: secondary_review
+    notes: Narrative review of UK surgical training
+  REC_00591:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00552:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Practitioner essay on compressed workweeks without trial statistics
+  REC_01139:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: non_intervention_survey
+    notes: Perceived schedule flexibility survey
+  REC_00162:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00481:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Commentary / overview without abstract or trial statistics
+  REC_01143:
+    priority_tier: P3_check
+    audit_decision: borderline_paywall_excluded
+    reason: borderline_paywall_4x10
+    notes: Facer & Wadsworth (2008) municipal 4x10h post-only survey research note;
+      paywalled with no open variance tables
+  REC_01160:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00828:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: non_intervention_survey
+    notes: Cross-sectional FWA survey among teachers in Bangladesh
+  REC_00074:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: qualitative_only
+    notes: Qualitative interview study across 10 Spanish organizations
+  REC_00440:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: non_intervention_survey
+    notes: General flexible work arrangements survey
+  REC_00560:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00526:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: macro_employment_outcome
+    notes: Labor Standards Act DID on employment/part-time headcount, not employee
+      well-being/productivity
+  REC_00975:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00360:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00906:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00386:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: qualitative_only
+    notes: Qualitative interview study in Japanese manufacturing
+  REC_00764:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: wrong_intervention_or_outcome
+    notes: Surgical cadaveric simulation training RCT
+  REC_00849:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01104:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01157:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00678:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00219:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00870:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00836:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: wrong_intervention
+    notes: Flexi-time program rather than 4-day WTR or compressed shift schedule
+  REC_00556:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00051:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Legal review of UBI and four-day workweek
+  REC_00858:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Conceptual climate/economic-democracy essay
+  REC_00852:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01140:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01199:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: optimization_algorithm
+    notes: Mathematical scheduling optimization model, no empirical worker cohort
+  REC_01137:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: editorial_digest
+    notes: Journal issue editorial summary
+  REC_00009:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: secondary_review
+    notes: Scoping review of caregiver support interventions
+  REC_00217:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01238:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: qualitative_only
+    notes: Qualitative analysis of GP comments
+  REC_00927:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: non_intervention_survey
+    notes: Cross-sectional satisfaction->absenteeism moderated mediation, not a schedule-change
+      intervention
+  REC_01014:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: secondary_review
+    notes: Conceptual/narrative review of European working-time reduction
+  REC_00289:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00050:
+    priority_tier: P3_check
+    audit_decision: confirm_exclude
+    reason: non_intervention_survey
+    notes: University administrative flexible-work survey without schedule-change
+      trial
+  REC_00949:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00515:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00695:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01031:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01052:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01039:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00519:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00540:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Book-excerpt column on four-day workweek benefits
+  REC_00267:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00743:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00939:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01065:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00985:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00207:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: historical_macro_labor
+    notes: 1919 Danish 8-hour workday macro wage/employment study
+  REC_00269:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00615:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Theoretical leisure-studies essay
+  REC_01138:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00999:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00583:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01071:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00766:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00102:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00459:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: conceptual_or_commentary
+    notes: Opinion/policy perspective on Japanese university hospital physician pay
+  REC_01055:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00284:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01057:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00370:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00781:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00528:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00915:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00634:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00658:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00882:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00375:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00371:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00545:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00365:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00363:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00373:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00419:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01086:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00996:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00192:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00762:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00210:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00193:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00241:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00409:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_00374:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope
+  REC_01093:
+    priority_tier: P4_low
+    audit_decision: confirm_exclude
+    reason: off_topic_or_wrong_design
+    notes: Verified from title/abstract metadata as outside PICOS scope

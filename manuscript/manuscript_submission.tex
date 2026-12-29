@@ -103,113 +103,103 @@ productivity},
 \title{Divergent Well-Being and Productivity Effects of Pay-Preserving
 Work-Time Reduction and Compressed Workweeks}
 \author{true}
-\date{2026-12-27}
+\date{2026-12-29}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Policy debates over the four-day workweek routinely conflate two
-structurally distinct interventions: pay-preserving reductions in total
-weekly working hours and compressed schedules that pack unchanged weekly
-hours into longer shifts. This multilevel meta-analysis separates both
-designs and integrates primary-source effect sizes with macro
-working-hours panels from the OECD and Eurostat. Database retrieval
-across OpenAlex and PubMed (1,291 records, snapshot date 2026-12-27),
-combined with backward and repository citation chasing, yielded 14
-primary reports covering 13 independent trial clusters and 38
-standardized mean differences (Hedges' g, positive denoting
-improvement). Three-level restricted maximum likelihood models with CR2
-cluster-robust variance estimation indicate a sharp divergence in
-well-being and burnout. Hour-reduction schedules achieved positive
-average well-being gains (g = +0.36, 95\% REML CI {[}+0.13, +0.59{]}, p
-= 0.006; CR2 p = 0.051), whereas compressed schedules averaged near null
-(g = -0.13, 95\% REML CI {[}-0.57, +0.31{]}, p = 0.539; schedule
-contrast delta g = +0.48, REML p = 0.038, CR2 p = 0.060). Across all
-domains, self-reported outcomes substantially exceeded objective
-indicators (g = +0.35 versus g = -0.08; contrast delta g = +0.46, CR2 p
-= 0.037). Objective productivity evidence in pay-preserving
-hour-reduction trials remains entirely absent, and mandatory policies
-produced far smaller average effects than opt-in pilots.
+Policy debates over the four-day workweek routinely treat pay-preserving
+reductions in total weekly hours and compressed schedules that keep
+weekly hours fixed as the same intervention. This multilevel
+meta-analysis separates both designs, evaluates study risk of bias with
+Cochrane RoB 2 and ROBINS-I, and links primary-source effect sizes to
+OECD and Eurostat macro working-hours panels. Structured searches in
+OpenAlex, PubMed (initial and expanded shift-length queries), and
+recovered Crossref batches returned 2,201 raw and 1,945 unique records
+across 2026-12-27 and 2026-12-29. Combined with citation chasing, the
+review includes 14 primary reports (12 of 14 captured directly through
+databases) covering 13 trial clusters and 38 standardized mean
+differences (Hedges' g, where positive values indicate improvement). A
+stratified random audit of 100 rule-triaged exclusions found zero openly
+extractable missed trials (95\% Clopper-Pearson CI {[}0.0\%, 3.6\%{]}).
+In three-level restricted maximum likelihood models with CR2
+cluster-robust variance estimation, hour-reduction schedules are
+associated with positive well-being averages (g = +0.36, REML p = 0.006;
+CR2 p = 0.051), while compressed schedules average g = -0.13 (CR2 p =
+0.567; contrast delta g = +0.48, REML p = 0.038, CR2 p = 0.060).
+Self-reported outcomes are larger than objective indicators (g = +0.35
+versus g = -0.08; delta g = +0.46, CR2 p = 0.037). Low-or-Moderate
+risk-of-bias studies average g = -0.07 on well-being versus g = +0.33 in
+Serious-or-Critical studies, reflecting confounding between schedule
+type and design quality. Objective productivity metrics are absent from
+pay-preserving hour-reduction trials.
 \end{abstract}
 
 \hypertarget{introduction}{%
 \section{Introduction}\label{introduction}}
 
-Working-time policy has re-entered mainstream labor and management
-debates following widely publicized four-day workweek pilots in Europe,
-North America, and Australasia (Fan et al. 2025; Campbell 2024).
-Proponents argue that cutting a standard workweek without reducing base
-pay relieves burnout, preserves employee health, and sustains or even
-lifts organizational output through sharper focus and fewer unproductive
-meetings. Critics counter that observed pilot gains may reflect
-favorable self-selection among participating firms, short-term novelty
-effects, reliance on self-reported survey scales, or hidden
-intensification when total workloads remain fixed.
+Working-time policy is back on the agenda in labor economics and
+management research following widely covered four-day workweek pilots in
+Europe, North America, and Australasia (Fan et al. 2025; Campbell 2024).
+Supporters argue that cutting weekly hours without cutting base pay
+reduces burnout, protects worker health, and maintains or raises output
+through better focus and fewer meetings. Skeptics reply that pilot gains
+can come from voluntary firm selection, short-term novelty,
+self-reported survey scales, or hidden work intensification when
+workloads are left intact.
 
-A core conceptual confusion underlies much of the policy literature.
-Public commentary and even academic summaries frequently group together
-two fundamentally different schedule interventions under the single
-label of a ``four-day workweek'' (Bernstrøm et al. 2025; Utzet et al.
-2026). The first intervention, pay-preserving total work-time reduction
-(WTR), genuinely lowers weekly working hours (typically from 36--41
-hours to 30--35 hours) while leaving nominal wages unchanged. The second
-intervention, the compressed workweek (CWW) or extended shift roster,
-keeps total weekly hours constant (often 35.5--42 hours) while
-redistributing work into fewer, longer days such as 4x10-hour or 12-hour
-shifts. Recovery theory predicts very different physiological
-trajectories for these two arrangements (Sonnentag and Fritz 2007).
-Shorter workdays and lower weekly exposure expand recovery opportunities
-and reduce circadian strain, whereas extending daily shift length beyond
-10 hours risks acute fatigue, sleep debt, and elevated sickness absence
-even when workers receive additional consecutive days off (Amendola et
-al. 2011a; Dall'Ora et al. 2019; Casjens, Brenscheidt, et al. 2022).
+A basic conceptual mix-up runs through much of this literature. Public
+commentary and academic summaries often fold two very different schedule
+changes into the single phrase ``four-day workweek'' (Bernstrøm et al.
+2025; Utzet et al. 2026). The first is pay-preserving total work-time
+reduction (WTR), which lowers weekly working hours (usually from 36--41
+hours to 30--35 hours) while keeping nominal wages unchanged. The second
+is the compressed workweek (CWW) or extended shift roster, which leaves
+weekly hours unchanged (often 35.5--42 hours) and moves them into fewer,
+longer days such as 4x10-hour or 12-hour shifts. Recovery theory
+predicts opposing physiological responses for these two designs
+(Sonnentag and Fritz 2007). Shorter workdays and lower weekly hours
+create more recovery time and reduce circadian strain. Extending daily
+shifts past 10 hours increases acute fatigue, sleep debt, and sickness
+absence even when workers get extra days off in a row (Amendola et al.
+2011a; Dall'Ora et al. 2019; Casjens, Brenscheidt, et al. 2022).
 
-Prior systematic and scoping reviews have documented promising
-well-being associations in reduced-hour trials (Voglino et al. 2022;
-Campbell 2024; Utzet et al. 2026) and mixed, often adverse fatigue and
-absence patterns in 12-hour compressed shifts (Bernstrøm et al. 2025).
-Existing syntheses remain predominantly narrative, however, and do not
-pool primary-source effect sizes across both schedule families within a
-unified multilevel framework that accounts for within-study statistical
-dependence. Nor do prior reviews quantify the gap between self-reported
-employee evaluations and objective organizational or physiological
-indicators, or test whether cross-national baseline working hours
-moderate observed intervention effects.
+Prior systematic and scoping reviews report positive well-being patterns
+in reduced-hour trials (Voglino et al. 2022; Campbell 2024; Utzet et al.
+2026) and mixed or adverse fatigue and absence patterns in 12-hour
+compressed shifts (Bernstrøm et al. 2025). In \emph{Management Review
+Quarterly}, Campbell (2024) mapped the academic four-day workweek
+literature chronologically and summarized qualitative and early
+empirical findings. Those syntheses are mainly narrative, so they do not
+pool primary-source effect sizes across both schedule designs in one
+multilevel model that accounts for dependent outcomes inside the same
+cohort. Prior reviews also do not pair quantitative pooling with formal
+risk-of-bias scoring across randomized and non-randomized studies, test
+how far self-reported scales diverge from objective records, or check
+whether national baseline working hours moderate observed effects.
 
-This study addresses three research questions using a reproducible,
-API-verified multilevel meta-analysis integrated with official macro
+Three research questions structure the present meta-analysis, which
+combines API-verified primary-source data with official macro
 working-hours panels from the Organisation for Economic Co-operation and
-Development (OECD 2026) and Eurostat (Eurostat 2025).
+Development (OECD 2026) and Eurostat (Eurostat 2025). RQ1 asks whether
+pay-preserving total hour reductions produce different standardized
+effects on well-being, productivity, and job satisfaction than
+compressed schedules that keep weekly hours fixed. RQ2 examines how
+weekly hours cut, follow-up duration, objective versus self-reported
+measurement, and opt-in versus mandatory implementation relate to effect
+size. RQ3 asks whether country-level baseline annual hours worked (OECD)
+or full-time usual weekly hours (Eurostat \texttt{lfsa\_ewhun2})
+moderate intervention effects across economies.
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{RQ1 (Schedule design divergence):} Do pay-preserving total
-  hour-reduction interventions yield significantly different
-  standardized effects on worker well-being, productivity, and job
-  satisfaction than total-hour-maintaining compressed schedules?
-\item
-  \textbf{RQ2 (Dosage, measurement source, selection, and durability):}
-  How do weekly hours cut, follow-up horizon, objective versus
-  self-reported measurement, and opt-in versus mandatory implementation
-  relate to effect magnitude?
-\item
-  \textbf{RQ3 (Macro baseline working-hours context):} Do country-level
-  baseline annual hours worked (OECD) or full-time usual weekly hours
-  (Eurostat \texttt{lfsa\_ewhun2}) moderate intervention effects across
-  economies?
-\end{itemize}
-
-Three testable hypotheses guide the empirical analysis. First
-(\textbf{H1}), pay-preserving hour reductions produce positive average
-well-being and burnout effects, whereas compressed schedules show
-attenuated or negative effects once daily shifts extend to 12 hours.
-Second (\textbf{H2}), self-reported outcomes exhibit systematically
-larger positive effect sizes than objective physiological, clinical,
-administrative, or operational indicators. Third (\textbf{H3}), higher
-country-level baseline working hours leave greater marginal room for
-hour-reduction gains, though potential hidden overtime or workload
-compression in high-hour regimes may offset those gains.
+Three hypotheses guide the statistical tests. Under H1, pay-preserving
+hour reductions are expected to show positive average effects on
+well-being and burnout, while compressed schedules are expected to show
+weaker or negative effects once shifts reach 12 hours. Under H2,
+self-reported outcomes are expected to be systematically larger than
+objective physiological, clinical, administrative, or operational
+indicators. Under H3, higher national baseline working hours should
+leave more room for hour-reduction gains, although hidden overtime or
+workload compression in high-hour economies could offset those gains.
 
 \hypertarget{data-and-methods}{%
 \section{Data and Methods}\label{data-and-methods}}
@@ -219,70 +209,92 @@ compression in high-hour regimes may offset those gains.
 Triage}\label{literature-identification-and-prisma-2020-triage}}
 
 Literature retrieval followed the PRISMA 2020 reporting guideline (Page
-et al. 2021). Structured API queries were executed on 2026-12-27 against
-OpenAlex and PubMed E-utilities using externalized YAML configuration
-files specifying working-time reduction, four-day workweek, compressed
-workweek, productivity, burnout, fatigue, and well-being terms. A
-Crossref API query was attempted inside the same script but returned
-zero records owing to HTTP 429 rate limiting; that coverage constraint
-is recorded transparently in both the PRISMA flow table and the
-Limitations section.
+et al. 2021). The initial API search ran on 2026-12-27 against OpenAlex
+and PubMed E-utilities using externalized YAML queries covering
+working-time reduction, four-day workweek, compressed workweek,
+productivity, burnout, fatigue, and well-being. In that initial run, the
+Crossref API returned zero records because of temporary HTTP 429 rate
+limiting.
 
-Database searches retrieved 1,291 records in total (OpenAlex: \emph{n} =
+The initial database pull retrieved 1,291 records (OpenAlex: \emph{n} =
 1,231; PubMed: \emph{n} = 60; Crossref: \emph{n} = 0). Automated DOI and
-normalized title deduplication removed 53 duplicate entries, leaving
-1,238 unique records for screening. Because manual title and abstract
-evaluation of more than one thousand off-topic hits (such as energy-grid
-scheduling or shift-invariant algorithms) adds noise without recall
-gains, deterministic priority scoring sorted all 1,238 records into four
-tiers: \texttt{P1\_high} (\emph{n} = 40), \texttt{P2\_medium} (\emph{n}
-= 116), \texttt{P3\_check} (\emph{n} = 314), and \texttt{P4\_low}
-(\emph{n} = 768). All 156 records in \texttt{P1\_high} and
-\texttt{P2\_medium} underwent full manual title and abstract screening
-against pre-specified inclusion rules, while the 1,082 records in
-\texttt{P3\_check} and \texttt{P4\_low} were excluded through rule-based
-triage as low-priority or off-topic. Manual screening retained 8
-\texttt{P1\_high} records and 5 \texttt{P2\_medium} records (13 database
-reports sought for full-text eligibility) and excluded 143 records (32
-in \texttt{P1\_high} and 111 in \texttt{P2\_medium}, primarily
-qualitative studies, secondary reviews, commentaries, or irrelevant
-interventions).
+normalized title matching removed 53 duplicates, leaving 1,238 unique
+records. Deterministic priority scoring sorted those 1,238 records into
+four tiers: \texttt{P1\_high} (\emph{n} = 40), \texttt{P2\_medium}
+(\emph{n} = 116), \texttt{P3\_check} (\emph{n} = 314), and
+\texttt{P4\_low} (\emph{n} = 768). All 156 records in \texttt{P1\_high}
+and \texttt{P2\_medium} were screened manually by title and abstract
+against pre-specified inclusion criteria. Manual screening retained 8
+\texttt{P1\_high} records and 5 \texttt{P2\_medium} records (13 initial
+database reports sought for full-text review) and excluded 143 records
+(32 in \texttt{P1\_high} and 111 in \texttt{P2\_medium}).
 
-To capture seminal controlled trials and longitudinal compressed-shift
-studies omitted by keyword-restricted database queries, structured
-backward and repository citation chasing was conducted across PubMed
-Central full-text XML archives, the National Institute of Justice (NIJ)
-repository, and open-access occupational health journals. Citation
-chasing identified 11 additional empirical reports for full-text
-assessment. Across the combined pool of 24 full-text reports assessed
-for eligibility (13 database plus 11 citation-chased), 10 were excluded
-with documented reasons: four paywalled articles lacking openly
-extractable standard deviations or variance components (including
-Barck-Holst et al. (2021) and Mühl and Korunka (2024), plus two database
-records), three inaccessible or HTTP 404 sources (including Thiele
-Schwarz, Lindfors, and Lundberg (2008) and two unverified journal URLs),
-one overlapping cohort behind a paywall, one open-access HTML article
-whose numeric summary tables were not embedded (Lindfors and Thiele
-Schwarz 2024), and one mixed-methods case study lacking comparable
-pre-post effect statistics.
+To fix the initial Crossref rate-limit gap and catch more extended-shift
+trials, supplementary database recovery ran on 2026-12-29 with
+exponential backoff (\texttt{src/03f\_supplementary\_db\_search.py}). An
+expanded PubMed v2 query adding compressed, 10-hour, and 12-hour shift
+terms retrieved 310 records (63 overlapping prior pulls; 247 net new
+unique). Three focused Crossref \texttt{query.title} journal-article
+batches all returned HTTP 200 and retrieved 600 raw records (593 unique
+inside Crossref; 133 overlapping prior pulls; 460 net new unique).
+Across 2026-12-27 and 2026-12-29 combined, structured database queries
+returned 2,201 raw records and 1,945 unique records (1,238 initial plus
+707 supplementary net new). That recovery lifted direct
+structured-database capture of included reports from 4 of 14 (28.6\%) to
+12 of 14 (85.7\%). PubMed v2 alone captured 10 of 14 included reports,
+and Crossref captured 6 of 14, including Amendola et al. (2011a).
 
-Fourteen primary reports satisfied full quantitative extraction criteria
-(4 from database retrieval and 10 from citation chasing). Because two
-German industrial shift reports examine the same underlying roster
-cohort (Casjens, Brenscheidt, et al. 2022; Casjens, Tisch, et al. 2022),
-both are nested under a shared cluster identifier
-(\texttt{DEU\_IND\_2018}). The resulting synthesis comprises 13
-independent trial clusters contributing 38 primary-source effect sizes
-(\texttt{ES01}--\texttt{ES38}). Figure 1 presents the complete PRISMA
-2020 flow diagram.
+A stratified random false-negative audit tested the 1,082 rule-triaged
+\texttt{P3\_check} and \texttt{P4\_low} exclusions from the initial
+queue. The audit drew 100 records (50 from \texttt{P3\_check} and 50
+from \texttt{P4\_low}, fixed seed \texttt{42};
+\texttt{audited\_outputs/tables/p3\_p4\_audit\_summary.csv}). Zero
+openly extractable eligible trials were missed in either stratum
+(\texttt{0/50} in \texttt{P3\_check}, 95\% exact Clopper-Pearson CI
+{[}0.0\%, 7.1\%{]}; \texttt{0/50} in \texttt{P4\_low}, 95\% CI {[}0.0\%,
+7.1\%{]}; combined \texttt{0/100}, 0.0\%, 95\% CI {[}0.0\%, 3.6\%{]}).
+One \texttt{P3\_check} record (\texttt{REC\_01143}, Facer and Wadsworth
+2008, \emph{Review of Public Personnel Administration}, DOI
+\texttt{10.1177/0734371x08315138}) was flagged as a borderline paywalled
+municipal 4x10-hour post-only research note without open variance
+tables, yielding a 1.0\% any-candidate rate overall (95\% CI {[}0.03\%,
+5.5\%{]}).
+
+Backward and repository citation chasing across PubMed Central full-text
+XML archives and occupational health reviews identified 3 reports
+outside both initial and expanded database queries. The full-text
+eligibility pool therefore totaled 24 reports (13 initial database, 8
+expanded database recovery, and 3 citation-chasing only). Ten reports
+were excluded after full-text checks. Four were paywalled articles
+without openly extractable standard deviations or variance components
+(including Barck-Holst et al. (2021) and Mühl and Korunka (2024), plus
+two database records). Three were inaccessible or returned HTTP 404
+(including Thiele Schwarz, Lindfors, and Lundberg (2008) and two
+unverified journal URLs). The remaining exclusions were one overlapping
+cohort behind a paywall, one open-access HTML article whose numeric
+summary tables were missing from the accessible page (Lindfors and
+Thiele Schwarz 2024), and one mixed-methods case study without
+comparable pre-post effect statistics.
+
+Fourteen primary reports met full quantitative extraction criteria: 4
+from the initial database run, 8 from the 2026-12-29 expanded database
+recovery, and 2 from citation chasing alone (companion cohort report
+Casjens, Brenscheidt, et al. (2022) linked from Casjens, Tisch, et al.
+(2022), and ward-level natural experiment Rodriguez Santana et al.
+(2020)). Because Casjens, Brenscheidt, et al. (2022) and Casjens, Tisch,
+et al. (2022) analyze the same German industrial roster cohort, both are
+nested under one cluster identifier (\texttt{DEU\_IND\_2018}). The final
+sample consists of 13 independent trial clusters and 38 primary-source
+effect sizes (\texttt{ES01}--\texttt{ES38}). Figure 1 displays the
+complete PRISMA 2020 flow diagram.
 
 \begin{figure}
 \hypertarget{fig-prisma}{%
 \centering
 \includegraphics[width=0.95\textwidth,height=\textheight]{../audited_outputs/figures/fig1_prisma_flow.png}
-\caption{PRISMA 2020 flow diagram of literature identification, priority
-triage, full-text eligibility assessment, and study
-inclusion.}\label{fig-prisma}
+\caption{PRISMA 2020 flow diagram of initial and expanded literature
+identification, priority triage, full-text eligibility assessment, and
+study inclusion.}\label{fig-prisma}
 }
 \end{figure}
 
@@ -290,80 +302,63 @@ inclusion.}\label{fig-prisma}
 \subsection{Primary-Source Extraction and Effect-Size
 Harmonization}\label{primary-source-extraction-and-effect-size-harmonization}}
 
-Every statistic entering the coded dataset was transcribed directly from
+Every statistic in the coded dataset was transcribed directly from
 primary PDFs, open-access journal HTML tables, or PubMed Central
-full-text XML files without secondary re-rounding or imputation. Where
-published journal articles referenced technical reports for complete
-subgroup means and error terms, such as the policing shift-length RCT
-(Amendola et al. 2011a), exact ANCOVA adjusted means and mean squared
-error values were extracted from the companion NIJ Grant 237330
-technical report (Amendola et al. 2011b). All effect-size calculations
-are scripted deterministically in Python from raw YAML extraction
-records.
+full-text XML files without secondary re-rounding or imputation. When a
+journal article pointed to an underlying technical report for subgroup
+means and error terms, as in the policing shift-length RCT (Amendola et
+al. 2011a), exact ANCOVA adjusted means and mean squared errors were
+taken from the companion NIJ Grant 237330 report (Amendola et al.
+2011b). All effect-size calculations run deterministically in Python
+from raw YAML extraction files.
 
-To place heterogeneous outcomes on a unified, directionally consistent
-scale, standardized mean differences were computed as Hedges' \emph{g}
-with small-sample bias correction \emph{J} (Hedges 1981). The sign
-convention fixes positive Hedges' \emph{g} to denote beneficial change
-in every row: lower burnout, perceived stress, fatigue, sleepiness,
-sleep problems, work-family conflict, sickness absence, overtime hours,
+To place different outcome scales on a common metric, standardized mean
+differences are expressed as Hedges' \emph{g} with small-sample bias
+correction \emph{J} (Hedges 1981). The sign convention is fixed so that
+positive Hedges' \emph{g} always means improvement. Positive values
+represent lower burnout, perceived stress, fatigue, sleepiness, sleep
+problems, work-family conflict, sickness absence, overtime hours,
 radiography image rejects, early retirement risk, metabolic syndrome
-prevalence, or adverse care diagnoses; and higher sleep duration, sleep
-quality, on-shift alertness, mental or physical health, job
-satisfaction, quality of work life, work ability, or work fluency.
+prevalence, or adverse care diagnoses. They also represent higher sleep
+duration, sleep quality, on-shift alertness, mental or physical health,
+job satisfaction, quality of work life, work ability, or work fluency.
 
-Five exact conversion formulas were applied according to each primary
-source's reporting structure:
+Five exact conversion formulas were matched to each primary source's
+reporting format. First, controlled pretest-posttest standardized mean
+differences (\texttt{d\_ppc2}) (Morris 2008) were used for controlled
+longitudinal trials that reported group means, standard deviations, and
+sample sizes, including the six-country four-day workweek trial (Fan et
+al. 2025) and the Swedish municipal cluster RCT (Schiller et al. 2017),
+pooling sex-stratified cells where needed before standardization.
+Sampling variances use a default pretest-posttest correlation of
+\emph{r} = 0.50, alongside sensitivity columns at \emph{r} = 0.30 and
+\emph{r} = 0.70. Second, single-group standardized mean change
+(\texttt{SMCR}) (Becker 1988) was applied to within-group pre-post
+contrasts for airline ground-crew shifts (Shochat et al. 2019) and to
+wave-specific 95\% confidence intervals in the Belgian 30-hour panel
+study (Mullens and Laurijssen 2024). Third, ANCOVA adjusted means scaled
+by pooled MSE were used for the randomized policing shift contrasts
+comparing 4x10-hour and 12-hour arms against 5x8-hour controls (Amendola
+et al. 2011a, 2011b). Fourth, log odds or risk ratios were converted
+with Chinn's scaling factor (\(\pi / \sqrt{3}\)) (Chinn 2000) for
+Finnish industrial shifts (PUTTONEN et al. 2021), Korean manufacturing
+metabolic syndrome prevalence (Lee and Kawachi 2023), German teacher
+early-retirement odds (Seibt and Kreuzfeld 2023), German hair cortisol
+(Casjens, Tisch, et al. 2022), English acute-ward nursing sickness
+absence (Dall'Ora et al. 2019), and Singaporean radiography image
+rejects (Ooi et al. 2021). Fifth, difference-in-differences estimates
+scaled by baseline SD and two-group confidence intervals were used for
+ward-week sickness absence (Rodriguez Santana et al. 2020), Norwegian
+long-term care adverse diagnoses (Hoff Bernstrøm et al. 2026), and
+actigraphy sleep duration and sleep debt (Casjens, Brenscheidt, et al.
+2022).
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Controlled pretest-posttest standardized mean difference
-  (\texttt{d\_ppc2}):} Applied to controlled longitudinal trials
-  reporting group means, standard deviations, and sample sizes (Morris
-  2008), including the six-country four-day workweek trial (Fan et al.
-  2025) and the Swedish municipal group-randomized trial (Schiller et
-  al. 2017), pooling sex-stratified cells where needed before
-  standardization. Sampling variances assume a default pretest-posttest
-  correlation \emph{r} = 0.50, with sensitivity columns computed at
-  \emph{r} = 0.30 and \emph{r} = 0.70.
-\item
-  \textbf{Single-group standardized mean change (\texttt{SMCR}):}
-  Applied to within-group pre-post contrasts using Becker's formulation
-  (Becker 1988) for airline ground-crew shifts (Shochat et al. 2019) and
-  regression-to-paired conversion from wave-specific 95\% confidence
-  intervals in the Belgian 30-hour panel study (Mullens and Laurijssen
-  2024).
-\item
-  \textbf{ANCOVA adjusted means over pooled MSE:} Applied to randomized
-  policing shift contrasts comparing 4x10-hour and 12-hour arms against
-  5x8-hour controls (Amendola et al. 2011a, 2011b).
-\item
-  \textbf{Log odds or risk ratio conversion:} Applied to adjusted odds
-  ratios, relative risks, exponentiated coefficients, and 2x2 event
-  counts using Chinn's scaling factor (\(\pi / \sqrt{3}\)) (Chinn 2000)
-  for Finnish industrial shifts (PUTTONEN et al. 2021), Korean
-  manufacturing metabolic syndrome prevalence (Lee and Kawachi 2023),
-  German teacher early-retirement odds (Seibt and Kreuzfeld 2023),
-  German hair cortisol (Casjens, Tisch, et al. 2022), English acute-ward
-  nursing sickness absence (Dall'Ora et al. 2019), and Singaporean
-  radiography image rejects (Ooi et al. 2021).
-\item
-  \textbf{Difference-in-differences scaled by baseline SD and two-group
-  CI conversion:} Applied to ward-week sickness absence DiD estimates
-  (Rodriguez Santana et al. 2020), Norwegian long-term care
-  adverse-diagnosis ATT estimates (Hoff Bernstrøm et al. 2026), and
-  actigraphy sleep duration and sleep-debt confidence intervals
-  (Casjens, Brenscheidt, et al. 2022).
-\end{enumerate}
-
-Each effect size was coded along eight structural moderators:
-\texttt{outcome\_domain} (\texttt{wellbeing\_burnout},
-\texttt{productivity}, or \texttt{job\_satisfaction\_retention}),
-\texttt{schedule\_type} (\texttt{hour\_reduction} versus
-\texttt{compressed}), \texttt{pay\_maintained} (\texttt{yes} versus
-\texttt{no}), \texttt{hours\_cut\_weekly}, \texttt{follow\_up\_months},
+Each effect size is coded on eight moderators: \texttt{outcome\_domain}
+(\texttt{wellbeing\_burnout}, \texttt{productivity}, or
+\texttt{job\_satisfaction\_retention}), \texttt{schedule\_type}
+(\texttt{hour\_reduction} versus \texttt{compressed}),
+\texttt{pay\_maintained} (\texttt{yes} versus \texttt{no}),
+\texttt{hours\_cut\_weekly}, \texttt{follow\_up\_months},
 \texttt{outcome\_source} (\texttt{self\_reported} versus
 \texttt{objective}), \texttt{selection\_type} (\texttt{opt\_in} versus
 \texttt{policy\_mandatory}), and \texttt{study\_design} (\texttt{rct},
@@ -371,78 +366,103 @@ Each effect size was coded along eight structural moderators:
 \texttt{single\_group\_pre\_post}, or
 \texttt{cross\_sectional\_comparative}).
 
+\hypertarget{risk-of-bias-appraisal}{%
+\subsection{Risk of Bias Appraisal}\label{risk-of-bias-appraisal}}
+
+Study-level risk of bias was appraised with Cochrane tools tailored to
+study design (\texttt{config/risk\_of\_bias\_assessments.yaml}, exported
+via \texttt{src/03h\_export\_rob\_table.py}). The two randomized trials
+(Schiller et al. (2017) and Amendola et al. (2011a)) were assessed
+across five domains of RoB 2 (J. A. C. Sterne et al. 2019):
+randomization process, deviations from intended interventions, missing
+outcome data, outcome measurement, and selection of the reported result.
+The 12 non-randomized studies were assessed across seven domains of
+ROBINS-I (J. A. Sterne et al. 2016): confounding, selection of
+participants, classification of interventions, deviations from intended
+interventions, missing data, outcome measurement, and selection of the
+reported result.
+
+Because RoB 2 and ROBINS-I use different label sets, a harmonized
+two-tier indicator (\texttt{rob\_tier}) was constructed for cross-design
+pooling and meta-regression. \texttt{Low\_or\_Moderate} groups
+randomized trials rated \texttt{Low} or \texttt{Some\ concerns} on RoB 2
+with non-randomized studies rated \texttt{Low} or \texttt{Moderate} on
+ROBINS-I. \texttt{Serious\_or\_Critical} groups trials rated
+\texttt{High} on RoB 2 with non-randomized studies rated
+\texttt{Serious} or \texttt{Critical} on ROBINS-I. Appraisals were
+completed by one reviewer from primary full texts, which is noted as a
+limitation in the Discussion.
+
 \hypertarget{macro-working-hours-panel-integration}{%
 \subsection{Macro Working-Hours Panel
 Integration}\label{macro-working-hours-panel-integration}}
 
 To test RQ3, each study's ISO3 country code and primary data-collection
-year were linked to two official macroeconomic working-hours panels
-retrieved on 2026-12-27 with a maximum permissible backward lag of two
-years (0 to 2 years). First, the OECD SDMX endpoint
-(\texttt{OECD.ELS.SAE,DSD\_HW@DF\_AVG\_ANN\_HRS\_WKD}) supplied 2,308
-country-year observations of average annual hours actually worked per
-worker across 46 ISO3 economies covering 2000--2025 (OECD 2026). Second,
-the Eurostat Labour Force Survey dataset (\texttt{lfsa\_ewhun2})
-supplied 58,861 raw rows across 32 ISO3 economies covering 2008--2025
-(Eurostat 2025). Prior to merging, Eurostat records were filtered
-strictly to total economy (\texttt{nace\_r2\ ==\ "TOTAL"}), all employed
-persons (\texttt{wstatus\ ==\ "EMP"}), full-time work
+year were matched to two official working-hours panels retrieved on
+2026-12-27, allowing at most a two-year backward lag. The OECD SDMX
+endpoint (\texttt{OECD.ELS.SAE,DSD\_HW@DF\_AVG\_ANN\_HRS\_WKD}) supplied
+2,308 country-year observations of average annual hours actually worked
+per worker across 46 ISO3 economies for 2000--2025 (OECD 2026). The
+Eurostat Labour Force Survey dataset (\texttt{lfsa\_ewhun2}) supplied
+58,861 raw rows across 32 ISO3 economies for 2008--2025 (Eurostat 2025).
+Eurostat rows were filtered to total economy
+(\texttt{nace\_r2\ ==\ "TOTAL"}), employed persons
+(\texttt{wstatus\ ==\ "EMP"}), full-time work
 (\texttt{worktime\ ==\ "FT"}), ages 15--64 (\texttt{age\ ==\ "Y15-64"}),
-and total sex (\texttt{sex\ ==\ "T"}), yielding 660 canonical
+and total sex (\texttt{sex\ ==\ "T"}), leaving 660 canonical
 country-year cells.
 
-Because R's CSV parser otherwise coerces the Eurostat sex code
-\texttt{"T"} to logical \texttt{TRUE}, the merge pipeline enforces
-explicit character column typing. Every OECD-member cluster achieved an
-exact lag-0 match (12 of 13 independent clusters; only Singapore in 2020
-falls outside OECD coverage). Six of the seven European clusters
-achieved an exact lag-0 Eurostat match (only Sweden in 2006 precedes the
-2008 Eurostat series start).
+In R, the Eurostat sex code \texttt{"T"} is parsed as logical
+\texttt{TRUE} unless explicit character column typing is set, so the
+merge script enforces \texttt{colClasses\ =\ "character"}. All 12
+OECD-member clusters achieved exact lag-0 matches (only Singapore in
+2020 is outside OECD coverage). Six of the seven European clusters
+achieved exact lag-0 Eurostat matches (Sweden in 2006 is two years
+before the 2008 Eurostat series start).
 
 \hypertarget{statistical-modeling-and-robustness-strategy}{%
 \subsection{Statistical Modeling and Robustness
 Strategy}\label{statistical-modeling-and-robustness-strategy}}
 
-Effect-size synthesis was executed in R using \texttt{metafor} version
-5.2.1 (Viechtbauer 2010) and \texttt{clubSandwich} version 0.7.1
-(Pustejovsky and Tipton 2022) with a fixed random seed (\texttt{42}).
-Because multiple effect sizes are frequently extracted from the same
-trial cohort, primary models specify a three-level random-effects
-meta-analysis estimated by restricted maximum likelihood (REML) with
-\emph{t}-based inference, nesting individual effects
-(\texttt{effect\_id}) within independent trial cohorts
+All synthesis models were run in R with \texttt{metafor} version 5.2.1
+(Viechtbauer 2010) and \texttt{clubSandwich} version 0.7.1 (Pustejovsky
+and Tipton 2022), using fixed seed \texttt{42}. Because many cohorts
+contribute multiple effect sizes, the primary specification is a
+three-level random-effects meta-analysis estimated by restricted maximum
+likelihood (REML) with \emph{t}-based inference, nesting individual
+effects (\texttt{effect\_id}) inside independent trial cohorts
 (\texttt{trial\_cluster\_id}):
 
 \[y_{ij} = \mu + u_j + e_{ij} + \varepsilon_{ij}, \qquad u_j \sim N(0, \sigma^2_{L3}), \quad e_{ij} \sim N(0, \sigma^2_{L2}), \quad \varepsilon_{ij} \sim N(0, v_{ij})\]
 
-All pooled models and meta-regressions report both conventional REML
+Pooled models and meta-regressions report both conventional REML
 \emph{t}-tests and small-sample Satterthwaite cluster-robust variance
 estimates (\texttt{CR2}) clustered on \texttt{trial\_cluster\_id}
 whenever at least three independent clusters are present. Heterogeneity
-is quantified via Cochran's \emph{Q} and the multilevel decomposition of
-Higgins' \emph{I}\textsuperscript{2} into between-cluster (Level 3) and
-within-cluster (Level 2) shares, supplemented by 95\% prediction
-intervals. Single-cluster strata fall back explicitly to two-level REML
-models and are labeled accordingly in output tables.
+is summarized with Cochran's \emph{Q}, the multilevel split of Higgins'
+\emph{I}\textsuperscript{2} into between-cluster (Level 3) and
+within-cluster (Level 2) variance, and 95\% prediction intervals.
+Single-cluster strata revert to two-level REML models and are labeled as
+such in the output tables.
 
-Subgroup and moderator models evaluate \texttt{schedule\_type},
-\texttt{pay\_maintained}, \texttt{hours\_cut\_weekly},
-\texttt{follow\_up\_months}, \texttt{outcome\_source},
-\texttt{selection\_type}, controlled longitudinal design indicator,
+Moderator models test \texttt{schedule\_type}, \texttt{pay\_maintained},
+\texttt{hours\_cut\_weekly}, \texttt{follow\_up\_months},
+\texttt{outcome\_source}, \texttt{selection\_type}, a controlled
+longitudinal design indicator, \texttt{rob\_tier},
 \texttt{oecd\_baseline\_annual\_hours},
 \texttt{eurostat\_baseline\_weekly\_hours}, and the cross-level
 interaction \texttt{schedule\_type\ *\ oecd\_baseline\_annual\_hours}.
-Small-study asymmetry and potential publication bias are diagnosed
-through multilevel Egger regression (regressing \emph{g} on its standard
-error with CR2 inference), PET and PEESE intercept estimators, and a
-univariate step-function selection model (\emph{p} = 0.025 cutoff)
-applied to cluster-mean aggregated estimates. Sensitivity checks
-evaluate pre-post correlation assumptions (\emph{r} = 0.30, 0.50, 0.70),
-restriction to controlled longitudinal designs, omission of the single
-police overtime estimate (\texttt{ES22}), restriction to pay-maintained
-schedules, exclusion of the cross-sectional German teacher cohort,
-restriction to mandatory policies, cluster-mean two-level aggregation,
-and systematic leave-one-cluster-out refitting.
+Small-study asymmetry and publication bias are examined with multilevel
+Egger regression (regressing \emph{g} on its standard error with CR2
+inference), PET and PEESE intercept estimators, and a univariate
+step-function selection model (\emph{p} = 0.025 cutoff) applied to
+cluster-mean aggregated estimates. Sensitivity checks vary the pre-post
+correlation (\emph{r} = 0.30, 0.50, 0.70) and restrict the sample to
+controlled longitudinal designs, pay-maintained schedules, mandatory
+policies, and \texttt{Low\_or\_Moderate} risk-of-bias studies.
+Additional checks drop the single police overtime estimate
+(\texttt{ES22}), drop the cross-sectional German teacher cohort, fit
+cluster-mean two-level models, and run leave-one-cluster-out refits.
 
 \hypertarget{results}{%
 \section{Results}\label{results}}
@@ -451,22 +471,22 @@ and systematic leave-one-cluster-out refitting.
 \subsection{Characteristics of Included Studies and Macro Panel
 Matches}\label{characteristics-of-included-studies-and-macro-panel-matches}}
 
-Table 1 summarizes the 14 included primary reports spanning 13
-independent trial clusters and 10 economies (United States, United
-Kingdom, Sweden, Belgium, Finland, Germany, South Korea, Israel, Norway,
-and Singapore). Five reports representing five independent clusters
-implemented genuine total-hour reductions (\texttt{k} = 17 effect
-sizes): four maintained full base pay (\texttt{4DWG\_2022\_2024},
+Table 1 lists the 14 included primary reports, which span 13 independent
+trial clusters and 10 economies (United States, United Kingdom, Sweden,
+Belgium, Finland, Germany, South Korea, Israel, Norway, and Singapore).
+Five reports from five independent clusters implemented genuine
+total-hour reductions (\texttt{k} = 17 effect sizes). Four of those
+maintained full base pay (\texttt{4DWG\_2022\_2024},
 \texttt{SWE\_2005\_2006}, \texttt{BEL\_FEMMA\_2019}, and
-\texttt{KOR\_MFG\_2010}, cutting 4.72 to 8.30 weekly hours), while one
-German teacher cohort (\texttt{DEU\_LAIW\_2018}, \texttt{k} = 2)
-involved voluntary part-time reductions without preserved pay (Seibt and
-Kreuzfeld 2023). Nine reports representing eight independent clusters
-evaluated compressed rosters that held total weekly hours unchanged
-(\texttt{k} = 21 effect sizes), contrasting 4x10-hour or 12-hour shifts
-against traditional 8-hour schedules across policing, industrial
-manufacturing, aviation ground control, mental-health and acute-care
-nursing, radiography, and municipal long-term care.
+\texttt{KOR\_MFG\_2010}, cutting 4.72 to 8.30 weekly hours). The fifth,
+a German teacher cohort (\texttt{DEU\_LAIW\_2018}, \texttt{k} = 2),
+examined voluntary part-time reductions without preserved pay (Seibt and
+Kreuzfeld 2023). Nine reports from eight independent clusters evaluated
+compressed rosters that left weekly hours unchanged (\texttt{k} = 21
+effect sizes), comparing 4x10-hour or 12-hour shifts with 8-hour
+schedules in policing, manufacturing, aviation ground control,
+mental-health and acute-care nursing, radiography, and municipal
+long-term care.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 24\tabcolsep) * \real{0.0769}}
@@ -594,36 +614,36 @@ NOR & 2021 & Controlled QE & Mandatory & Compressed & Yes &
 35.5-\textgreater35.5 & 36 & 1,393.9 & 39.5 & 1 \\
 \end{longtable}
 
-A notable structural asymmetry emerges directly from Table 1. Among the
-five hour-reduction clusters, zero studies reported objective
-organizational productivity metrics; the sole productivity indicator in
+Table 1 also reveals a stark asymmetry in what studies actually measure.
+None of the five hour-reduction clusters reported objective
+organizational productivity metrics. The only productivity measure in
 that group is self-reported work ability in the six-country trial
-(\emph{g} = +0.57) (Fan et al. 2025). Conversely, objective operational
-and administrative outcomes are concentrated almost exclusively inside
-compressed-schedule shift studies (overtime hours, sickness absence
-rates, radiography image reject rates, and adverse care-recipient
-diagnoses).
+(\emph{g} = +0.57) (Fan et al. 2025). Objective operational and
+administrative outcomes are concentrated almost entirely inside
+compressed-schedule studies, covering overtime hours, sickness absence,
+radiography image rejects, and adverse care-recipient diagnoses.
 
 \hypertarget{pooled-effects-and-schedule-design-divergence-rq1}{%
 \subsection{Pooled Effects and Schedule-Design Divergence
 (RQ1)}\label{pooled-effects-and-schedule-design-divergence-rq1}}
 
 Table 2 reports pooled three-level REML and CR2 cluster-robust estimates
-overall and stratified by schedule design and measurement source. Across
-all 38 effect sizes combined (\emph{n} = 13 clusters), the grand average
-is modest and statistically indistinguishable from zero (\emph{g} =
-+0.105, 95\% REML CI {[}-0.088, +0.299{]}, \emph{p} = 0.277; CR2 SE =
-0.096, \emph{p} = 0.294), accompanied by extreme heterogeneity (\emph{Q}
-= 778.01, \emph{p} \textless{} 0.001; total \emph{I}\textsuperscript{2}
-= 98.5\%, split into 37.9\% between-cluster and 60.6\% within-cluster
-variance). Domain-level pooled averages without separating schedule
-design mask sharp directional conflict: well-being and burnout (\emph{n}
-= 9 clusters, \emph{k} = 25) yields \emph{g} = +0.116 (CR2 \emph{p} =
-0.415, \emph{I}\textsuperscript{2} = 97.1\%), productivity (\emph{n} = 7
-clusters, \emph{k} = 8) yields \emph{g} = +0.167 (CR2 \emph{p} = 0.400,
-\emph{I}\textsuperscript{2} = 99.6\%), and job satisfaction and
-retention (\emph{n} = 4 clusters, \emph{k} = 5) yields \emph{g} = +0.314
-(CR2 \emph{p} = 0.111, \emph{I}\textsuperscript{2} = 92.6\%).
+overall and stratified by schedule design, measurement source, and
+risk-of-bias tier. Across all 38 effect sizes combined (\emph{n} = 13
+clusters), the grand average is small and statistically
+indistinguishable from zero (\emph{g} = +0.105, 95\% REML CI {[}-0.088,
++0.299{]}, \emph{p} = 0.277; CR2 SE = 0.096, \emph{p} = 0.294).
+Heterogeneity is very high (\emph{Q} = 778.01, \emph{p} \textless{}
+0.001; total \emph{I}\textsuperscript{2} = 98.5\%, with 37.9\% between
+clusters and 60.6\% within clusters). Pooling domains without separating
+schedule design hides opposing directions. Well-being and burnout
+(\emph{n} = 9 clusters, \emph{k} = 25) averages \emph{g} = +0.116 (CR2
+\emph{p} = 0.415, \emph{I}\textsuperscript{2} = 97.1\%), productivity
+(\emph{n} = 7 clusters, \emph{k} = 8) averages \emph{g} = +0.167 (CR2
+\emph{p} = 0.400, \emph{I}\textsuperscript{2} = 99.6\%), and job
+satisfaction and retention (\emph{n} = 4 clusters, \emph{k} = 5)
+averages \emph{g} = +0.314 (CR2 \emph{p} = 0.111,
+\emph{I}\textsuperscript{2} = 92.6\%).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
@@ -639,10 +659,10 @@ retention (\emph{n} = 4 clusters, \emph{k} = 5) yields \emph{g} = +0.314
   >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}@{}}
 \caption{Table 2. Three-level REML and CR2 cluster-robust pooled effect
-sizes overall and stratified by schedule type and measurement source.
-Note: The 4x10h subset uses a single-cluster two-level REML fallback
-(\texttt{Amendola2011JEC}, ES18, ES19, ES22), so CR2 SE is not
-estimable. Source:
+sizes overall and stratified by schedule type, measurement source, and
+risk-of-bias tier. Note: The 4x10h subset uses a single-cluster
+two-level REML fallback (\texttt{Amendola2011JEC}, ES18, ES19, ES22), so
+CR2 SE is not estimable. Source:
 \texttt{audited\_outputs/tables/meta\_pooled\_results.csv}.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -702,9 +722,9 @@ CR2 SE
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{All outcomes combined} & 14 & 13 & 38 & +0.105 & {[}-0.088,
-+0.299{]} & 0.277 & 0.096 & {[}-0.105, +0.316{]} & 0.294 & {[}-0.753,
-+0.964{]} & 98.5 \\
+All outcomes combined & 14 & 13 & 38 & +0.105 & {[}-0.088, +0.299{]} &
+0.277 & 0.096 & {[}-0.105, +0.316{]} & 0.294 & {[}-0.753, +0.964{]} &
+98.5 \\
 Well-being \& burnout (all) & 10 & 9 & 25 & +0.116 & {[}-0.161,
 +0.393{]} & 0.396 & 0.135 & {[}-0.197, +0.429{]} & 0.415 & {[}-0.864,
 +1.096{]} & 97.1 \\
@@ -713,12 +733,12 @@ Productivity (all) & 7 & 7 & 8 & +0.167 & {[}-0.272, +0.607{]} & 0.398 &
 Job satisfaction \& retention (all) & 4 & 4 & 5 & +0.314 & {[}-0.065,
 +0.692{]} & 0.083 & 0.138 & {[}-0.135, +0.763{]} & 0.111 & {[}-0.470,
 +1.097{]} & 92.6 \\
-\textbf{Well-being: Hour reduction} & 4 & 4 & 13 & +0.356 & {[}+0.125,
-+0.586{]} & 0.006 & 0.104 & {[}-0.003, +0.714{]} & 0.051 & {[}-0.155,
-+0.866{]} & 89.9 \\
-\textbf{Well-being: Compressed} & 6 & 5 & 12 & -0.126 & {[}-0.565,
-+0.312{]} & 0.539 & 0.202 & {[}-0.701, +0.448{]} & 0.567 & {[}-1.487,
-+1.234{]} & 96.2 \\
+Well-being: Hour reduction & 4 & 4 & 13 & +0.356 & {[}+0.125, +0.586{]}
+& 0.006 & 0.104 & {[}-0.003, +0.714{]} & 0.051 & {[}-0.155, +0.866{]} &
+89.9 \\
+Well-being: Compressed & 6 & 5 & 12 & -0.126 & {[}-0.565, +0.312{]} &
+0.539 & 0.202 & {[}-0.701, +0.448{]} & 0.567 & {[}-1.487, +1.234{]} &
+96.2 \\
 Productivity: Compressed & 6 & 6 & 7 & +0.099 & {[}-0.402, +0.600{]} &
 0.647 & 0.203 & {[}-0.424, +0.621{]} & 0.647 & {[}-1.198, +1.395{]} &
 99.6 \\
@@ -736,6 +756,12 @@ Well-being: Self-reported & 6 & 6 & 18 & +0.339 & {[}+0.067, +0.612{]} &
 Well-being: Objective & 5 & 4 & 7 & -0.309 & {[}-0.809, +0.191{]} &
 0.181 & 0.213 & {[}-1.030, +0.412{]} & 0.252 & {[}-1.539, +0.921{]} &
 98.0 \\
+Well-being: Low/Moderate RoB & 6 & 5 & 14 & -0.067 & {[}-0.506,
++0.372{]} & 0.747 & 0.206 & {[}-0.645, +0.511{]} & 0.762 & {[}-1.275,
++1.141{]} & 97.1 \\
+Well-being: Serious/Critical RoB & 4 & 4 & 11 & +0.334 & {[}+0.117,
++0.550{]} & 0.006 & 0.095 & {[}-0.040, +0.708{]} & 0.063 & {[}-0.287,
++0.954{]} & 92.5 \\
 Compressed 4x10h subset & 1 & 1 & 3 & +0.738 & {[}-0.180, +1.656{]} &
 0.074 & NA & NA & NA & {[}-0.884, +2.361{]} & 70.9 \\
 Compressed 12h subset & 9 & 8 & 18 & -0.147 & {[}-0.444, +0.151{]} &
@@ -743,42 +769,42 @@ Compressed 12h subset & 9 & 8 & 18 & -0.147 & {[}-0.444, +0.151{]} &
 99.0 \\
 \end{longtable}
 
-Separating schedule designs clarifies the pattern behind that extreme
-overall heterogeneity (Figure 2). For well-being and burnout, genuine
-hour reductions (\emph{n} = 4 clusters, \emph{k} = 13) produced a
-positive pooled effect of \emph{g} = +0.356 (95\% REML CI {[}+0.125,
-+0.586{]}, \emph{p} = 0.006; 95\% CR2 CI {[}-0.003, +0.714{]}, \emph{p}
-= 0.051, \emph{df} = 2.62). Every self-reported well-being indicator in
-hour-reduction studies moved favorably: burnout, mental health, physical
-health, sleep problems, and fatigue in the six-country trial (\emph{g} =
-+0.26 to +0.61) (Fan et al. 2025), workday sleep quality, duration,
-sleepiness, stress, and bedtime calm in the Swedish cluster RCT
-(\emph{g} = +0.25 to +0.51) (Schiller et al. 2017), and work-family
-conflict in Belgium (\emph{g} = +0.77) (Mullens and Laurijssen 2024). In
-contrast, the sole objective well-being series within hour reductions,
-metabolic syndrome prevalence in Korean manufacturing (Lee and Kawachi
-2023), showed a modest gain at 6--9 months (\emph{g} = +0.17) that
-attenuated to near zero by 18--24 months (\emph{g} = +0.01).
+Splitting by schedule design accounts for much of that conflict (Figure
+2). On well-being and burnout, genuine hour reductions (\emph{n} = 4
+clusters, \emph{k} = 13) produce a positive pooled estimate of \emph{g}
+= +0.356 (95\% REML CI {[}+0.125, +0.586{]}, \emph{p} = 0.006; 95\% CR2
+CI {[}-0.003, +0.714{]}, \emph{p} = 0.051, \emph{df} = 2.62). Every
+self-reported well-being measure inside hour-reduction trials is
+positive. That includes burnout, mental health, physical health, sleep
+problems, and fatigue in the six-country trial (\emph{g} = +0.26 to
++0.61) (Fan et al. 2025); workday sleep quality, duration, sleepiness,
+stress, and bedtime calm in the Swedish cluster RCT (\emph{g} = +0.25 to
++0.51) (Schiller et al. 2017); and work-family conflict in Belgium
+(\emph{g} = +0.77) (Mullens and Laurijssen 2024). The single objective
+well-being series in hour reductions, metabolic syndrome prevalence in
+Korean manufacturing (Lee and Kawachi 2023), is modestly positive at
+6--9 months (\emph{g} = +0.17) and near zero at 18--24 months (\emph{g}
+= +0.01).
 
-Compressed schedules exhibited a markedly different profile on
-well-being and burnout (\emph{n} = 5 clusters, \emph{k} = 12): \emph{g}
-= -0.126 (95\% REML CI {[}-0.565, +0.312{]}, \emph{p} = 0.539; CR2
-\emph{p} = 0.567). Even within compressed rosters, shift length split
-outcomes cleanly. Three 4x10-hour estimates from the US policing RCT
-(\texttt{ES18}, \texttt{ES19}, \texttt{ES22}) averaged \emph{g} = +0.738
-(REML \emph{p} = 0.074), reflecting improved quality of work life
-(\emph{g} = +0.51), longer sleep duration (\emph{g} = +0.56), and
-sharply lower biweekly overtime (\emph{g} = +1.19) (Amendola et al.
-2011a, 2011b). All 18 remaining compressed-shift estimates involving
-12-hour schedules across eight independent clusters averaged \emph{g} =
--0.147 (CR2 \emph{p} = 0.339), driven by objective sleep loss (\emph{g}
-= -0.47 to -1.23) (Shochat et al. 2019; Casjens, Brenscheidt, et al.
-2022), worse on-shift alertness and sleepiness (\emph{g} = -0.56 to
--0.69) (Amendola et al. 2011a), higher sickness absence (\emph{g} =
--0.12 to -0.43) (Dall'Ora et al. 2019; Rodriguez Santana et al. 2020),
-and slightly higher radiography reject rates (\emph{g} = -0.06) (Ooi et
-al. 2021), alongside near-null adverse diagnosis rates in Norwegian
-long-term care (\emph{g} = +0.06) (Hoff Bernstrøm et al. 2026).
+Compressed schedules behave very differently on well-being and burnout
+(\emph{n} = 5 clusters, \emph{k} = 12), averaging \emph{g} = -0.126
+(95\% REML CI {[}-0.565, +0.312{]}, \emph{p} = 0.539; CR2 \emph{p} =
+0.567). Inside compressed rosters, daily shift length divides outcomes
+sharply. The three 4x10-hour estimates from the US policing RCT
+(\texttt{ES18}, \texttt{ES19}, \texttt{ES22}) average \emph{g} = +0.738
+(REML \emph{p} = 0.074), driven by higher quality of work life (\emph{g}
+= +0.51), longer sleep duration (\emph{g} = +0.56), and lower biweekly
+overtime (\emph{g} = +1.19) (Amendola et al. 2011a, 2011b). In contrast,
+all 18 remaining compressed estimates come from 12-hour shifts across
+eight independent clusters and average \emph{g} = -0.147 (CR2 \emph{p} =
+0.339). They reflect objective sleep loss (\emph{g} = -0.47 to -1.23)
+(Shochat et al. 2019; Casjens, Brenscheidt, et al. 2022), poorer
+on-shift alertness and sleepiness (\emph{g} = -0.56 to -0.69) (Amendola
+et al. 2011a), higher sickness absence (\emph{g} = -0.12 to -0.43)
+(Dall'Ora et al. 2019; Rodriguez Santana et al. 2020), and slightly more
+radiography rejects (\emph{g} = -0.06) (Ooi et al. 2021), alongside
+near-null adverse diagnosis rates in Norwegian long-term care (\emph{g}
+= +0.06) (Hoff Bernstrøm et al. 2026).
 
 \begin{figure}
 \hypertarget{fig-forest}{%
@@ -790,13 +816,160 @@ REML and CR2 confidence intervals.}\label{fig-forest}
 }
 \end{figure}
 
+\hypertarget{risk-of-bias-assessment-and-stratified-estimates}{%
+\subsection{Risk of Bias Assessment and Stratified
+Estimates}\label{risk-of-bias-assessment-and-stratified-estimates}}
+
+Across all 14 included reports, overall risk of bias varies
+systematically by study design and schedule type (Figure 6 and Table 6).
+On Cochrane RoB 2, both randomized trials are rated
+\texttt{Some\ concerns} (Schiller et al. 2017; Amendola et al. 2011a),
+primarily due to unblinded self-reports and modest attrition during
+follow-up. On ROBINS-I, 6 of the 12 non-randomized studies are rated
+\texttt{Moderate}, 5 are rated \texttt{Serious}, and 1 is rated
+\texttt{Critical} (Seibt and Kreuzfeld 2023). In the harmonized
+classification, 8 reports (7 clusters, \texttt{k} = 22) fall into
+\texttt{Low\_or\_Moderate} and 6 reports (6 clusters, \texttt{k} = 16)
+fall into \texttt{Serious\_or\_Critical}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Table 6. Study-level risk of bias ratings from Cochrane RoB 2
+(randomized trials, \emph{n} = 2) and ROBINS-I (non-randomized studies,
+\emph{n} = 12), harmonized into two analytical tiers. Sources:
+\texttt{audited\_outputs/tables/risk\_of\_bias\_table.csv} and
+\texttt{risk\_of\_bias\_summary.csv}.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Study ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tool
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Overall RoB
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Harmonized Tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Schedule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal Bias Driver
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Study ID
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tool
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Overall RoB
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Harmonized Tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Schedule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal Bias Driver
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Schiller 2017 (Schiller et al. 2017) & RoB 2 & Some concerns &
+Low\_or\_Moderate & Hour red. & Unblinded sleep diaries; moderate
+attrition \\
+Amendola 2011 (Amendola et al. 2011a) & RoB 2 & Some concerns &
+Low\_or\_Moderate & Compressed & Modest 6-month attrition; unblinded QWL
+scale \\
+Fan 2025 (Fan et al. 2025) & ROBINS-I & Serious & Serious\_or\_Critical
+& Hour red. & Voluntary firm opt-in; self-reported outcomes \\
+Mullens 2024 (Mullens and Laurijssen 2024) & ROBINS-I & Serious &
+Serious\_or\_Critical & Hour red. & Single opt-in nonprofit;
+self-reported scale \\
+Lee \& Kawachi 2023 (Lee and Kawachi 2023) & ROBINS-I & Serious &
+Serious\_or\_Critical & Hour red. & Single-group pre-post; no external
+control arm \\
+Seibt \& Kreuzfeld 2023 (Seibt and Kreuzfeld 2023) & ROBINS-I & Critical
+& Serious\_or\_Critical & Hour red. & Cross-sectional design; reverse
+causality \\
+Puttonen 2022 (PUTTONEN et al. 2021) & ROBINS-I & Moderate &
+Low\_or\_Moderate & Compressed & Non-randomized cohort; self-reported
+outcomes \\
+Shochat 2019 (Shochat et al. 2019) & ROBINS-I & Serious &
+Serious\_or\_Critical & Compressed & Small single-group pre-post; no
+control arm \\
+Casjens 2022a (Casjens, Brenscheidt, et al. 2022) & ROBINS-I & Moderate
+& Low\_or\_Moderate & Compressed & Non-randomized roster; objective
+actigraphy \\
+Casjens 2022b (Casjens, Tisch, et al. 2022) & ROBINS-I & Moderate &
+Low\_or\_Moderate & Compressed & Non-randomized roster; objective hair
+cortisol \\
+Santana 2020 (Rodriguez Santana et al. 2020) & ROBINS-I & Moderate &
+Low\_or\_Moderate & Compressed & Non-randomized ward DiD; payroll
+records \\
+Dall'Ora 2019 (Dall'Ora et al. 2019) & ROBINS-I & Moderate &
+Low\_or\_Moderate & Compressed & Residual ward confounding; payroll
+records \\
+Ooi 2021 (Ooi et al. 2021) & ROBINS-I & Serious & Serious\_or\_Critical
+& Compressed & Pandemic single-hospital pre-post; no control \\
+Bernstrom 2026 (Hoff Bernstrøm et al. 2026) & ROBINS-I & Moderate &
+Low\_or\_Moderate & Compressed & Non-randomized municipal DiD; registry
+data \\
+\end{longtable}
+
+\begin{figure}
+\hypertarget{fig-rob}{%
+\centering
+\includegraphics[width=0.98\textwidth,height=\textheight]{../audited_outputs/figures/fig6_risk_of_bias.png}
+\caption{Risk of bias assessment across all 14 included reports using
+Cochrane RoB 2 (randomized trials) and ROBINS-I (non-randomized
+studies), with domain and overall risk distributions.}\label{fig-rob}
+}
+\end{figure}
+
+Stratifying pooled models by risk of bias produces a sharp split. On
+well-being and burnout, \texttt{Low\_or\_Moderate} studies (\emph{n} = 5
+clusters, \emph{k} = 14) average \emph{g} = -0.067 (95\% REML CI
+{[}-0.506, +0.372{]}, \emph{p} = 0.747; CR2 SE = 0.206, \emph{df} =
+3.90, 95\% CR2 CI {[}-0.645, +0.511{]}, \emph{p} = 0.762,
+\emph{I}\textsuperscript{2} = 97.1\%). In contrast,
+\texttt{Serious\_or\_Critical} studies (\emph{n} = 4 clusters, \emph{k}
+= 11) average \emph{g} = +0.334 (95\% REML CI {[}+0.117, +0.550{]},
+\emph{p} = 0.006; CR2 SE = 0.095, \emph{df} = 2.21, 95\% CR2 CI
+{[}-0.040, +0.708{]}, \emph{p} = 0.063, \emph{I}\textsuperscript{2} =
+92.5\%). The direct moderator gap is delta \emph{g} = +0.405 (REML
+\emph{p} = 0.124, CR2 \emph{p} = 0.132,
+pseudo-\emph{R}\textsuperscript{2} = 10.0\%). Across all outcomes
+combined, \texttt{Low\_or\_Moderate} studies (\emph{n} = 7 clusters,
+\emph{k} = 22) average \emph{g} = +0.002 (CR2 \emph{p} = 0.991,
+\emph{I}\textsuperscript{2} = 98.3\%), whereas
+\texttt{Serious\_or\_Critical} studies (\emph{n} = 6 clusters, \emph{k}
+= 16) average \emph{g} = +0.211 (REML \emph{p} = 0.064, CR2 \emph{p} =
+0.104, \emph{I}\textsuperscript{2} = 96.5\%). For productivity,
+\texttt{Low\_or\_Moderate} studies (\emph{n} = 5 clusters, \emph{k} = 6)
+average \emph{g} = +0.139 (CR2 \emph{p} = 0.613) and
+\texttt{Serious\_or\_Critical} studies (\emph{n} = 2 clusters, \emph{k}
+= 2) average \emph{g} = +0.248 (two-level REML \emph{p} = 0.576).
+
+That risk-of-bias gap is strongly confounded with schedule type. Seven
+of the 8 \texttt{Low\_or\_Moderate} reports examine compressed rosters,
+and only one hour-reduction study (\texttt{@Schiller2017SJWEH}) reaches
+\texttt{Low\_or\_Moderate} risk of bias. Conversely, 4 of the 5
+hour-reduction reports are rated \texttt{Serious} or \texttt{Critical}
+because of voluntary firm opt-in, lack of concurrent untreated controls,
+or cross-sectional design. Study quality and intervention design
+therefore cannot be cleanly separated inside the current literature.
+
 \hypertarget{moderator-tests-measurement-source-dosage-and-selection-rq2}{%
 \subsection{Moderator Tests: Measurement Source, Dosage, and Selection
 (RQ2)}\label{moderator-tests-measurement-source-dosage-and-selection-rq2}}
 
-Table 3 presents formal three-level meta-regression moderator tests for
-well-being and burnout, productivity, and all outcomes combined, while
-Figure 3 visualizes key stratified subgroups.
+Table 3 summarizes three-level meta-regression moderator tests for
+well-being and burnout, productivity, and all outcomes combined, and
+Figure 3 plots key subgroup averages.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
@@ -879,6 +1052,8 @@ Well-being & \texttt{selection\_type} & \texttt{policy\_mandatory} & 25
 & 9 & -0.522 & 0.308 & 0.103 & 0.219 & 0.173 & 11.8 \\
 Well-being & Controlled longit. & \texttt{TRUE} & 25 & 9 & -0.079 &
 0.342 & 0.819 & 0.196 & 0.733 & 0.0 \\
+Well-being & \texttt{rob\_tier} & \texttt{Serious\_or\_Critical} & 25 &
+9 & +0.405 & 0.254 & 0.124 & 0.233 & 0.132 & 10.0 \\
 Well-being & OECD annual hours & continuous (h/yr) & 25 & 9 & +0.00025 &
 0.00057 & 0.670 & 0.00062 & 0.712 & 0.0 \\
 Well-being & Eurostat weekly hrs & continuous (h/wk) & 7 & 4 & -0.126 &
@@ -887,6 +1062,8 @@ Well-being & Schedule x OECD & interaction & 25 & 9 & -0.00137 & 0.00089
 & 0.138 & 0.00091 & 0.210 & 25.9 \\
 Productivity & \texttt{schedule\_type} & \texttt{hour\_reduction} & 8 &
 7 & +0.468 & 0.534 & 0.414 & 0.203 & 0.070 & 0.0 \\
+Productivity & \texttt{rob\_tier} & \texttt{Serious\_or\_Critical} & 8 &
+7 & +0.112 & 0.450 & 0.812 & 0.404 & 0.809 & 0.0 \\
 Productivity & OECD annual hours & continuous (h/yr) & 7 & 6 & +0.00240
 & 0.00088 & 0.041 & 0.00100 & 0.129 & 60.5 \\
 Productivity & Eurostat weekly hrs & continuous (h/wk) & 5 & 4 & -0.085
@@ -905,6 +1082,8 @@ All outcomes & \texttt{selection\_type} & \texttt{policy\_mandatory} &
 38 & 13 & -0.305 & 0.224 & 0.182 & 0.210 & 0.249 & 2.4 \\
 All outcomes & Controlled longit. & \texttt{TRUE} & 38 & 13 & +0.034 &
 0.220 & 0.878 & 0.153 & 0.832 & 0.0 \\
+All outcomes & \texttt{rob\_tier} & \texttt{Serious\_or\_Critical} & 38
+& 13 & +0.229 & 0.193 & 0.244 & 0.183 & 0.240 & 0.1 \\
 All outcomes & OECD annual hours & continuous (h/yr) & 37 & 12 &
 +0.00047 & 0.00041 & 0.265 & 0.00042 & 0.321 & 1.5 \\
 All outcomes & Eurostat weekly hrs & continuous (h/wk) & 15 & 7 & -0.126
@@ -913,57 +1092,54 @@ All outcomes & Schedule x OECD & interaction & 37 & 12 & -0.00113 &
 0.00074 & 0.137 & 0.00070 & 0.177 & 16.2 \\
 \end{longtable}
 
-The strongest and most consistent empirical moderator in the entire
-dataset is \textbf{measurement source} (supporting \textbf{H2}). Across
-all 38 effects, self-reported outcomes (\emph{n} = 6 clusters, \emph{k}
-= 24) averaged \emph{g} = +0.349 (95\% CR2 CI {[}+0.107, +0.592{]},
-\emph{p} = 0.015), whereas objective outcomes (\emph{n} = 9 clusters,
-\emph{k} = 14) averaged \emph{g} = -0.077 (95\% CR2 CI {[}-0.429,
-+0.275{]}, \emph{p} = 0.624). The direct moderator contrast is large and
+Measurement source is the strongest and most consistent moderator in the
+dataset, matching H2. Across all 38 effects, self-reported outcomes
+(\emph{n} = 6 clusters, \emph{k} = 24) average \emph{g} = +0.349 (95\%
+CR2 CI {[}+0.107, +0.592{]}, \emph{p} = 0.015), while objective outcomes
+(\emph{n} = 9 clusters, \emph{k} = 14) average \emph{g} = -0.077 (95\%
+CR2 CI {[}-0.429, +0.275{]}, \emph{p} = 0.624). That contrast is
 statistically significant under both REML and CR2 inference across all
 outcomes (delta \emph{g} = +0.464, REML \emph{p} \textless{} 0.001, CR2
 \emph{p} = 0.037, pseudo-\emph{R}\textsuperscript{2} = 34.2\%) and on
 well-being alone (delta \emph{g} = +0.666, REML \emph{p} = 0.004, CR2
 \emph{p} = 0.036, pseudo-\emph{R}\textsuperscript{2} = 36.0\%).
 
-That divergence appears even within the same worker cohorts. In the
-Israeli air-traffic ground-crew transition from 8-hour to 12-hour shifts
-(Shochat et al. 2019), self-reported burnout (SMBM, \emph{g} = +0.73)
-and subjective sleep quality (PSQI, \emph{g} = +0.48) improved
-substantially, yet wrist-actigraphy daytime sleep duration after night
-shifts declined (\emph{g} = -0.47). Within the hour-reduction stratum
-itself, self-reported outcomes (\emph{n} = 3 clusters, \emph{k} = 13)
-averaged \emph{g} = +0.422 (CR2 \emph{p} = 0.027), compared with
-\emph{g} = +0.035 across objective indicators (\emph{n} = 2 clusters,
-\emph{k} = 4, REML \emph{p} = 0.562), though the objective
-hour-reduction subset includes the non-pay-preserving cross-sectional
-teacher cohort alongside Korean manufacturing.
+The same split shows up inside single worker cohorts. Among Israeli
+air-traffic ground crew moving from 8-hour to 12-hour shifts (Shochat et
+al. 2019), self-reported burnout (SMBM, \emph{g} = +0.73) and subjective
+sleep quality (PSQI, \emph{g} = +0.48) improved, yet wrist-actigraphy
+daytime sleep duration after night shifts fell (\emph{g} = -0.47).
+Inside hour reductions alone, self-reported outcomes (\emph{n} = 3
+clusters, \emph{k} = 13) average \emph{g} = +0.422 (CR2 \emph{p} =
+0.027), compared with \emph{g} = +0.035 for objective indicators
+(\emph{n} = 2 clusters, \emph{k} = 4, REML \emph{p} = 0.562), although
+that objective subset pairs Korean manufacturing with the
+cross-sectional teacher cohort without preserved pay.
 
-Dose and schedule-design moderators align directionally with
-\textbf{H1}. On well-being, \texttt{schedule\_type} explains 25.0\% of
-between- and within-cluster variance (delta \emph{g} = +0.483, REML
-\emph{p} = 0.038, CR2 \emph{p} = 0.060), and \texttt{hours\_cut\_weekly}
-shows a positive slope of +0.072 Hedges' \emph{g} per weekly hour
-reduced (REML \emph{p} = 0.051, CR2 \emph{p} = 0.093,
-pseudo-\emph{R}\textsuperscript{2} = 21.7\%). Self-selection also
-warrants scrutiny: opt-in well-being pilots (\emph{n} = 2 clusters,
-\emph{k} = 6) yielded \emph{g} = +0.498, whereas mandatory policy or
-roster shifts (\emph{n} = 7 clusters, \emph{k} = 19) averaged \emph{g} =
-+0.007 (CR2 \emph{p} = 0.967; moderator contrast delta \emph{g} =
--0.522, CR2 \emph{p} = 0.173). Across all outcomes, opt-in selection
-averaged \emph{g} = +0.350 versus +0.045 for mandatory implementations.
-Because only two opt-in clusters contribute well-being effects, and both
-are hour-reduction trials, selection mode and schedule design are
-partially confounded in the current literature.
+Dosage and schedule-design moderators point in the direction predicted
+by H1. On well-being, \texttt{schedule\_type} explains 25.0\% of total
+variance (delta \emph{g} = +0.483, REML \emph{p} = 0.038, CR2 \emph{p} =
+0.060), and \texttt{hours\_cut\_weekly} shows a slope of +0.072 Hedges'
+\emph{g} per weekly hour cut (REML \emph{p} = 0.051, CR2 \emph{p} =
+0.093, pseudo-\emph{R}\textsuperscript{2} = 21.7\%). Selection mode
+follows a similar pattern: opt-in well-being pilots (\emph{n} = 2
+clusters, \emph{k} = 6) average \emph{g} = +0.498, while mandatory
+policy or roster shifts (\emph{n} = 7 clusters, \emph{k} = 19) average
+\emph{g} = +0.007 (CR2 \emph{p} = 0.967; moderator contrast delta
+\emph{g} = -0.522, CR2 \emph{p} = 0.173). Across all outcomes, opt-in
+selection averages \emph{g} = +0.350 versus +0.045 for mandatory
+implementations. Because only two opt-in clusters contribute well-being
+effects and both are hour-reduction trials, selection mode and schedule
+design remain partly confounded.
 
-Follow-up horizon displayed no significant linear decay slope across
-pooled studies (+0.005 \emph{g} per month across all outcomes, CR2
-\emph{p} = 0.637; +0.013 on well-being, CR2 \emph{p} = 0.488),
-reflecting cross-study composition rather than stable within-cohort
-durability. Inside the single objective hour-reduction longitudinal
-study reporting repeated waves (Lee and Kawachi 2023), metabolic
-syndrome improvement dissipated completely between 6--9 months (\emph{g}
-= +0.166) and 18--24 months (\emph{g} = +0.011).
+Follow-up horizon shows no linear decay slope across pooled studies
+(+0.005 \emph{g} per month across all outcomes, CR2 \emph{p} = 0.637;
++0.013 on well-being, CR2 \emph{p} = 0.488). That flat slope reflects
+differences across studies rather than stable within-cohort durability.
+In the only objective hour-reduction study with repeated longitudinal
+waves (Lee and Kawachi 2023), metabolic syndrome gains faded completely
+between 6--9 months (\emph{g} = +0.166) and 18--24 months (\emph{g} =
++0.011).
 
 \begin{figure}
 \hypertarget{fig-moderators}{%
@@ -979,39 +1155,36 @@ source, selection type, and follow-up horizon.}\label{fig-moderators}
 \subsection{Cross-Level Macro Working-Hours Integration
 (RQ3)}\label{cross-level-macro-working-hours-integration-rq3}}
 
-Figure 4 plots study-level effect sizes (bubble area proportional to
-inverse standard error) against exact lag-0 OECD average annual hours
-actually worked (Panel A, 12 clusters, \emph{k} = 37) and Eurostat
+Figure 4 plots study-level effect sizes (bubble area scaled to inverse
+standard error) against exact lag-0 OECD average annual hours actually
+worked (Panel A, 12 clusters, \emph{k} = 37) and Eurostat
 \texttt{lfsa\_ewhun2} full-time usual weekly hours (Panel B, 7 clusters,
 \emph{k} = 15).
 
 For well-being and burnout (\emph{n} = 9 clusters, \emph{k} = 25), the
-OECD baseline annual hours slope is essentially flat (+0.00025 per
-annual hour, REML \emph{p} = 0.670, CR2 \emph{p} = 0.712,
-pseudo-\emph{R}\textsuperscript{2} = 0.0\%). The cross-level interaction
-term (\texttt{schedule\_type\ x\ oecd\_baseline\_annual\_hours}) is
-negative (-0.00137, REML \emph{p} = 0.138, CR2 \emph{p} = 0.210,
-pseudo-\emph{R}\textsuperscript{2} = 25.9\%), consistent in sign with
-the attenuating Korean manufacturing objective series in the
-highest-hour OECD country (2,127.6 h/yr in 2011) relative to European
-self-reported reductions (1,422--1,514 h/yr), but remains statistically
-imprecise. Across productivity outcomes (\emph{n} = 6 clusters, \emph{k}
-= 7), OECD annual hours yields a nominally positive REML slope (+0.00240
-per annual hour, REML \emph{p} = 0.041,
-pseudo-\emph{R}\textsuperscript{2} = 60.5\%) that does not survive CR2
-cluster-robust adjustment (\emph{p} = 0.129). Visual inspection of
-Figure 4A confirms that this slope is heavily leveraged by the single US
-policing 4x10-hour overtime reduction (\texttt{ES22}, USA 2008 = 1,835.2
-h/yr, \emph{g} = +1.19), showing why small-\emph{n} cross-level
-regressions must be interpreted cautiously.
+OECD annual-hours slope is essentially flat (+0.00025 per annual hour,
+REML \emph{p} = 0.670, CR2 \emph{p} = 0.712,
+pseudo-\emph{R}\textsuperscript{2} = 0.0\%). The interaction term
+(\texttt{schedule\_type\ x\ oecd\_baseline\_annual\_hours}) is negative
+(-0.00137, REML \emph{p} = 0.138, CR2 \emph{p} = 0.210,
+pseudo-\emph{R}\textsuperscript{2} = 25.9\%). Its sign matches the
+attenuation seen in Korean manufacturing (2,127.6 h/yr in 2011) relative
+to European self-reported reductions (1,422--1,514 h/yr), but the
+estimate is too imprecise to support strong inference. For productivity
+(\emph{n} = 6 clusters, \emph{k} = 7), OECD annual hours yields a
+nominally positive REML slope (+0.00240 per annual hour, REML \emph{p} =
+0.041, pseudo-\emph{R}\textsuperscript{2} = 60.5\%) that does not hold
+under CR2 adjustment (\emph{p} = 0.129). Figure 4A shows why: that slope
+is pulled upward by the single US policing 4x10-hour overtime contrast
+(\texttt{ES22}, USA 2008 = 1,835.2 h/yr, \emph{g} = +1.19).
 
-Eurostat full-time usual weekly hours span a narrow band (39.5 h/wk in
-Norway 2021 to 42.9 h/wk in UK 2014). Slopes are uniformly negative but
-imprecise across all outcomes (-0.126 per weekly hour, CR2 \emph{p} =
-0.171), well-being (-0.126, CR2 \emph{p} = 0.440), and productivity
-(-0.085, CR2 \emph{p} = 0.226). Taken together, macro working-hours
-panels provide weak, non-robust evidence for \textbf{H3} given only 12
-OECD-matched and 7 Eurostat-matched clusters.
+Eurostat full-time usual weekly hours cover a narrow range, from 39.5
+h/wk in Norway (2021) to 42.9 h/wk in the UK (2014). Slopes are negative
+across all outcomes (-0.126 per weekly hour, CR2 \emph{p} = 0.171),
+well-being (-0.126, CR2 \emph{p} = 0.440), and productivity (-0.085, CR2
+\emph{p} = 0.226), with wide intervals. With only 12 OECD-matched and 7
+Eurostat-matched clusters, macro working-hours panels provide weak,
+inconclusive evidence on H3.
 
 \begin{figure}
 \hypertarget{fig-macro}{%
@@ -1027,17 +1200,17 @@ full-time usual weekly hours (Panel B).}\label{fig-macro}
 \subsection{Publication Bias Diagnostics and Sensitivity
 Analyses}\label{publication-bias-diagnostics-and-sensitivity-analyses}}
 
-Table 4 summarizes multilevel Egger tests, PET-PEESE intercepts, and
+Table 4 reports multilevel Egger regressions, PET-PEESE intercepts, and
 cluster-level step-function selection models. No statistically
-significant small-study asymmetry is detected across all outcomes
-combined (Egger slope = -0.699, CR2 \emph{p} = 0.749; PET = +0.179, CR2
-\emph{p} = 0.355; PEESE = +0.166, CR2 \emph{p} = 0.186; cluster
-selection model \emph{g} = +0.273, \emph{p} = 0.155), well-being and
-burnout (Egger slope = -2.727, CR2 \emph{p} = 0.372; PEESE = +0.345, CR2
-\emph{p} = 0.069), or productivity (Egger slope = +2.992, CR2 \emph{p} =
-0.333). With only 7 to 13 independent clusters, however, statistical
-power for asymmetry tests is low; absence of significance does not rule
-out reporting bias, particularly among unpublished corporate pilots.
+significant small-study asymmetry appears across all outcomes combined
+(Egger slope = -0.699, CR2 \emph{p} = 0.749; PET = +0.179, CR2 \emph{p}
+= 0.355; PEESE = +0.166, CR2 \emph{p} = 0.186; selection model \emph{g}
+= +0.273, \emph{p} = 0.155), well-being and burnout (Egger slope =
+-2.727, CR2 \emph{p} = 0.372; PEESE = +0.345, CR2 \emph{p} = 0.069), or
+productivity (Egger slope = +2.992, CR2 \emph{p} = 0.333). With only 7
+to 13 independent clusters, however, asymmetry tests have low
+statistical power. A null result does not exclude reporting bias,
+especially among unpublished corporate pilots.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 22\tabcolsep) * \real{0.0833}}
@@ -1121,49 +1294,39 @@ All outcomes combined & 13 & 38 & -0.699 & 0.575 & 0.749 & +0.179 &
 0.355 & +0.166 & 0.186 & +0.273 & 0.155 \\
 \end{longtable}
 
-Figure 5 displays the contour-enhanced funnel plot alongside
-leave-one-cluster-out sensitivity results, and Table 5 compiles all
-structured sensitivity checks. Five diagnostics merit direct reporting:
+Figure 5 shows the contour-enhanced funnel plot and
+leave-one-cluster-out estimates, and Table 5 collects the structured
+sensitivity checks. Changing the assumed pre-post correlation \emph{r}
+across 0.30, 0.50, and 0.70 barely moves the estimates for overall
+well-being (\emph{g} = +0.1162, +0.1160, +0.1156), hour-reduction
+well-being (\emph{g} = +0.3558, +0.3557, +0.3555; CR2 \emph{p} = 0.052,
+0.051, 0.049), or productivity (\emph{g} = +0.1669, +0.1673, +0.1677).
+Leave-one-cluster-out refits show moderate single-cluster leverage:
+dropping the German industrial actigraphy cohort
+(\texttt{DEU\_IND\_2018}) lifts overall well-being from +0.116 to +0.220
+(REML \emph{p} = 0.034, CR2 \emph{p} = 0.061) and shifts compressed
+well-being from -0.126 to +0.048. Dropping Korean manufacturing
+(\texttt{KOR\_MFG\_2010}) lifts hour-reduction well-being from +0.356 to
++0.413 (CR2 \emph{p} = 0.024). Dropping the US policing overtime
+contrast (\texttt{USA\_POLICE\_2008}, \texttt{ES22}) cuts pooled
+productivity from +0.167 to +0.028 (CR2 \emph{p} = 0.835).
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Insensitivity to pre-post correlation \emph{r}:} Varying
-  \emph{r} across 0.30, 0.50, and 0.70 leaves point estimates virtually
-  unchanged for well-being overall (\emph{g} = +0.1162, +0.1160,
-  +0.1156), hour-reduction well-being (\emph{g} = +0.3558, +0.3557,
-  +0.3555; CR2 \emph{p} = 0.052, 0.051, 0.049), and productivity
-  (\emph{g} = +0.1669, +0.1673, +0.1677).
-\item
-  \textbf{Influence of individual clusters:} Omitting the German
-  industrial actigraphy cohort (\texttt{DEU\_IND\_2018}) raises overall
-  well-being from +0.116 to +0.220 (REML \emph{p} = 0.034, CR2 \emph{p}
-  = 0.061) and shifts compressed well-being from -0.126 to +0.048.
-  Omitting Korean manufacturing (\texttt{KOR\_MFG\_2010}) raises
-  hour-reduction well-being from +0.356 to +0.413 (CR2 \emph{p} =
-  0.024). Omitting the US policing RCT (\texttt{USA\_POLICE\_2008},
-  specifically overtime \texttt{ES22}) reduces pooled productivity from
-  +0.167 to +0.028 (CR2 \emph{p} = 0.835).
-\item
-  \textbf{Controlled longitudinal designs only:} Restricting to RCT,
-  cluster-RCT, and controlled quasi-experimental studies yields \emph{g}
-  = +0.100 on well-being (\emph{n} = 7 clusters, \emph{k} = 20, CR2
-  \emph{p} = 0.587) and \emph{g} = +0.211 on productivity (\emph{n} = 6
-  clusters, \emph{k} = 7, CR2 \emph{p} = 0.379).
-\item
-  \textbf{Excluding non-pay-preserving cross-sectional data:} Dropping
-  \texttt{SeibtKreuzfeld2023FPH} leaves 12 pay-maintained clusters
-  (\emph{k} = 36) with \emph{g} = +0.115 overall (CR2 \emph{p} = 0.293)
-  and lifts job satisfaction and retention from +0.314 to +0.397
-  (\emph{n} = 3 clusters, \emph{I}\textsuperscript{2} = 1.8\%, CR2
-  \emph{p} = 0.065).
-\item
-  \textbf{Cluster-mean two-level aggregation:} Collapsing effects to one
-  weighted mean per independent cluster reproduces nearly identical
-  point estimates (\emph{g} = +0.116 well-being, +0.170 productivity,
-  +0.073 all outcomes).
-\end{enumerate}
+Design and risk-of-bias restrictions behave consistently with the main
+tables. Limiting the sample to controlled longitudinal designs gives
+\emph{g} = +0.100 on well-being (\emph{n} = 7 clusters, \emph{k} = 20,
+CR2 \emph{p} = 0.587) and \emph{g} = +0.211 on productivity (\emph{n} =
+6 clusters, \emph{k} = 7, CR2 \emph{p} = 0.379). Limiting the sample to
+\texttt{Low\_or\_Moderate} risk-of-bias reports gives \emph{g} = -0.067
+on well-being (CR2 \emph{p} = 0.762), \emph{g} = +0.139 on productivity
+(CR2 \emph{p} = 0.613), and \emph{g} = +0.002 across all outcomes (CR2
+\emph{p} = 0.991). Dropping \texttt{SeibtKreuzfeld2023FPH} leaves 12
+pay-maintained clusters (\emph{k} = 36) averaging \emph{g} = +0.115
+overall (CR2 \emph{p} = 0.293) and raises job satisfaction and retention
+from +0.314 to +0.397 (\emph{n} = 3 clusters,
+\emph{I}\textsuperscript{2} = 1.8\%, CR2 \emph{p} = 0.065). Collapsing
+multiple effects into one weighted mean per cluster gives nearly the
+same point estimates (\emph{g} = +0.116 well-being, +0.170 productivity,
+and +0.073 overall).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
@@ -1176,8 +1339,8 @@ structured sensitivity checks. Five diagnostics merit direct reporting:
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
 \caption{Table 5. Sensitivity and robustness checks across correlation
-assumptions, design restrictions, sample exclusions, and cluster-mean
-aggregation. Source:
+assumptions, design restrictions, risk-of-bias tiers, sample exclusions,
+and cluster-mean aggregation. Source:
 \texttt{audited\_outputs/tables/meta\_sensitivity\_checks.csv}.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -1245,6 +1408,12 @@ All pay-maintained (excl. Seibt 2023) & 13 & 12 & 36 & +0.115 &
 {[}-0.095, +0.326{]} & 0.104 & 0.293 & 98.6 \\
 Well-being: mandatory policies only & 8 & 7 & 19 & +0.007 & {[}-0.310,
 +0.323{]} & 0.152 & 0.967 & 96.9 \\
+Well-being: Low/Moderate RoB only & 6 & 5 & 14 & -0.067 & {[}-0.506,
++0.372{]} & 0.206 & 0.762 & 97.1 \\
+Productivity: Low/Moderate RoB only & 5 & 5 & 6 & +0.139 & {[}-0.518,
++0.796{]} & 0.254 & 0.613 & 99.1 \\
+All outcomes: Low/Moderate RoB only & 8 & 7 & 22 & +0.002 & {[}-0.317,
++0.321{]} & 0.154 & 0.991 & 98.3 \\
 Job satisf.: excl. Seibt 2023 & 3 & 3 & 3 & +0.397 & {[}+0.152,
 +0.642{]} & 0.063 & 0.065 & 1.8 \\
 Hour-red. pay-maintained (all domains) & 4 & 4 & 15 & +0.361 &
@@ -1274,162 +1443,161 @@ productivity (Panel B).}\label{fig-bias}
 \subsection{Principal Empirical
 Findings}\label{principal-empirical-findings}}
 
-Three concrete findings emerge from separating work-time design and
-auditing primary-source statistics.
+This meta-analysis extends the chronological synthesis of Campbell
+(2024) in \emph{Management Review Quarterly} by separating total-hour
+reductions from compressed shifts quantitatively and testing how
+measurement source and risk of bias shape reported outcomes. First,
+schedule design drives worker well-being. Treating a pay-preserving
+32-hour week and a compressed 40-hour roster as interchangeable forms of
+a ``four-day workweek'' hides opposite physiological patterns. Total
+hour reductions are linked to lower burnout, fatigue, and sleep problems
+by roughly one-third of a standard deviation (\emph{g} = +0.36, REML
+\emph{p} = 0.006, CR2 \emph{p} = 0.051), while compressed schedules
+average -0.13 on well-being and -0.15 across 12-hour shift rows. That
+0.48-SD gap is consistent with recovery theory (Sonnentag and Fritz
+2007) and shift-work epidemiology (Bernstrøm et al. 2025): cutting total
+hours widens recovery time without lengthening daily exposure, whereas
+extending shifts past 10 hours adds circadian strain and sleep debt
+(Casjens, Brenscheidt, et al. 2022). Within compressed rosters, the sole
+4x10-hour RCT arm showed favorable outcomes relative to 8-hour shifts
+(Amendola et al. 2011a), which suggests that 10 hours may be a practical
+upper limit before fatigue penalties build up, though replication
+outside policing is still needed.
 
-First, \textbf{schedule architecture governs worker well-being.}
-Treating a pay-preserving 32-hour week and a compressed 40-hour roster
-as interchangeable manifestations of a ``four-day workweek'' obscures
-opposite physiological directions. Total hour reductions lowered
-burnout, fatigue, and sleep problems by roughly one-third of a standard
-deviation (\emph{g} = +0.36, REML \emph{p} = 0.006, CR2 \emph{p} =
-0.051), whereas compressed schedules averaged -0.13 on well-being and
--0.15 across 12-hour shift rows. That 0.48-SD gap aligns with recovery
-theory (Sonnentag and Fritz 2007) and shift-work epidemiology (Bernstrøm
-et al. 2025): removing total hours expands recovery bandwidth without
-lengthening daily exposure, while compressing unchanged hours past 10
-hours per day triggers acute circadian strain and cumulative sleep debt
-(Casjens, Brenscheidt, et al. 2022). Within compressed rosters, the
-single 4x10-hour RCT arm showed favorable outcomes relative to 8-hour
-shifts (Amendola et al. 2011a), suggesting that 10 hours may mark a
-pragmatic threshold beyond which fatigue penalties accumulate
-rapidly---though that hypothesis requires replication beyond law
-enforcement.
+Second, self-reported gains are much larger than objective indicators.
+Across the full sample, self-reported outcomes exceed objective outcomes
+by +0.46 SD (CR2 \emph{p} = 0.037), and by +0.67 SD on well-being alone
+(CR2 \emph{p} = 0.036). Part of this gap stems from study composition
+because hour-reduction trials rely mostly on surveys while
+compressed-shift studies more often report actigraphy, cortisol, or
+payroll absence records. Still, the divergence appears inside the same
+cohort: Israeli air-traffic ground crew moving to 12-hour shifts
+(Shochat et al. 2019) reported better burnout and sleep quality scores
+even as wrist-actigraphy daytime sleep fell by nearly half a standard
+deviation. Workers often favor longer blocks of days off and may rate
+preferred rosters positively even when physiological recovery worsens.
+Judging four-day workweek reforms from voluntary post-trial surveys
+alone therefore risks overstating health gains.
 
-Second, \textbf{self-reported gains markedly outpace objective
-indicators.} Across the full corpus, self-reported outcomes outperformed
-objective outcomes by +0.46 SD (CR2 \emph{p} = 0.037), and by +0.67 SD
-within well-being alone (CR2 \emph{p} = 0.036). Part of this gap
-reflects measurement domain confounding because hour-reduction trials
-predominantly rely on surveys while compressed shifts disproportionately
-report actigraphy, cortisol, or administrative absence records. Yet even
-within identical workers transitioning to 12-hour rosters (Shochat et
-al. 2019), subjective burnout and perceived sleep quality improved
-sharply while actigraphy daytime sleep dropped by nearly half a standard
-deviation. Workers value consolidated blocks of days off and may
-evaluate preferred schedules favorably even when physiological recovery
-deteriorates. Evaluating four-day workweek reforms purely through
-voluntary post-trial questionnaires risks systematic overestimation of
-net health benefits.
+Third, peer-reviewed controlled evidence that pay-preserving four-day
+weeks maintain or raise objective productivity is still missing. Despite
+wide policy talk of a ``100-80-100'' productivity dividend, zero of the
+five hour-reduction clusters reported auditable output,
+revenue-per-hour, unit-cost, or quality records suitable for
+standardized effect-size extraction. Where objective operational data
+exist in compressed rosters, pooled productivity sits near zero once the
+US policing overtime estimate is excluded (\emph{g} = +0.028, CR2
+\emph{p} = 0.835). Higher sickness absence in nursing (Dall'Ora et al.
+2019; Rodriguez Santana et al. 2020) and marginally higher reject rates
+in radiography (Ooi et al. 2021) offset null-to-favorable adverse
+diagnosis trends in Norwegian long-term care (Hoff Bernstrøm et al.
+2026). Lack of evidence does not prove productivity falls under shorter
+weeks; it simply shows that existing peer-reviewed trials have not yet
+established cost-neutral output maintenance across sectors.
 
-Third, \textbf{evidence that pay-preserving four-day weeks sustain or
-raise objective productivity remains missing from peer-reviewed
-controlled trials.} Despite prominent policy claims of a universal
-``100-80-100'' productivity dividend, not one of the five hour-reduction
-clusters reported auditable output, revenue-per-hour, unit-cost, or
-quality metrics suitable for standardized effect-size extraction. Across
-compressed rosters where objective operational data do exist, pooled
-productivity hovered near zero once the US policing overtime contrast
-was omitted (\emph{g} = +0.028, CR2 \emph{p} = 0.835), with elevated
-sickness absence in nursing (Dall'Ora et al. 2019; Rodriguez Santana et
-al. 2020) and marginally higher reject rates in radiography (Ooi et al.
-2021) offset by null-to-favorable adverse diagnosis trends in Norwegian
-long-term care (Hoff Bernstrøm et al. 2026). Absence of evidence does
-not prove productivity declines under shorter weeks; it establishes that
-existing peer-reviewed empirical studies have not yet met the
-evidentiary bar required to promise cost-neutral output maintenance
-across sectors.
+Fourth, risk-of-bias appraisal clarifies why headline pilot gains should
+be read with restraint. On well-being, \texttt{Low\_or\_Moderate}
+risk-of-bias studies average \emph{g} = -0.07 (CR2 \emph{p} = 0.762),
+compared with \emph{g} = +0.33 in \texttt{Serious\_or\_Critical} studies
+(REML \emph{p} = 0.006, CR2 \emph{p} = 0.063). Because 7 of the 8
+\texttt{Low\_or\_Moderate} reports study compressed rosters while 4 of
+the 5 hour-reduction reports are rated \texttt{Serious} or
+\texttt{Critical}, the strongest current evidence on pay-preserving hour
+cuts still depends heavily on one public-sector cluster RCT (Schiller et
+al. 2017) alongside higher-risk opt-in or single-group designs. That
+finding sharpens the research agenda left open by Campbell (2024):
+future trials need stronger causal identification as much as more
+countries or sectors.
 
 \hypertarget{methodological-limitations}{%
 \subsection{Methodological
 Limitations}\label{methodological-limitations}}
 
-Several concrete limitations restrict causal generalization and require
-candid acknowledgment.
+Several concrete limitations restrict causal claims. First, cluster
+counts are small, with 13 independent clusters overall and 4 to 5
+clusters inside the main well-being strata. Satterthwaite degrees of
+freedom drop below 4 in several subgroup models. Where REML and CR2
+disagree slightly, such as hour-reduction well-being (\emph{p} = 0.006
+under REML versus \emph{p} = 0.051 under CR2), the wider CR2 interval is
+the safer inferential guide.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Small cluster count and conservative CR2 inference:} With 13
-  independent trial clusters overall (and 4--5 clusters inside
-  hour-reduction well-being and compressed well-being strata),
-  Satterthwaite degrees of freedom fall below 4 in several subgroup
-  models. Where REML and CR2 disagree slightly---for instance,
-  hour-reduction well-being yields \emph{p} = 0.006 under REML versus
-  \emph{p} = 0.051 under CR2---the wider CR2 interval represents the
-  appropriately cautious inferential standard.
-\item
-  \textbf{Confounding of opt-in selection with schedule type:} Major
-  recent pay-preserving four-day pilots rely on self-selected employers
-  who voluntarily apply to transition (Fan et al. 2025; Mullens and
-  Laurijssen 2024). Mandatory policy or roster changes yield near-zero
-  average well-being effects (\emph{g} = +0.007 across 7 clusters),
-  though most mandatory studies evaluate compressed rosters rather than
-  pay-preserving hour cuts. The Swedish social-services cluster RCT
-  (Schiller et al. 2017) remains the strongest mandatory pay-preserving
-  design in this synthesis, and even there, generalizability beyond
-  public-sector day workers warrants caution.
-\item
-  \textbf{Database coverage and paywall attrition:} Crossref API
-  retrieval returned HTTP 429 during the automated snapshot, leaving
-  primary database discovery dependent on OpenAlex (1,231 records) and
-  PubMed (60 records) supplemented by structured backward and repository
-  chasing. In addition, four paywalled studies and one accessible HTML
-  article lacked openly extractable variance components (Barck-Holst et
-  al. 2021; Mühl and Korunka 2024; Lindfors and Thiele Schwarz 2024;
-  Thiele Schwarz, Lindfors, and Lundberg 2008), and rule-based priority
-  triage excluded 1,082 low-scoring records without manual reading.
-  Future updates should incorporate institutional library access and
-  pre-registered dual-reviewer screening across full databases.
-\item
-  \textbf{Macro panel ecological mismatch:} OECD and Eurostat
-  working-hours series measure national economy-wide averages rather
-  than industry- or establishment-specific baselines. Linking macro
-  averages to firm- or ward-level trials introduces ecological
-  measurement error, and cross-level meta-regression slopes over 7--12
-  clusters are vulnerable to single-study leverage (exemplified by
-  \texttt{ES22} driving the unadjusted productivity-by-OECD slope).
-\item
-  \textbf{Pre-post correlation and primary-report heterogeneity:}
-  Assumed within-person correlations (\emph{r} = 0.50) were required for
-  several pretest-posttest variance formulas, though sensitivity checks
-  at \emph{r} = 0.30 and \emph{r} = 0.70 produced negligible shifts. In
-  addition, converting odds ratios and adjusted regression coefficients
-  to Hedges' \emph{g} introduces mild distributional approximations
-  across logistic and linear designs.
-\end{enumerate}
+Second, opt-in selection, schedule type, and risk of bias are
+confounded. Recent pay-preserving four-day pilots recruit volunteer
+employers (Fan et al. 2025; Mullens and Laurijssen 2024). Mandatory
+policy or roster changes average near zero on well-being (\emph{g} =
++0.007 across 7 clusters), though most mandatory studies examine
+compressed rosters rather than pay-preserving hour cuts. The Swedish
+social-services cluster RCT (Schiller et al. 2017) is the strongest
+mandatory pay-preserving design available here, yet generalizing from
+public-sector day workers to private or high-hour economies requires
+care.
+
+Third, database recovery and audit steps reduced but did not eliminate
+retrieval constraints. Although the 2026-12-29 Crossref (three HTTP 200
+batches) and expanded PubMed v2 runs lifted direct structured-database
+capture to 12 of 14 included reports, two reports entered solely through
+citation chasing. The stratified random audit of 100 rule-triaged
+\texttt{P3\_check} and \texttt{P4\_low} exclusions found zero openly
+extractable missed trials (95\% CI {[}0.0\%, 3.6\%{]}), but it flagged
+one paywalled 4x10-hour research note (\texttt{REC\_01143}) without open
+variance tables. Four other paywalled studies and one accessible HTML
+article also lacked extractable variance components (Barck-Holst et al.
+2021; Mühl and Korunka 2024; Lindfors and Thiele Schwarz 2024; Thiele
+Schwarz, Lindfors, and Lundberg 2008). In addition, risk-of-bias scoring
+was performed by one reviewer; future updates should pair institutional
+library access with dual independent screening and dual RoB 2 / ROBINS-I
+rating.
+
+Fourth, OECD and Eurostat panels reflect national economy-wide averages
+rather than firm- or ward-level baselines. Matching macro averages to
+workplace trials introduces ecological error, and cross-level slopes
+across 7 to 12 clusters are sensitive to single-study leverage, as seen
+when \texttt{ES22} drives the unadjusted productivity-by-OECD slope.
+Finally, several pretest-posttest variance formulas assumed a
+within-person correlation of \emph{r} = 0.50 (though \emph{r} = 0.30 and
+\emph{r} = 0.70 yield nearly identical results), and converting odds
+ratios and regression estimates to Hedges' \emph{g} introduces mild
+distributional approximations.
 
 \hypertarget{research-and-policy-priorities}{%
 \subsection{Research and Policy
 Priorities}\label{research-and-policy-priorities}}
 
-Three evidence-backed priorities follow for researchers and
-policymakers. First, statutory or organizational working-time trials
-should specify \emph{total weekly hour reduction} explicitly rather than
-permitting employers to relabel 4x10-hour or 12-hour compression as a
-four-day week, especially in safety-critical and continuous-care sectors
-where extended daily shifts undermine sleep and increase sickness
-absence. Second, future evaluations of pay-preserving four-day weeks
-should pre-register randomized or stepped-wedge firm allocation
-alongside \emph{objective} productivity indicators (output per hour,
-error rates, turnover records, and overtime payroll) paired with
-physiological recovery tracking (actigraphy, sickness-absence
-registries, or clinical biomarkers) across follow-up horizons of at
-least 12--24 months to detect novelty decay like that observed in Korean
-manufacturing (Lee and Kawachi 2023). Third, policy claims should
-distinguish voluntary white-collar opt-in pilots from mandatory
-sector-wide mandates until controlled trials evaluate productivity and
-well-being across high-hour economies and non-knowledge occupations.
+Future working-time trials and policy proposals should be explicit about
+whether total weekly hours are actually being cut. Relabeling 4x10-hour
+or 12-hour compression as a four-day week obscures the sleep and
+sickness-absence risks seen in extended daily shifts, especially in
+continuous-care and safety-critical sectors. Research designs for
+pay-preserving four-day weeks also need pre-registered randomized or
+stepped-wedge allocation paired with objective output records (output
+per hour, error rates, turnover, and overtime payroll) and physiological
+tracking (actigraphy, sickness-absence registries, or clinical
+biomarkers) over at least 12 to 24 months. Longer follow-up is needed to
+check whether early gains fade as they did in Korean manufacturing (Lee
+and Kawachi 2023). Finally, policy discussions should separate voluntary
+white-collar opt-in pilots from mandatory sector-wide rules until
+controlled trials test both productivity and well-being across high-hour
+economies and non-knowledge jobs.
 
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}
 
-A systematic, primary-source three-level meta-analysis of 14 reports (13
-independent trial clusters, 38 effect sizes) demonstrates that the
-empirical effects of a ``four-day workweek'' depend directly on whether
-total weekly hours are cut or merely compressed, and on whether outcomes
-are self-reported or objectively measured. Pay-preserving hour
-reductions show positive average well-being gains (\emph{g} = +0.36, CR2
-\emph{p} = 0.051), whereas compressed schedules average near null or
-negative (\emph{g} = -0.13 overall; -0.15 across 12-hour shifts).
-Self-reported measures exceed objective indicators by nearly half a
-standard deviation (delta \emph{g} = +0.46, CR2 \emph{p} = 0.037), and
-objective productivity evidence inside pay-preserving hour-reduction
-trials remains absent. Evaluating future working-time reforms requires
-separating total-hour reduction from shift compression, pairing
-subjective surveys with objective health and output records, and testing
-mandatory implementations beyond voluntary opt-in pilots.
+Across 14 primary reports, 13 independent trial clusters, and 38 effect
+sizes, the effects of a ``four-day workweek'' depend on whether total
+weekly hours are cut or compressed, how outcomes are measured, and study
+risk of bias. Pay-preserving hour reductions show positive average
+well-being gains (\emph{g} = +0.36, CR2 \emph{p} = 0.051), while
+compressed schedules average near zero or negative (\emph{g} = -0.13
+overall; -0.15 across 12-hour shifts). Self-reported measures are 0.46
+SD larger than objective indicators (CR2 \emph{p} = 0.037), and
+\texttt{Low\_or\_Moderate} risk-of-bias studies average \emph{g} = -0.07
+on well-being compared with \emph{g} = +0.33 in
+\texttt{Serious\_or\_Critical} studies, reflecting confounding between
+schedule type and design quality. Objective productivity evidence in
+pay-preserving hour-reduction trials is still absent. Sound evaluation
+of working-time reform therefore requires separating hour reduction from
+shift compression, pairing surveys with objective health and output
+records, and running mandatory trials beyond voluntary opt-in pilots.
 
 \hypertarget{statements-and-declarations}{%
 \section{Statements and
@@ -1443,9 +1611,10 @@ CSV summary tables (\texttt{audited\_outputs/tables/}), and 300 DPI
 figures (\texttt{audited\_outputs/figures/}) are archived in the
 anonymous supplementary archive provided for peer review (public
 repository URL withheld during double-anonymous review). Raw third-party
-PDFs and bulk macro CSV snapshots remain excluded from version control
-and are reproducible directly from the documented OECD SDMX and Eurostat
-\texttt{lfsa\_ewhun2} endpoints retrieved on 2026-12-27.
+PDFs, raw API JSON snapshots, and bulk macro CSV files are excluded from
+version control and can be reproduced directly from OpenAlex, PubMed,
+Crossref, OECD SDMX, and Eurostat \texttt{lfsa\_ewhun2} endpoints using
+the 2026-12-27 initial and 2026-12-29 supplementary snapshots.
 
 \textbf{Funding:} No external funding supported this research.
 
@@ -1455,14 +1624,16 @@ or non-financial interests.
 \textbf{Author Identity:} Author name, affiliation, and ORCID are
 withheld for double-anonymous peer review.
 
-\textbf{Use of Automated Tools and AI Assistance:} Large language model
-assistance was used during pipeline engineering, reproducible code
-refactoring, and copy-editing for adherence to structural style audits.
-Every primary-source statistic, effect-size formula, R estimation
-output, figure, and DOI entry was verified programmatically against
-primary PDFs/XMLs, \texttt{audited\_outputs/tables/*.csv}, OpenAlex,
-Crossref, and DataCite APIs. The human author assumes full
-responsibility for all interpretations, judgments, and final content.
+\textbf{Use of Automated Tools and AI Assistance:} In line with Springer
+Nature editorial policies, research design, statistical verification,
+and primary-source verification of all cited references were directed by
+the author; large language model tools assisted with pipeline scripting
+and copy-editing against structural style audits. Every primary-source
+statistic, effect-size calculation, R output, figure, risk-of-bias
+record, and DOI entry was verified programmatically against primary
+PDFs/XMLs, \texttt{audited\_outputs/tables/*.csv}, OpenAlex, Crossref,
+and DataCite APIs. The author assumes full responsibility for all
+content, interpretations, and conclusions.
 
 \hypertarget{references}{%
 \section*{References}\label{references}}
@@ -1662,6 +1833,19 @@ Experience Questionnaire: Development and validation of a measure for
 assessing recuperation and unwinding from work.}''} \emph{Journal of
 Occupational Health Psychology} 12 (3): 204--21.
 \url{https://doi.org/10.1037/1076-8998.12.3.204}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-Sterne2019RoB2}{}}%
+Sterne, Jonathan A C, Jelena Savović, Matthew J Page, Roy G Elbers,
+Natalie S Blencowe, Isabelle Boutron, Christopher J Cates, et al. 2019.
+{``{RoB 2: a revised tool for assessing risk of bias in randomised
+trials}.''} \emph{BMJ}, l4898. \url{https://doi.org/10.1136/bmj.l4898}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-Sterne2016ROBINSI}{}}%
+Sterne, Jonathan AC, Miguel A Hernán, Barnaby C Reeves, Jelena Savović,
+Nancy D Berkman, Meera Viswanathan, David Henry, et al. 2016.
+{``{ROBINS-I: a tool for assessing risk of bias in non-randomised
+studies of interventions}.''} \emph{BMJ}, i4919.
+\url{https://doi.org/10.1136/bmj.i4919}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-vonThieleSchwarz2008}{}}%
 Thiele Schwarz, Ulrica von, P Lindfors, and Ulf Lundberg. 2008.

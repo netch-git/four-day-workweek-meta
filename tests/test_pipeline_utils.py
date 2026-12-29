@@ -29,6 +29,9 @@ class TestPipelineScaffold(unittest.TestCase):
             "src/03c_screen_p1_high.py",
             "src/03d_build_coded_dataset.py",
             "src/03e_build_prisma_logs.py",
+            "src/03f_supplementary_db_search.py",
+            "src/03g_audit_p3_p4_sample.py",
+            "src/03h_export_rob_table.py",
             "src/05_plot_publication_figures.py",
             "scripts/verify_and_build_bib.py",
             "scripts/audit_manuscript.py",
@@ -145,6 +148,12 @@ class TestPipelineScaffold(unittest.TestCase):
         required_tables = [
             "audited_outputs/tables/prisma_complete_flow.csv",
             "audited_outputs/tables/fulltext_screening_log.csv",
+            "audited_outputs/tables/supplementary_db_recovery_summary.csv",
+            "audited_outputs/tables/included_capture_source_matrix.csv",
+            "audited_outputs/tables/p3_p4_false_negative_audit.csv",
+            "audited_outputs/tables/p3_p4_audit_summary.csv",
+            "audited_outputs/tables/risk_of_bias_table.csv",
+            "audited_outputs/tables/risk_of_bias_summary.csv",
             "audited_outputs/tables/included_studies_table.csv",
             "audited_outputs/tables/effect_sizes_audited.csv",
             "audited_outputs/tables/macro_panel_merge_summary.csv",
@@ -166,6 +175,7 @@ class TestPipelineScaffold(unittest.TestCase):
             "audited_outputs/figures/fig3_moderator_subgroups.png",
             "audited_outputs/figures/fig4_oecd_eurostat_metareg.png",
             "audited_outputs/figures/fig5_funnel_and_loo.png",
+            "audited_outputs/figures/fig6_risk_of_bias.png",
         ]
         for rel in required_figs:
             with self.subTest(figure=rel):
